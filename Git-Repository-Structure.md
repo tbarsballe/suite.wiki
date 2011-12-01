@@ -53,8 +53,8 @@ Merging a feature branch:
 
     git checkout dev
     git merge myfeature
-    git branch -d myfeature
 
+**Note**: Feature branches are not deleted until after a release. The reason being in case a feature must be rolled back.
 
 ### Release branches
 
