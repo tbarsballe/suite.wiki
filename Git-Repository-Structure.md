@@ -1,0 +1,91 @@
+Describes the git repository structure and branching model used for the suite project.
+
+## Repository Distribution
+
+The git repository at https://github.com/opengeo/suite is the "canonical" repository. It is the authoritative copy of the suite code base. In addition to this central repository, each developer has their own fork of this repository. For example:
+
+ * https://github.com/jdeolive/suite
+ * https://github.com/tschaub/suite
+
+All work is done in a developers forked repository, and from there changes are pushed up to the canonical repository. To create your repository:
+
+ 1. Visit https://github.com/opengeo/suite and fork the repository.
+ 1. Clone your repository locally:
+
+        git clone git@github.com:jdeolive/suite.git
+
+ 1. Setup the ``origin`` remote pointing back to the online repository:
+
+        git remote add origin git@github.com:jdeolive/suite.git
+
+ 1. Setup the ``opengeo`` remote pointing to the canonical repository:
+
+        git remote add opengeo git@github.com:opengeo/suite.git
+
+ 1. Setup additional remotes for other developers from which you plan to pull changes from:
+
+        git remote add tschaub git://github.com/tschaub/suite.git
+
+## Repository Branches
+
+The repository contains two primary branches: `master` and `dev`. The `master` branch represents the state of the "current release" of the suite. That is only ever contains code that has been tested and is considered release ready. This branch is by definition always stable. Conversely, the `dev` branch is where all development occurs and is unstable by definition.
+
+In addition to the two primary branches, a number of supplementary branches are used in day to day suite development. These branches are shorter lived and often don't make it into the canonical repository, living only in a developers forked repository.
+
+### Master branch
+
+The primary/main branch. This branch is merged only with release branches. 
+
+### Dev branch
+
+The development branch. This branch is the parent of all feature and bugfix branches. 
+
+### Feature branches
+
+Feature branches are used to develop new features, or to work on a bug fix. A feature branche *branches from* the `dev` branch, and always *merges back into* the `dev` branch. 
+
+Creating a feature branch:
+
+    git checkout -b myfeature dev
+
+Merging a feature branch:
+
+    git checkout dev
+    git merge myfeature
+    git branch -d myfeature
+
+### Release branches
+
+Release branches are used to accumulate features and fixes from the `dev` branch, in preparation for a release. A release branch *branches from* the `master` branch, and always *merges back into* the `master` branch. Commits from the `dev` branch are *merged into* release branches. The naming convention for a release branch is `r<major>.<minor>.<patch>`. For example, `r2.4.0`. 
+
+Creating a release branch:
+
+    git checkout -b r2.4.0 master
+
+Pulling all features from the `dev` branch:
+
+    git merge dev
+
+Cherry picking commits from the `dev` branch:
+
+    git cherry-pick a5a6c01
+    git cherry-pick a96a260
+
+Grabbing a range of commits from the `dev` branch:
+
+    ...
+
+Merging a release branch with the ``master`` branch:
+
+    git checkout master
+    git merge r2.4.0
+    git branch -d r2.4.0
+ 
+
+
+
+
+
+
+ 
+
