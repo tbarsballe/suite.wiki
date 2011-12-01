@@ -28,17 +28,17 @@ All work is done in a developers forked repository, and from there changes are p
 
 ## Repository Branches
 
-The repository contains two primary branches: `master` and `dev`. The `master` branch represents the state of the "current release" of the suite. That is only ever contains code that has been tested and is considered release ready. This branch is by definition always stable. Conversely, the `dev` branch is where all development occurs and is unstable by definition.
+The repository contains two primary branches: `master` and `dev`. The `master` branch represents the state of the "current release" of the suite. That is only ever contains code that has been tested and is considered release ready. This branch is by definition stable. Conversely, the `dev` branch is where all development occurs and is unstable by nature.
 
 In addition to the two primary branches, a number of supplementary branches are used in day to day suite development. These branches are shorter lived and often don't make it into the canonical repository, living only in a developers forked repository.
 
 ### Master branch
 
-The primary/main branch. This branch is merged only with release branches. 
+The primary stable branch. Releases branches are *merged into* this branch during a release, and this branch *merges into* the ``dev`` branch after a release.
 
 ### Dev branch
 
-The development branch. This branch is the parent of all feature and bugfix branches. 
+The development branch where all feature development goes on. This branch is the parent of all feature and bugfix branches. 
 
 ### Feature branches
 
@@ -66,26 +66,8 @@ Pulling all features from the `dev` branch:
 
     git merge dev
 
-Cherry picking commits from the `dev` branch:
-
-    git cherry-pick a5a6c01
-    git cherry-pick a96a260
-
-Grabbing a range of commits from the `dev` branch:
-
-    ...
-
 Merging a release branch with the ``master`` branch:
 
     git checkout master
     git merge r2.4.0
     git branch -d r2.4.0
- 
-
-
-
-
-
-
- 
-
