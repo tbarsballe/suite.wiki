@@ -81,6 +81,9 @@ In general you should **never** commit directly to the ``master`` branch. The on
 
 When doing development, in general you should never be working directly on the ``dev`` branch. Instead always create a branch for your work, and merge it back into ``dev`` when the feature, bug fix, etc... has been completed. While it might seem onerous to create a branch for a trivial change but it helps to keep the history on the ``dev`` branch clean and organized, protecting from cases where we think a change will be a simple single commit, but ends up being multiple fragmented commits. 
 
+During a release iteration, feature branches are kept around until after the release has been tagged, at which time they are deleted. The reason for this is to make it easier to deal with situation in which a feature must be rolled back from the ``dev`` branch, and excluded from the release.
+
+
 ### Releasing
 
 Performing a new release involves creating a new release branch, and merging changes from ``dev`` into it. The release branch is a temporary staging ground that used to integrate and test the changes incoming from ``dev``. Once the release is tested and considered ready, the release branch is merged into ``master``. The release branch is then deleted and the release is officially tagged. Post release the ``master`` branch is merged back into the ``dev`` branch.
@@ -106,17 +109,18 @@ Tagging the release:
 
 Often the situation arises in which a new feature has been committed to ``dev``, meaning it is to be included in the release, but during integration tests issues are found and it is decided that the feature should be excluded from the release. In this situation the feature is removed from the ``dev`` branch and moved back to a feature branch. The release branch is then recreated and merged once again with ``dev``. 
 
-1. Recreate feature branch by branching off of ``dev`` from revision before any commits from the original feature:
+1. First step is to recreate the feature branch if it does not exist, which it should. However if it was deleted the following steps should be followed, otherwise skip the next step.
 
-        git checkout -b myfeature dev <commit>
+    1. Recreate the feature branch off of the ``dev`` branch, from a commit before the feature was merged into ``dev``:
 
-1. Cherry pick commits from ``dev`` for the feature:
+           git checkout -b myfeature dev <commit>
 
-        git cherry-pick <commit1>
-        git cherry-pick <commit2>
-        ...
+    1. Cherry pick the commits from ``dev`` for the feature:
 
-1. Switch back to ``dev`` and roll back same commits as step 2:
+           git cherry-pick <commit1>
+           git cherry-pick <commit2>
+
+1. Switch back to ``dev`` and roll back the feature commits:
 
         git checkout dev
         git diff -R <commit1> > patch1
