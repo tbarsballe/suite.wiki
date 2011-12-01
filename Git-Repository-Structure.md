@@ -104,6 +104,34 @@ Tagging the release:
     git tag 2.4.0
 
 
-Often the situation arises in which a new feature has been committed to ``dev``, meaning it is to be included in the release, but during integration tests issues are found and it is decided that the feature is to be excluded from the release. In this situation the feature is removed from the ``dev`` branch and moved back to a feature branch. The release branch is then recreated and merged once again with ``dev``. 
+Often the situation arises in which a new feature has been committed to ``dev``, meaning it is to be included in the release, but during integration tests issues are found and it is decided that the feature should be excluded from the release. In this situation the feature is removed from the ``dev`` branch and moved back to a feature branch. The release branch is then recreated and merged once again with ``dev``. 
+
+1. Recreate feature branch by branching off of ``dev`` from revision before any commits from the original feature:
+
+        git checkout -b myfeature dev <commit>
+
+1. Cherry pick commits from ``dev`` for the feature:
+
+        git cherry-pick <commit1>
+        git cherry-pick <commit2>
+        ...
+
+1. Switch back to ``dev`` and roll back same commits as step 2:
+
+        git checkout dev
+        git diff -R <commit1> > patch1
+        git diff -R <commit2> > patch2
+        patch -p1 < patch1
+        patch -p1 < patch2
+        git add .
+        git commit -m "rolling back feature ..."
+
+1. Rebase the feature branch to top of ``dev``:
+
+        git checkout myfeature
+        git rebase dev
+       
 
 
+
+   
