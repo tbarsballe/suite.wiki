@@ -79,8 +79,31 @@ Merging a release branch with the ``master`` branch:
 
 In general you should **never** commit directly to the ``master`` branch. The only exception to this rule is immediately after a release when the current release branch is merged back into ``master``. This operation will be performed by the "release manager". 
 
-When doing development, in general you should never be working directly on the ``dev`` branches. Instead always create a branch for your work, and merge it back into ``dev`` when the feature, bug fix, etc... has been completed. While it might seem onerous to create a branch for a trivial change but it helps to keep the history on the ``dev`` branch clean and organized, protecting from cases where we think a change will be a simple single commit, but ends up being multiple fragmented commits. 
+When doing development, in general you should never be working directly on the ``dev`` branch. Instead always create a branch for your work, and merge it back into ``dev`` when the feature, bug fix, etc... has been completed. While it might seem onerous to create a branch for a trivial change but it helps to keep the history on the ``dev`` branch clean and organized, protecting from cases where we think a change will be a simple single commit, but ends up being multiple fragmented commits. 
+
+### Releasing
+
+Performing a new release involves creating a new release branch, and merging changes from ``dev`` into it. The release branch is a temporary staging ground that used to integrate and test the changes incoming from ``dev``. Once the release is tested and considered ready, the release branch is merged into ``master``. The release branch is then deleted and the release is officially tagged. Post release the ``master`` branch is merged back into the ``dev`` branch.
+
+Creating a release branch:
+
+    git checkout -b r2.4.0 master
+
+Merging in changes from ``dev``:
+
+    git merge dev
+
+Merging changes from release branch to ``master``:
+
+    git checkout master
+    git merge r2.4.0
+    git branch -d r2.4.0
+
+Tagging the release:
+
+    git tag 2.4.0
 
 
-## Releasing
+Often the situation arises in which a new feature has been committed to ``dev``, meaning it is to be included in the release, but during integration tests issues are found and it is decided that the feature is to be excluded from the release. In this situation the feature is removed from the ``dev`` branch and moved back to a feature branch. The release branch is then recreated and merged once again with ``dev``. 
+
 
