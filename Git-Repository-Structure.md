@@ -113,12 +113,12 @@ Often the situation arises in which a new feature has been committed to ``dev``,
 
     1. Recreate the feature branch off of the ``dev`` branch, from a commit before the feature was merged into ``dev``:
 
-           git checkout -b myfeature dev <commit>
+            git checkout -b myfeature dev <commit>
 
     1. Cherry pick the commits from ``dev`` for the feature:
 
-           git cherry-pick <commit1>
-           git cherry-pick <commit2>
+            git cherry-pick <commit1>
+            git cherry-pick <commit2>
 
 1. Switch back to ``dev`` and roll back the feature commits:
 
