@@ -109,7 +109,9 @@ Tagging the release:
 
 Often the situation arises in which a new feature has been committed to ``dev``, meaning it is to be included in the release, but during integration tests issues are found and it is decided that the feature should be excluded from the release. In this situation the feature is removed from the ``dev`` branch and moved back to a feature branch. The release branch is then recreated and merged once again with ``dev``. 
 
-1. First step is to recreate the feature branch if it does not exist, which it should. However if it was deleted the following steps should be followed, otherwise skip the next step.
+1. First step is to recreate the feature branch if it does not exist, which it should. However if it was deleted the following steps should be followed, otherwise skip to step two.
+
+    TODO: there should be an easier way to do this
 
     1. Recreate the feature branch off of the ``dev`` branch, from a commit before the feature was merged into ``dev``:
 
