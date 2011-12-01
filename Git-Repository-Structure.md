@@ -77,9 +77,9 @@ Merging a release branch with the ``master`` branch:
 
 ## Development Process
 
-In general you should **never** commit directly to the ``master`` branch. The only exception to this is immediately after a release when the current release branch is merged back into ``master``. This operation will be performed by the "release manager". 
+In general you should **never** commit directly to the ``master`` branch. The only exception to this rule is immediately after a release when the current release branch is merged back into ``master``. This operation will be performed by the "release manager". 
 
-When doing development, in general you should never be working directly on the ``dev`` branches. Instead always create a branch for your work, and merge it back into ``dev`` when the feature, bug fix, etc... has been completed. This helps to keep the history on the ``dev`` branch clean and organized, protecting from cases where we think a change will be a simple single commit, but ends up being multiple fragmented commits. 
+When doing development, in general you should never be working directly on the ``dev`` branches. Instead always create a branch for your work, and merge it back into ``dev`` when the feature, bug fix, etc... has been completed. While it might seem onerous to create a branch for a trivial change but it helps to keep the history on the ``dev`` branch clean and organized, protecting from cases where we think a change will be a simple single commit, but ends up being multiple fragmented commits. 
 
 
 ## Releasing
