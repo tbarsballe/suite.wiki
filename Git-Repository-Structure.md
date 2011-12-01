@@ -26,6 +26,7 @@ All work is done in a developers forked repository, and from there changes are p
 
         git remote add tschaub git://github.com/tschaub/suite.git
 
+
 ## Repository Branches
 
 The repository contains two primary branches: `master` and `dev`. The `master` branch represents the state of the "current release" of the suite. That is only ever contains code that has been tested and is considered release ready. This branch is by definition stable. Conversely, the `dev` branch is where all development occurs and is unstable by nature.
@@ -54,6 +55,7 @@ Merging a feature branch:
     git merge myfeature
     git branch -d myfeature
 
+
 ### Release branches
 
 Release branches are used to accumulate features and fixes from the `dev` branch, in preparation for a release. A release branch *branches from* the `master` branch, and always *merges back into* the `master` branch. Commits from the `dev` branch are *merged into* release branches. The naming convention for a release branch is `r<major>.<minor>.<patch>`. For example, `r2.4.0`. 
@@ -71,3 +73,14 @@ Merging a release branch with the ``master`` branch:
     git checkout master
     git merge r2.4.0
     git branch -d r2.4.0
+
+
+## Development Process
+
+In general you should **never** commit directly to the ``master`` branch. The only exception to this is immediately after a release when the current release branch is merged back into ``master``. This operation will be performed by the "release manager". 
+
+When doing development, in general you should never be working directly on the ``dev`` branches. Instead always create a branch for your work, and merge it back into ``dev`` when the feature, bug fix, etc... has been completed. This helps to keep the history on the ``dev`` branch clean and organized, protecting from cases where we think a change will be a simple single commit, but ends up being multiple fragmented commits. 
+
+
+## Releasing
+
