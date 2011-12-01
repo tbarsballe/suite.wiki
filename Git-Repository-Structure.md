@@ -1,4 +1,4 @@
-Describes the git repository structure and branching model used for the suite project.
+Describes the git repository structure and branching model used for the suite project. This process was inspired by http://nvie.com/posts/a-successful-git-branching-model/.
 
 ## Repository Distribution
 
