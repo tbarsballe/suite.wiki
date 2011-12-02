@@ -43,15 +43,16 @@ The development branch where all feature development goes on. This branch is the
 
 ### Feature branches
 
-Feature branches are used to develop new features, or to work on a bug fix. A feature branche *branches from* the `dev` branch, and always *merges back into* the `dev` branch. 
+Feature branches are used to develop new features, or to work on a bug fix. A feature branch *branches from* the `dev` branch, and always *merges back into* the `dev` branch. 
 
 Creating a feature branch:
 
     git checkout -b myfeature dev
 
-Merging a feature branch:
+Merging a feature branch (making sure you have the latest from the canonical repository):
 
     git checkout dev
+    git pull opengeo dev
     git merge myfeature
 
 **Note**: Feature branches are not deleted until after a release. The reason being in case a feature must be rolled back.
