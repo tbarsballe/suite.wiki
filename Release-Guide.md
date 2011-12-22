@@ -2,6 +2,8 @@ Guide to building a release of the OpenGeo Suite.
 
 ## Prerequisites
 
+* write access to canonical git repository
+
 ## Create release branch
 
 A dedicated branch is created from ``master`` to prepare the release. 
@@ -28,6 +30,14 @@ After updating versions commit the result.
 
     % git add .
     % git commit -m "updating version numbers for <RELEASE>"
+
+## Push release branch
+
+Push the release branch up to the canonical repository.
+
+    % git push opengeo <RELEASE>
+
+
 
 
 
