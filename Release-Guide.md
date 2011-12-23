@@ -41,8 +41,31 @@ Push the release branch up to the canonical repository.
 
     % git push opengeo <RELEASE>
 
+## Perform the release build
 
+Go to https://astromech.opengeo.org/jenkins/job/suite/ and start the ``suite`` job with the following parameters:
 
+* ``REV`` - The name of the release branch, example "2.4.4"
+* ``DIST_PATH`` - Choose "stable" for a release candidate, or "release" for the official final release build
+
+## Test the Windows and OSX installers:
+
+Upon a successful release build, installers should be located at:
+
+* ``http://suite.opengeo.org/winbuilds/<DIST_PATH>/`` 
+* ``http://suite.opengeo.org/osxbuilds/<DIST_PATH>/``
+
+For release candidates:
+
+* http://suite.opengeo.org/winbuilds/stable
+* http://suite.opengeo.org/osxbuilds/stable
+
+For final releases:
+
+* http://suite.opengeo.org/winbuilds/release
+* http://suite.opengeo.org/osxbuilds/release
+
+## Build preliminary Linux packages
 
 
 
