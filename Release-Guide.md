@@ -67,6 +67,33 @@ For final releases:
 
 ## Build preliminary Linux packages
 
+Next step is to build the linux packages for the distros we support, and populate the package repositories. We maintain two sets of package repositories:
 
+* ``test`` - The "staging" or "testing" repositories used to test packages before we push them into production
+* ``production`` - The public facing repository that users see
 
+Before any release we *always* populate the test repository first to test both a fresh install of the packages, and test an upgrade.
 
+For each of the linux packaging servers:
+
+Ubuntu 10.04:
+
+* https://packaging-u1040-32.dev.opengeo.org/hudson/
+* https://packaging-u1040-64.dev.opengeo.org/hudson/
+
+CentOS 5:
+
+* https://packaging-c55-32.dev.opengeo.org/hudson/
+* https://packaging-c55-64.dev.opengeo.org/hudson/
+
+Start the ``build-all`` job with the following parameters:
+
+* ``DIST_PATH`` - same value used for the primary release build
+* ``REPO`` - "test"
+
+Upon success the following repositories should be populated with the new packages.
+
+* http://apt.opengeo.org/test
+* http://yum.opengeo.org/test/centos
+
+**Note**: It is important that you manually verify through the hudson interface that all package jobs successfully completed. Failures occur often due to network issues on our packaging servers. For any jobs that failed you can invoke them again individually, using the same parameters passed to the ``build-all`` job. 
