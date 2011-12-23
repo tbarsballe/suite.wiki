@@ -2,7 +2,11 @@ Guide to building a release of the OpenGeo Suite.
 
 ## Prerequisites
 
-* write access to canonical git repository
+### Write access to canonical git repository
+
+In order to push the release branch to the opengeo repository, you must be able to write to it. If for some reason you cloned the repo with the git read only url, you can easily change it:
+
+    % git remote set-url opengeo git@github.com:opengeo/suite.git
 
 ## Create release branch
 
