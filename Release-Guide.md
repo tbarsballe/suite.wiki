@@ -14,7 +14,7 @@ A dedicated branch is created from ``master`` to prepare the release.
 
     % git checkout -b <RELEASE> master
 
-Use the branch naming convention ``<major>.<minor>.<patch>[-<tag>]``. Examples would be "2.4.4" and "2.4.4-RC1". 
+Use the branch naming convention ``<major>.<minor>.<patch>[-<tag>]``. Examples would be "r2.4.4" and "r2.4.4-RC1". 
 
 ## Merge release branch with dev
 
