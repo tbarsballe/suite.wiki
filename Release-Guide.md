@@ -12,9 +12,9 @@ In order to push the release branch to the opengeo repository, you must be able 
 
 A dedicated branch is created from ``master`` to prepare the release. 
 
-    % git checkout -b <RELEASE> master
+    % git checkout -b <RELEASE_BRANCH> master
 
-Use the branch naming convention ``<major>.<minor>.<patch>[-<tag>]``. Examples would be "r2.4.4" and "r2.4.4-RC1". 
+Use the branch naming convention ``r<major>.<minor>.<patch>``. Example would be "r2.4.4".
 
 ## Merge release branch with dev
 
@@ -22,30 +22,66 @@ The release branch is merged with ``dev``, bringing in all features to be includ
 
     % git merge dev
 
-## Update version numbers on release branch
+## Push a release candidate
+
+Typically a number of release candidates will be built before the final release.
 
 Use the ``update_versions.sh`` script to update all version numbers.
 
     % update_versions.sh <FROM> <TO>
 
-``FROM`` should be a SNAPSHOT version, like "2.4-SNAPSHOT". ``TO`` should be the same as the name of the branch, like "2.4.4". 
+``FROM`` should be a SNAPSHOT version, like "2.4-SNAPSHOT". ``TO`` should be the name of the release suffixed with a release candidate tag, something like "2.4.4-RC1".
 
 After updating versions commit the result.
 
     % git add .
-    % git commit -m "updating version numbers for <RELEASE>"
-
-## Push release branch
+    % git commit -m "updating version numbers to <TO>"
 
 Push the release branch up to the canonical repository.
 
-    % git push opengeo <RELEASE>
+    % git push opengeo <RELEASE_BRANCH>
+
+Tag the release branch using a tag name of the form ``<major>.<minor>.<patch>-<rc>`` where ``rc`` is something like "RC1", "RC2", "BETA1", etc..
+
+    % git tag <TAG>
+
+Push the tag.
+
+    % git push opengeo <TAG>
+
+Fire off a release build. See section "Perform the release build" for more info.
+
+## Push the final release
+
+After a release candidate has been accepted as final it is time to push the final release.
+
+Use the ``update_versions.sh`` script to update all version numbers to the final release number.
+
+    % update_versions.sh <FROM> <RELEASE>
+
+``FROM`` will be the last release candidate version, ``RELEASE`` is the final release version.
+
+Add and commit the result.
+
+    % git add .
+    % git commit -m "updating version numbers to <RELEASE>"
+
+Check out the master branch and merge the release branch into it.
+
+    % git checkout master
+    % git merge <RELEASE_BRANCH>
+    
+Tag master and push it.
+
+    % git tag master <RELEASE>
+    % git push opengeo master
+    % git push opengeo <RELEASE
 
 ## Perform the release build
 
 Go to https://astromech.opengeo.org/jenkins/job/suite/ and start the ``suite`` job with the following parameters:
 
-* ``REV`` - The name of the release branch, example "2.4.4"
+* ``REV`` - The name of the release tag, examples: "2.4.4-RC1", "2.4.4"
 * ``DIST_PATH`` - Choose "stable" for a release candidate, or "release" for the official final release build
 
 ## Test the Windows and OSX installers:
