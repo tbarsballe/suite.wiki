@@ -1,8 +1,8 @@
-Describes the git repository structure and branching model used for the suite project. This process was inspired by http://nvie.com/posts/a-successful-git-branching-model/.
+Describes the git repository structure and branching model used for the suite project. 
 
 ## Repository Distribution
 
-The git repository at https://github.com/opengeo/suite is the "canonical" repository. It is the authoritative copy of the suite code base. In addition to this central repository, each developer has their own fork of this repository. For example:
+The git repository at https://github.com/boundlessgeo/suite is the "canonical" repository. It is the authoritative copy of the suite code base. In addition to this central repository, each developer has their own fork of this repository. For example:
 
  * https://github.com/jdeolive/suite
  * https://github.com/tschaub/suite
@@ -20,7 +20,7 @@ All work is done in a developers forked repository, and from there changes are p
 
  1. Setup the ``opengeo`` remote pointing to the canonical repository:
 
-        git remote add opengeo git@github.com:opengeo/suite.git
+        git remote add opengeo git@github.com:boundlessgeo/suite.git
 
  1. Setup additional remotes for other developers from which you plan to pull changes from:
 
@@ -29,114 +29,98 @@ All work is done in a developers forked repository, and from there changes are p
 
 ## Repository Branches
 
-The repository contains two primary branches: `master` and `dev`. The `master` branch represents the state of the "current release" of the suite. That is only ever contains code that has been tested and is considered release ready. This branch is by definition stable. Conversely, the `dev` branch is where all development occurs and is unstable by nature.
-
-In addition to the two primary branches, a number of supplementary branches are used in day to day suite development. These branches are shorter lived and often don't make it into the canonical repository, living only in a developers forked repository.
-
 ### Master branch
 
-The primary stable branch. Releases branches are *merged into* this branch during a release, and this branch *merges into* the ``dev`` branch after a release.
+The primary branch of the repository and the branch where all feature development goes on. This branch is the parent of all other branches (with the exception of a release being created from a maintenance branch). 
 
-### Dev branch
+### Maintenance Branches
 
-The development branch where all feature development goes on. This branch is the parent of all feature and bugfix branches. 
+Branches corresponding to previous minor version of the suite. Typically these branches lay dormant with the exception of a case arising of issuing a patch release for an older suite version. For example:
+
+  * 3.0.x
+  * 3.1.x 
+  * 4.0.x
+
+The suite team typically only does development on the `master` branch at any given time so these branches aren't changed much past initial creation. But they allow for the ability to easily issue patch releases for older versions.
 
 ### Feature branches
 
-Feature branches are used to develop new features, or to work on a bug fix. A feature branch *branches from* the `dev` branch, and always *merges back into* the `dev` branch. 
+Feature branches are used to develop new features, or to work on a bug fix. A feature branch *branches from* the `master` branch, and always *merges back into* the `master` branch. 
 
 Creating a feature branch:
 
-    git checkout -b myfeature dev
+    git checkout -b myfeature master
 
 Merging a feature branch (making sure you have the latest from the canonical repository):
 
-    git checkout dev
-    git pull opengeo dev
+    git checkout master
+    git pull opengeo master
     git merge myfeature
 
-**Note**: Feature branches are not deleted until after a release. The reason being in case a feature must be rolled back.
+These branches are shorter lived and often don't make it into the canonical repository, living only in a developers forked repository.
 
 ### Release branches
 
-Release branches are used to accumulate features and fixes from the `dev` branch, in preparation for a release. A release branch *branches from* the `master` branch, and always *merges back into* the `master` branch. Commits from the `dev` branch are *merged into* release branches. The naming convention for a release branch is `r<major>.<minor>.<patch>`. For example, `r2.4.0`. 
+Release branches are used as a temporary place to prepare the master branch (or a maintenance branch) for release. A release branch *branches from* the `master` (or maintenance) branch but *is not* merged back in. Instead once the branch is ready for release it is tagged and the tag pushed up the canonical repository. 
+
+The naming convention for a release branch is `r<major>.<minor>[.<patch>]`. For example: `r4.0` or `r4.0.1`
 
 Creating a release branch:
 
-    git checkout -b r2.4.0 master
+    git checkout -b r4.1 master
 
-Pulling all features from the `dev` branch:
+Updating version numbers on a release branch:
 
-    git merge dev
+    ./update_versions.sh 4-SNAPSHOT 4.1
+    git add .
+    git commit -m "updated version numbers to 4.1"
 
-Merging a release branch with the ``master`` branch:
+Pulling in new changes from the master branch:
 
+    git merge master
+
+Final tagging of release branch:
+
+    git tag 4.1
+    git push upstream 4.1
     git checkout master
-    git merge r2.4.0
-    git branch -d r2.4.0
-
+    git branch -D r4.1
 
 ## Development Process
 
-In general you should **never** commit directly to the ``master`` branch. The only exception to this rule is immediately after a release when the current release branch is merged back into ``master``. This operation will be performed by the "release manager". 
-
-When doing development, in general you should never be working directly on the ``dev`` branch. Instead always create a branch for your work, and merge it back into ``dev`` when the feature, bug fix, etc... has been completed. While it might seem onerous to create a branch for a trivial change but it helps to keep the history on the ``dev`` branch clean and organized, protecting from cases where we think a change will be a simple single commit, but ends up being multiple fragmented commits. 
-
-During a release iteration, feature branches are kept around until after the release has been tagged, at which time they are deleted. The reason for this is to make it easier to deal with situation in which a feature must be rolled back from the ``dev`` branch, and excluded from the release.
-
+In general the target for development work is always the `master` branch. However it is **strongly** recommended that for any non-trivial change you don't work directly on ``master`` but work on a feature branch. Even for trivial changes feature branches are commended. While it might seem onerous to create a branch for a trivial change but it helps to keep the history on the ``master`` branch clean and organized, protecting from cases where we think a change will be a simple single commit, but ends up being multiple fragmented commits. 
 
 ### Releasing
 
-Performing a new release involves creating a new release branch, and merging changes from ``dev`` into it. The release branch is a temporary staging ground that used to integrate and test the changes incoming from ``dev``. Once the release is tested and considered ready, the release branch is merged into ``master``. The release branch is then deleted and the release is officially tagged. Post release the ``master`` branch is merged back into the ``dev`` branch.
+Performing a new release involves creating a new release branch from `master`. The release branch is a temporary staging ground that is used for updating version numbers so that we don't repeatedly change version numbers on master. 
+
+Once the release is tested and considered ready, the release branch is tagged and the tag is pushed up to the canonical repository. The local release branch is then deleted.
 
 Creating a release branch:
 
-    git checkout -b r2.4.0 master
+    git checkout -b r4.0 master
 
-Merging in changes from ``dev``:
+Updating version numbers:
 
-    git merge dev
+    ./update_versions.sh 4-SNAPSHOT 4.0
+    git add .
+    git commit -m "updating version numbers to 4.0"
 
-Merging changes from release branch to ``master``:
+Merging in more changes from master (perhaps due to a last minute bug fix):
 
     git checkout master
-    git merge r2.4.0
-    git branch -d r2.4.0
+    git pull upstream master
+    git checkout r4.0
+    git merge master
 
-Tagging the release:
+Tagging the release
 
-    git tag 2.4.0
+    git checkout r4.0
+    git tag 4.0
+    git push upstream 4.0
+    git checkout master
+    git branch -D r4.0
 
-
-Often the situation arises in which a new feature has been committed to ``dev``, meaning it is to be included in the release, but during integration tests issues are found and it is decided that the feature should be excluded from the release. In this situation the feature is removed from the ``dev`` branch and moved back to a feature branch. The release branch is then recreated and merged once again with ``dev``. 
-
-1. First step is to recreate the feature branch if it does not exist, which it should. However if it was deleted the following steps should be followed, otherwise skip to step two.
-
-    TODO: there should be an easier way to do this
-
-    1. Recreate the feature branch off of the ``dev`` branch, from a commit before the feature was merged into ``dev``:
-
-            git checkout -b myfeature dev <commit>
-
-    1. Cherry pick the commits from ``dev`` for the feature:
-
-            git cherry-pick <commit1>
-            git cherry-pick <commit2>
-
-1. Switch back to ``dev`` and roll back the feature commits:
-
-        git checkout dev
-        git diff -R <commit1> > patch1
-        git diff -R <commit2> > patch2
-        patch -p1 < patch1
-        patch -p1 < patch2
-        git add .
-        git commit -m "rolling back feature ..."
-
-1. Rebase the feature branch to top of ``dev``:
-
-        git checkout myfeature
-        git rebase dev
        
 
 
