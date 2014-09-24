@@ -7,7 +7,7 @@ List of icons available for use when editing a style.
  * GET app/backend/layers/<workspace>/<layer>/style/icons
  * GET http://horizon.boundlessgeo.com/geoserver/app/backend/layers/medford/medford:streets/style/icons
 
-HTTP 400 OK:
+HTTP 200 OK:
 
 ```
 [{"name":"elementary_school10.png","mime":"image\/png","format":"png"},
@@ -46,7 +46,7 @@ Upload provided file:
 
  * PUT http://horizon.boundlessgeo.com/geoserver/app/backend/layers/medford/medford:streets/style/icons/schools.properties
 
-400 OK - message body contains relative URL suitable for use as external graphic
+200 OK - message body contains relative URL suitable for use as external graphic
 
 ```
 schools.properties
