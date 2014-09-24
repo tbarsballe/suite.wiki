@@ -3,21 +3,35 @@ Icons are provided in the following formats:
 * Icons: png, gif, jpg, jepg, svg
 * Bulk: properties, ttf
 
-# Icons List
+# GET Icons
 
 List of icons available for use when editing a style.
 
  * http://horizon.boundlessgeo.com/geoserver/app/backend/layers/medford/medford:streets/style/icons
 
-Result:
+HTTP 400 OK:
 
 ```
 { ...
 }
 ```
 
-Icons used by the style are marked.
+Notes:
 
+* Icons used by the style are marked.
+
+# PUT Icons
+
+Upload provided file:
+
+ * PUT http://horizon.boundlessgeo.com/geoserver/app/backend/layers/medford/medford:streets/style/icons/schools.properties
+
+400 OK - message body contains relative URL suitable for use as external graphic
+
+```
+schools.properties
+```
+  
 # Workspace Contents
 
 Structure of the medford data directory for the above examples:
