@@ -26,11 +26,12 @@ HTTP 400 OK:
  {"name":"OR_23818.png","mime":"image\/png","format":"png","used":true},
  {"name":"OR_6215.png","mime":"image\/png","format":"png","used":true},
  {"name":"OR_6218.png","mime":"image\/png","format":"png","used":true},
+]
 ```
 
 Notes:
 
-* Icons used by the style are marked.
+* used=true marks icons in use by style
 
 # PUT Icons
 
