@@ -1,15 +1,11 @@
-Icons are provided in the following formats:
-
-* Icons: png, gif, jpg, jepg, svg
-* Bulk: properties, ttf
+API to support icon use in style editor.
 
 # GET Icons
 
-List of icons available for use when editing a style.
+ * GET app/backend/layers/<workspace>/<layer>/style/icons
+ * GET http://horizon.boundlessgeo.com/geoserver/app/backend/layers/medford/medford:streets/style/icons
 
- * http://horizon.boundlessgeo.com/geoserver/app/backend/layers/medford/medford:streets/style/icons
-
-HTTP 400 OK:
+HTTP 400 OK: list of icons available for use when editing a style.
 
 ```
 { ...
@@ -23,6 +19,13 @@ Notes:
 # PUT Icons
 
 Upload provided file:
+
+ * PUT app/backend/layers/<workspace>/<layer>/style/icons/<filename>
+   
+   Icons are provided in the following formats:
+
+   * Icons: png, gif, jpg, jpeg, svg
+   * Bulk: properties, ttf
 
  * PUT http://horizon.boundlessgeo.com/geoserver/app/backend/layers/medford/medford:streets/style/icons/schools.properties
 
