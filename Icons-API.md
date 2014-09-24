@@ -38,8 +38,8 @@ workspaces/medford/styles/highschool_school16.png  # icon
 workspaces/medford/styles/highschool_school20.png  # icon
 workspaces/medford/styles/streets.sld              # style definition
 workspaces/medford/styles/streets.xml              # config
-workspaces/medford/styles/OR_6215.png     # icon
-workspaces/medford/styles/OR_6213.png     # icon
-workspaces/medford/styles/OR_6216.png     # icon
-workspaces/medford/styles/OR_6220.png     # icon
+workspaces/medford/styles/OR_6215.png              # icon
+workspaces/medford/styles/OR_6213.png              # icon
+workspaces/medford/styles/OR_6216.png              # icon
+workspaces/medford/styles/OR_6220.png              # icon
 ```
