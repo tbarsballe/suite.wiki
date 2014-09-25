@@ -79,9 +79,9 @@ Edits a property of a layer.
 
 A partial layer representation. For example:
 
-   {
-     "title": "A new layer title"
-   }
+    {
+      "title": "A new layer title"
+    }
 
 ## Response
 
