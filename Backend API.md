@@ -1,5 +1,5 @@
-This API uses HTTP and Json to support the development of geoserver-ui.
+Backend HTTP/JSON API that powers the front end GeoServer application. It is not designed to be a "REST API", although it uses the same constructs. 
 
-* [Icons API](Icons API)
+* [Icons](Icons)
+* [Import](Imports)
 
-This is an HTTP API and is not required to be rest-ful or even rest-like.
