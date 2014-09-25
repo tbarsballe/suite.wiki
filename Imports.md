@@ -57,10 +57,10 @@ PUT /imports/<workspace>/<task>
 
 The request payload is the task object with additional data that needs to be specified by the user. From the example of setting the projection:
 
-{
-  "task": 1,
-  "proj": "epsg:3857"
-}
+    {
+      "task": 1,
+      "proj": "epsg:3857"
+    }
 
 ## Response:
 
