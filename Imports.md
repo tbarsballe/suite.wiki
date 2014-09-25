@@ -1,0 +1,1 @@
+Endpoint for uploading and importing file data into GeoServer.
