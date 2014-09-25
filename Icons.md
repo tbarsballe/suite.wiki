@@ -1,4 +1,4 @@
-API to support icon use in style editor.
+Endpoint to support icon use in style editor.
 
 # GET Icons
 
