@@ -4,7 +4,7 @@ Endpoint for uploading and importing file data into GeoServer.
 
 Upload and import a file. 
 
-POST /imports/<workspace>
+    POST /imports/<workspace>
 
 ## Request:
 
@@ -51,7 +51,7 @@ The response is an object with 5 properties:
 
 Update a task and reimport. 
 
-PUT /imports/<workspace>/<task>
+    PUT /imports/<workspace>/<task>
 
 ## Request:
 
