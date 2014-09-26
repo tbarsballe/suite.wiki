@@ -24,9 +24,11 @@ workspaces/medford/styles/OR_6218.png              # icon
 
 # GET Icons
 
+ * GET api/layers/\<workspace\>/\<layer\>/style/icons
+
 List of icons available for use when editing a style.
 
- * GET api/layers/\<workspace\>/\<layer\>/style/icons
+GET http://horizon.boundlessgeo.com/geoserver/app/backend/layers/medford/medford:streets/style/icons
 
 HTTP 200 OK:
 
@@ -51,8 +53,6 @@ HTTP 200 OK:
 ```
 
 Icons used by the style are marked with used=true.
-
-GET http://horizon.boundlessgeo.com/geoserver/app/backend/layers/medford/medford:streets/style/icons
 
 # PUT Icons
 
