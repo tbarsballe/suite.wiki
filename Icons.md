@@ -30,7 +30,7 @@ List of icons available for use when editing a style.
 
 ```
 [{"name":"<filename.png>",
-  "mime":"image\/png",
+  "mime":"image/png",
   "format":"png",
   "used":true
  }
@@ -44,22 +44,22 @@ GET http://horizon.boundlessgeo.com/geoserver/app/backend/layers/medford/medford
 HTTP 200 OK:
 
 ```
-[{"name":"elementary_school10.png","mime":"image\/png","format":"png"},
- {"name":"elementary_school13.png","mime":"image\/png","format":"png"},
- {"name":"elementary_school16.png","mime":"image\/png","format":"png"},
- {"name":"elementary_school20.png","mime":"image\/png","format":"png"},
- {"name":"high_school10.png","mime":"image\/png","format":"png"},
- {"name":"high_school13.png","mime":"image\/png","format":"png"},
- {"name":"high_school16.png","mime":"image\/png","format":"png"},
- {"name":"high_school20.png","mime":"image\/png","format":"png"},
- {"name":"middle_school10.png","mime":"image\/png","format":"png"},
- {"name":"middle_school13.png","mime":"image\/png","format":"png"},
- {"name":"middle_school16.png","mime":"image\/png","format":"png"},
- {"name":"middle_school20.png","mime":"image\/png","format":"png"},
- {"name":"OR_23815.png","mime":"image\/png","format":"png","used":true},
- {"name":"OR_23818.png","mime":"image\/png","format":"png","used":true},
- {"name":"OR_6215.png","mime":"image\/png","format":"png","used":true},
- {"name":"OR_6218.png","mime":"image\/png","format":"png","used":true},
+[{"name":"elementary_school10.png","mime":"image/png","format":"png"},
+ {"name":"elementary_school13.png","mime":"image/png","format":"png"},
+ {"name":"elementary_school16.png","mime":"image/png","format":"png"},
+ {"name":"elementary_school20.png","mime":"image/png","format":"png"},
+ {"name":"high_school10.png","mime":"image/png","format":"png"},
+ {"name":"high_school13.png","mime":"image/png","format":"png"},
+ {"name":"high_school16.png","mime":"image/png","format":"png"},
+ {"name":"high_school20.png","mime":"image/png","format":"png"},
+ {"name":"middle_school10.png","mime":"image/png","format":"png"},
+ {"name":"middle_school13.png","mime":"image/png","format":"png"},
+ {"name":"middle_school16.png","mime":"image/png","format":"png"},
+ {"name":"middle_school20.png","mime":"image/png","format":"png"},
+ {"name":"OR_23815.png","mime":"image/png","format":"png","used":true},
+ {"name":"OR_23818.png","mime":"image/png","format":"png","used":true},
+ {"name":"OR_6215.png","mime":"image/png","format":"png","used":true},
+ {"name":"OR_6218.png","mime":"image/png","format":"png","used":true},
 ]
 ```
 
