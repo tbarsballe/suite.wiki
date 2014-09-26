@@ -1,4 +1,4 @@
-Backend HTTP/JSON API that powers the front end GeoServer application. It is not designed to be a "REST API", although it uses the same constructs. 
+HTTP/JSON API that powers the GeoServer UI application.
 
 The following are the list of endpoints available through this API.
 
@@ -7,3 +7,4 @@ The following are the list of endpoints available through this API.
 * [Icons](Icons)
 * [Imports](Imports)
 
+Note this is not designed as a "REST API", although it uses the same constructs.
