@@ -114,6 +114,9 @@ Files that do not match a support filed extension / mime-type are ignored and no
 
 PUT http://horizon.boundlessgeo.com/geoserver/app/backend/layers/medford/medford:streets/style/icons/schools.properties
 
+***
+
+
 # GET Icon 
 
 Get indicated icon, or warning if format cannot be used.
@@ -126,4 +129,3 @@ Get indicated icon, or warning if format cannot be used.
 Delete indicated icon.
 
 * DELETE app/backend/layers/<workspace>/<layer>/style/icons/<filename> 
-
