@@ -1,8 +1,4 @@
-Endpoint to support icon use in style editor.
-
-***
-
-Structure of the medford data directory for the above examples:
+Endpoint to support icon use in style editor, examples reference medford data directory:
 
 ```
 workspaces/medford/styles/dem.xml                  # config
