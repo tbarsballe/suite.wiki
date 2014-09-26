@@ -44,3 +44,50 @@ Get a single workspace.
       "name": "opengeo", 
       "uri": "http://opengeo.org"
     }
+
+# POST workspace
+
+Creates a new workspace.
+
+    POST /backend/workspaces
+
+## Request:
+
+Workspace representation. 
+
+    {
+       "name": "foo",
+       "uri": "http://foo.org"
+    }
+
+## Response
+
+Representation of created workspace.
+
+    201 Created
+    {
+       "name": "foo",
+       "uri": "http://foo.org"
+    }
+
+# PUT workspace
+
+Edits an existing workspace.
+
+    PUT /backend/workspaces/<workspace>
+
+## Request 
+
+A partial workspace representation. For example:
+
+    { "name": "changed" }
+
+## Response
+
+Representation of modified workspace. 
+
+    {
+      "default": true, 
+      "name": "opengeo", 
+      "uri": "http://opengeo.org"
+    }
