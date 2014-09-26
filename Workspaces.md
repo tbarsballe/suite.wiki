@@ -91,3 +91,9 @@ Representation of modified workspace.
       "name": "opengeo", 
       "uri": "http://opengeo.org"
     }
+
+# DELETE workspace
+
+Removes an existing workspace.
+
+    DELETE /backend/workspaces/<workspace>
