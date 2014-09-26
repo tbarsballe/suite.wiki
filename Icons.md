@@ -28,6 +28,8 @@ List of icons available for use when editing a style.
 
  * GET api/layers/\<workspace\>/\<layer\>/style/icons
 
+HTTP 200 OK:
+
 ```
 [{"name":"<filename.png>",
   "mime":"image/png",
@@ -35,10 +37,10 @@ List of icons available for use when editing a style.
   "used":true
  }
 ]
-
 ```
 
 Icons used by the style are marked with used=true.
+
 GET http://horizon.boundlessgeo.com/geoserver/app/backend/layers/medford/medford:streets/style/icons
 
 HTTP 200 OK:
