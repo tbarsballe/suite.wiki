@@ -69,7 +69,7 @@ HTTP 200 OK:
 
 Upload provided file(s) to workspaces styles folder.
 
- * PUT app/backend/layers/<workspace>/<layer>/style/icons
+ * PUT app/backend/layers/\<workspace\>/\<layer\>/style/icons
    
 Request body is a multipart form data value, allowing multiple files to be uploaded.
 File names are preserved, both extension and mime type are checked.
@@ -114,15 +114,12 @@ Files that do not match a support filed extension / mime-type are ignored and no
 
 PUT http://horizon.boundlessgeo.com/geoserver/app/backend/layers/medford/medford:streets/style/icons/schools.properties
 
-***
-
-
-# GET Icon (Draft)
+# GET Icon (Draft - not implemented yet)
 
 Get indicated icon, or warning if format cannot be used.
 
-* GET app/backend/layers/<workspace>/<layer>/style/icons/<filename>
-* GET app/backend/layers/<workspace>/<layer>/style/icons/<filename>#code
+* GET app/backend/layers/<workspace>/<layer>/style/icons/\<filename\>
+* GET app/backend/layers/<workspace>/<layer>/style/icons/\<filename\>#code
 
 Was going to return a JSON bundle with:
 - Longer form of the icon list information - with any additional details you need
@@ -130,10 +127,10 @@ Was going to return a JSON bundle with:
 - List of "codes" for bulk icon sets (TTF and properties)
 - List of styles the icon is used in
 
-# DELETE Icon (Draft)
+# DELETE Icon (Draft - not implemented yet)
 
 Delete indicated icon:
 
-* DELETE app/backend/layers/<workspace>/<layer>/style/icons/<filename> 
+* DELETE app/backend/layers/\<workspace\>/\<layer\>/style/icons/\<filename\> 
 
 Was going to error this one out if the icon was in use still?
