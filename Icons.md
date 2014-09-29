@@ -117,15 +117,23 @@ PUT http://horizon.boundlessgeo.com/geoserver/app/backend/layers/medford/medford
 ***
 
 
-# GET Icon 
+# GET Icon (Draft)
 
 Get indicated icon, or warning if format cannot be used.
 
 * GET app/backend/layers/<workspace>/<layer>/style/icons/<filename>
 * GET app/backend/layers/<workspace>/<layer>/style/icons/<filename>#code
 
-# DELETE Icon
+Was going to return a JSON bundle with:
+- Longer form of the icon list information - with any additional details you need
+- Public URL to the ICON (if you want to preview)
+- List of "codes" for bulk icon sets (TTF and properties)
+- List of styles the icon is used in
 
-Delete indicated icon.
+# DELETE Icon (Draft)
+
+Delete indicated icon:
 
 * DELETE app/backend/layers/<workspace>/<layer>/style/icons/<filename> 
+
+Was going to error this one out if the icon was in use still?
