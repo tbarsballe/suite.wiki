@@ -26,7 +26,7 @@ workspaces/medford/styles/OR_6218.png              # icon
 
 List of icons available for use when editing a style.
 
- * GET api/layers/\<workspace\>/\<layer\>/style/icons
+ * GET /api/layers/\<workspace\>/\<layer\>/style/icons
 
 HTTP 200 OK:
 
@@ -69,7 +69,7 @@ HTTP 200 OK:
 
 Upload provided file(s) to workspaces styles folder.
 
- * PUT app/backend/layers/\<workspace\>/\<layer\>/style/icons
+ * PUT /api/layers/\<workspace\>/\<layer\>/style/icons
    
 Request body is a multipart form data value, allowing multiple files to be uploaded.
 File names are preserved, both extension and mime type are checked.
@@ -118,8 +118,8 @@ PUT http://horizon.boundlessgeo.com/geoserver/app/backend/layers/medford/medford
 
 Get indicated icon, or warning if format cannot be used.
 
-* GET app/backend/layers/<workspace>/<layer>/style/icons/\<filename\>
-* GET app/backend/layers/<workspace>/<layer>/style/icons/\<filename\>#code
+* GET /api/layers/<workspace>/<layer>/style/icons/\<filename\>
+* GET /api/layers/<workspace>/<layer>/style/icons/\<filename\>#code
 
 Was going to return a JSON bundle with:
 - Longer form of the icon list information - with any additional details you need
@@ -131,6 +131,6 @@ Was going to return a JSON bundle with:
 
 Delete indicated icon:
 
-* DELETE app/backend/layers/\<workspace\>/\<layer\>/style/icons/\<filename\> 
+* DELETE /api/layers/\<workspace\>/\<layer\>/style/icons/\<filename\> 
 
 Was going to error this one out if the icon was in use still?
