@@ -4,7 +4,7 @@ Endpoint for uploading and importing file data into GeoServer.
 
 Upload and import a file. 
 
-    POST /imports/<workspace>
+    POST /geoserver/app/backend/imports/<workspace>
 
 ## Request:
 
@@ -65,6 +65,5 @@ The request payload is the task object with additional data that needs to be spe
 ## Response:
 
 The response payload is the updated task object reflecting the new state of the task. If the task successfully executed the result will be the "completed" representation as above. 
-
 
 
