@@ -4,7 +4,7 @@ Endpoint for managing GeoServer Layers.
 
 Gets all layers in a workspace.
 
-    GET /backend/layers/<workspace>
+    GET /api/layers/<workspace>
 
 ## Response
 
@@ -24,7 +24,7 @@ Gets all layers in a workspace.
 
 Gets all layers in a workspace.
 
-    GET /backend/layers/<workspace>/<name>
+    GET /api/layers/<workspace>/<name>
 
 ## Response
 
@@ -73,7 +73,7 @@ Gets all layers in a workspace.
 
 Edits a property of a layer.
 
-    PUT|PATCH /backend/layers/<workspace>/<name>
+    PUT|PATCH /api/layers/<workspace>/<name>
 
 ## Request
 
@@ -96,7 +96,7 @@ A partial layer representation. For example:
 
 Deletes a layer.
 
-    DELETE /backend/layers/<workspace>/<name>
+    DELETE /api/layers/<workspace>/<name>
 
 ## Response
 
