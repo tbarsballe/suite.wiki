@@ -4,7 +4,7 @@ Endpoint for managing GeoServer Layers.
 
 Get list of all workspaces.
 
-    GET /backend/workspaces
+    GET /api/workspaces
 
 ## Response:
 
@@ -35,7 +35,7 @@ Get list of all workspaces.
 
 Get a single workspace.
 
-    GET /backend/workspaces/<workspace>
+    GET /api/workspaces/<workspace>
 
 ## Response:
 
@@ -49,7 +49,7 @@ Get a single workspace.
 
 Creates a new workspace.
 
-    POST /backend/workspaces
+    POST /api/workspaces
 
 ## Request:
 
@@ -74,7 +74,7 @@ Representation of created workspace.
 
 Edits an existing workspace.
 
-    PUT /backend/workspaces/<workspace>
+    PUT /api/workspaces/<workspace>
 
 ## Request 
 
@@ -96,4 +96,4 @@ Representation of modified workspace.
 
 Removes an existing workspace.
 
-    DELETE /backend/workspaces/<workspace>
+    DELETE /api/workspaces/<workspace>
