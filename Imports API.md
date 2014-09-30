@@ -49,9 +49,9 @@ The response is an object with 5 properties:
 
 # Update a Task
 
-Update a task and reimport. 
+Update a job and reimport. 
 
-    PUT /imports/<workspace>/<task>
+    PUT /imports/<workspace>/<id>
 
 ## Request:
 
