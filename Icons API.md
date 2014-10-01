@@ -154,16 +154,16 @@ Get indicated icon, or warning if format cannot be used.
 HTTP 200 OK:
 
 ```
-{"name":"<filename.png>",
+{ "name":"<filename.png>",
   "mime":"image/png",
   "format":"png",
   "url":"<base_url>/<workspace>/styles/<filename.png>",
   "styles":["medford:schools.xml"],
   "width":22,
   "height":22,
-  "file-created":"",
-  "file-modified":""
-  "file-size":""
+  "file-created":"Thursday, October 2, 2014 at 02:00:00",
+  "file-modified":"Thursday, October 2, 2014 at 02:00:00"
+  "file-size":"8724"
   ]
 }
 ```
@@ -171,26 +171,21 @@ HTTP 200 OK:
 HTTP 200 OK:
 
 ```
-{"name":"<filename.properties>",
+{ "name":"<filename.properties>",
   "mime":"text/x-java-properties",
   "format":"properties",
   "url":"<base_url>/<workspace>/styles/<filename.properties>",
   "styles":["medford:schools","medford:streets"]
   "codes":["middle_school","elementary_school","high_school","interstate"]
+  "file-created":"Thursday, October 2, 2014 at 02:00:00",
+  "file-modified":"Thursday, October 2, 2014 at 02:00:00"
+  "file-size":"8724"
   ]
 }
 ```
 
-Was going to return a JSON bundle with:
-- Longer form of the icon list information - with any additional details you need
-- Public URL to the ICON (if you want to preview)
-- List of "codes" for bulk icon sets (TTF and properties)
-- List of styles the icon is used in
-
-# DELETE Icon (Draft - not implemented yet)
+# DELETE Icon
 
 Delete indicated icon:
 
-* DELETE /api/layers/\<workspace\>/\<layer\>/style/icons/\<filename\> 
-
-Was going to error this one out if the icon was in use still?
+* DELETE /api/icons/\<workspace\>/\<filename.png\>
