@@ -1,6 +1,6 @@
 Endpoint to support icon use in style editor:
 
-* GET app/api/\<workspace\>/icons --> list of icons (including filename, format and url)
+* GET app/api/\<workspace\>/icons --> list of icons
 * PUT app/api/\<workspace\>/icons --> list of icons (including new filenames)
 * GET app/api/\<workspace\>/icons/\<filename.png\> --> icon summary
 * DELETE app/api/\<workspace\>/icons/\<filename.png\>
