@@ -148,7 +148,7 @@ HTTP 200 OK:
 }
 ```
 
-> (DRAFT For handling Bulk Icons
+> (DRAFT For handling Bulk Icons)
 > HTTP 200 OK:
 >
 > ```
