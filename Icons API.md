@@ -141,7 +141,7 @@ HTTP 200 OK:
   "mime":"image/png",
   "format":"png",
   "url":"<base_url>/<workspace>/styles/<filename.png>",
-  "styles":["medford:schools.xml"],
+  "styles":["medford:schools"],
   "width":22,
   "height":22
   ]
