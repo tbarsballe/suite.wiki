@@ -54,7 +54,6 @@ HTTP 200 OK:
 [{"name":"<filename.png>",
   "mime":"image/png",
   "format":"png",
-  "url":"<base_url>/<workspace>/styles/<filename.png>"
  }
 ]
 ```
@@ -67,38 +66,22 @@ Example Response:
 
 HTTP 200 OK:
 ```
-[{"name":"elementary_school10.png","mime":"image/png","format":"png",
-   url="http://horizon.boundlessgeo.com/geoserver/medford/styles/elementary_school10.png"},
- {"name":"elementary_school13.png","mime":"image/png","format":"png"
-   url="http://horizon.boundlessgeo.com/geoserver/medford/styles/elementary_school13.png"},
- {"name":"elementary_school16.png","mime":"image/png","format":"png"
-   url="http://horizon.boundlessgeo.com/geoserver/medford/styles/elementary_school16.png"},
- {"name":"elementary_school20.png","mime":"image/png","format":"png"
-   url="http://horizon.boundlessgeo.com/geoserver/medford/styles/elementary_school20.png"},
- {"name":"high_school10.png","mime":"image/png","format":"png"
-   url="http://horizon.boundlessgeo.com/geoserver/medford/styles/high_school10.png"},
- {"name":"high_school13.png","mime":"image/png","format":"png"
-   url="http://horizon.boundlessgeo.com/geoserver/medford/styles/high_school13.png"},
- {"name":"high_school16.png","mime":"image/png","format":"png"
-   url="http://horizon.boundlessgeo.com/geoserver/medford/styles/high_school16.png"},
- {"name":"high_school20.png","mime":"image/png","format":"png"
-   url="http://horizon.boundlessgeo.com/geoserver/medford/styles/high_school20.png"},
- {"name":"middle_school10.png","mime":"image/png","format":"png"
-   url="http://horizon.boundlessgeo.com/geoserver/medford/styles/middle_school10.png"},
- {"name":"middle_school13.png","mime":"image/png","format":"png"
-   url="http://horizon.boundlessgeo.com/geoserver/medford/styles/middle_school13.png"},
- {"name":"middle_school16.png","mime":"image/png","format":"png"
-   url="http://horizon.boundlessgeo.com/geoserver/medford/styles/middle_school16.png"},
- {"name":"middle_school20.png","mime":"image/png","format":"png"
-   url="http://horizon.boundlessgeo.com/geoserver/medford/styles/middle_school20.png"},
- {"name":"OR_23815.png","mime":"image/png","format":"png"
-   url="http://horizon.boundlessgeo.com/geoserver/medford/styles/OR_23815.png"},
- {"name":"OR_23818.png","mime":"image/png","format":"png"
-   url="http://horizon.boundlessgeo.com/geoserver/medford/styles/OR_23818.png"},
- {"name":"OR_6215.png","mime":"image/png","format":"png"
-   url="http://horizon.boundlessgeo.com/geoserver/medford/styles/OR_6215.png"},
- {"name":"OR_6218.png","mime":"image/png","format":"png"
-   url="http://horizon.boundlessgeo.com/geoserver/medford/styles/OR_6218.png"},
+[{"name":"elementary_school10.png","mime":"image/png","format":"png"},
+ {"name":"elementary_school13.png","mime":"image/png","format":"png"},
+ {"name":"elementary_school16.png","mime":"image/png","format":"png"},
+ {"name":"elementary_school20.png","mime":"image/png","format":"png"},
+ {"name":"high_school10.png","mime":"image/png","format":"png"},
+ {"name":"high_school13.png","mime":"image/png","format":"png"},
+ {"name":"high_school16.png","mime":"image/png","format":"png"},
+ {"name":"high_school20.png","mime":"image/png","format":"png"},
+ {"name":"middle_school10.png","mime":"image/png","format":"png"},
+ {"name":"middle_school13.png","mime":"image/png","format":"png"},
+ {"name":"middle_school16.png","mime":"image/png","format":"png"},
+ {"name":"middle_school20.png","mime":"image/png","format":"png"},
+ {"name":"OR_23815.png","mime":"image/png","format":"png"},
+ {"name":"OR_23818.png","mime":"image/png","format":"png"},
+ {"name":"OR_6215.png","mime":"image/png","format":"png"},
+ {"name":"OR_6218.png","mime":"image/png","format":"png"},
 ]
 ```
 
@@ -137,10 +120,10 @@ HTTP 201 CREATED
  {"name":"middle_school16.png","mime":"image\/png","format":"png"},
  {"name":"middle_school20.png","mime":"image\/png","format":"png"},
  {"name":"schools.properties","mime":"image\/png","format":"png"},
- {"name":"OR_23815.png","mime":"image\/png","format":"png","used":true},
- {"name":"OR_23818.png","mime":"image\/png","format":"png","used":true},
- {"name":"OR_6215.png","mime":"image\/png","format":"png","used":true},
- {"name":"OR_6218.png","mime":"image\/png","format":"png","used":true},
+ {"name":"OR_23815.png","mime":"image\/png","format":"png"},
+ {"name":"OR_23818.png","mime":"image\/png","format":"png"},
+ {"name":"OR_6215.png","mime":"image\/png","format":"png"},
+ {"name":"OR_6218.png","mime":"image\/png","format":"png"},
 ]
 ```
 
@@ -160,29 +143,24 @@ HTTP 200 OK:
   "url":"<base_url>/<workspace>/styles/<filename.png>",
   "styles":["medford:schools.xml"],
   "width":22,
-  "height":22,
-  "file-created":"Thursday, October 2, 2014 at 02:00:00",
-  "file-modified":"Thursday, October 2, 2014 at 02:00:00"
-  "file-size":"8724"
+  "height":22
   ]
 }
 ```
 
-HTTP 200 OK:
-
-```
-{ "name":"<filename.properties>",
-  "mime":"text/x-java-properties",
-  "format":"properties",
-  "url":"<base_url>/<workspace>/styles/<filename.properties>",
-  "styles":["medford:schools","medford:streets"]
-  "codes":["middle_school","elementary_school","high_school","interstate"]
-  "file-created":"Thursday, October 2, 2014 at 02:00:00",
-  "file-modified":"Thursday, October 2, 2014 at 02:00:00"
-  "file-size":"8724"
-  ]
-}
-```
+> (DRAFT For handling Bulk Icons
+> HTTP 200 OK:
+>
+> ```
+> { "name":"<filename.properties>",
+>   "mime":"text/x-java-properties",
+>   "format":"properties",
+>   "url":"<base_url>/<workspace>/styles/<filename.properties>",
+>   "styles":["medford:schools","medford:streets"]
+>   "codes":["middle_school","elementary_school","high_school","interstate"]
+>   ]
+> }
+> ```
 
 # DELETE Icon
 
