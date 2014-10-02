@@ -1,9 +1,14 @@
-Endpoint to support icon use in style editor:
+API Endpoint to support icon use in style editor:
 
 * GET app/api/\<workspace\>/icons --> list of icons
 * PUT app/api/\<workspace\>/icons --> list of icons (including new filenames)
 * GET app/api/\<workspace\>/icons/\<filename.png\> --> icon summary
 * DELETE app/api/\<workspace\>/icons/\<filename.png\>
+
+GeoServer endpoint (see #669):
+
+* GET styles/\<filename.png\> --> global styles directory
+* GET \<workspace\>/styles/\<filename.png\> --> workspace styles directory
 
 Icons formats:
 
