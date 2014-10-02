@@ -5,7 +5,7 @@ API Endpoint to support icon use in style editor:
 * GET app/api/\<workspace\>/icons/\<filename.png\> --> icon summary
 * DELETE app/api/\<workspace\>/icons/\<filename.png\>
 
-GeoServer endpoint (see #669):
+GeoServer endpoint (see [#669](https://github.com/boundlessgeo/suite/issues/669)):
 
 * GET styles/\<filename.png\> --> global styles directory
 * GET \<workspace\>/styles/\<filename.png\> --> workspace styles directory
