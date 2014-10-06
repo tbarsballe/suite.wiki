@@ -1,11 +1,11 @@
 API for managing maps (represented in GeoServer admin as a LayerGroup).
 
-* GET [http://localhost:8080/geoserver/app/api/maps/medford](http://localhost:8080/geoserver/app/api/maps/medford) - list maps in workspace
-* GET [http://localhost:8080/geoserver/app/api/maps/medford/medford](http://localhost:8080/geoserver/app/api/maps/medford/medford) - map definition
-* POST http://localhost:8080/geoserver/app/api/maps/medford - create with name provided by json object
+* GET [http://localhost:8080/geoserver/app/api/maps/medford](http://localhost:8080/geoserver/app/api/maps/medford) <br/> list maps in workspace
+* GET [http://localhost:8080/geoserver/app/api/maps/medford/medford](http://localhost:8080/geoserver/app/api/maps/medford/medford) <br/> map definition
+* POST http://localhost:8080/geoserver/app/api/maps/medford <br/> create with name provided by json object
 * DELETE http://localhost:8080/geoserver/app/api/maps/medford/medford
-* PATCH http://localhost:8080/geoserver/app/api/maps/medford/medford - partial update
-* PUT http://localhost:8080/geoserver/app/api/maps/medford/medford - update content
+* PATCH http://localhost:8080/geoserver/app/api/maps/medford/medford <br/> partial update
+* PUT http://localhost:8080/geoserver/app/api/maps/medford/medford <br/> update content
 
 ## List Maps
 
