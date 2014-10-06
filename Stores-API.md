@@ -29,6 +29,23 @@ List data storage:
 ]
 ```
 
+Where:
+
+ * format: Datastore name provided by GeoTools (so while we cannot change this directly it may be useful)
+ * type: is an educated guess based on data storage connection parameters. 
+   
+   * FILE: If the connection parameters include a file or directory (or if the url refers to a File). Connecting requires file selection.
+   * DATABASE: If the connection parameters include dbtype. Connecting requires test of database connection.
+   * SERVICE: For cascading WMS or WFS. Connecting requires test of GetCapabilities URL.
+   * GENERIC: No special user-interface required
+
+* kind: kind of content being represented.
+  
+  * RASTER: Raster "Coverage Store" information.
+  * VECTOR: Vector "Data Store" information.
+  * CASCADE: Used for external WMS Service.
+  * OTHER: Not currently used.
+
 ### GET Store
 
 **HTTP 200 OK**:
