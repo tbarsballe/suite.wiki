@@ -12,12 +12,16 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 List of maps available for use.
 
 * GET api/maps/\<workspace\>
-* http://localhost:8080/geoserver/app/api/maps/medford
+* GET [http://localhost:8080/geoserver/app/api/maps/medford](http://localhost:8080/geoserver/app/api/maps/medford)
+
+HTTP OK
 
 ```
 [
   {
+    "name": "medford",
     "title": "Medford, OR",
+    "description": "Spatial data courtesy of the City of Medford, Oregon <http:\/\/www.ci.medford.or.us\/> and the Jackson County Geographic Information System (GIS) Services <http:\/\/www.smartmap.org\/>.",
     "proj": {
       "unit": "degrees",
       "srs": "EPSG:4326",
@@ -33,55 +37,7 @@ List of maps available for use.
       "north": 42.398,
       "east": -122.787,
       "west": -122.911
-    },
-    "description": "Spatial data courtesy of the City of Medford, Oregon <http:\/\/www.ci.medford.or.us\/> and the Jackson County Geographic Information System (GIS) Services <http:\/\/www.smartmap.org\/>.",
-    "layers": [
-      {
-        "workspace": "medford",
-        "name": "schools"
-      },
-      {
-        "workspace": "medford",
-        "name": "police"
-      },
-      {
-        "workspace": "medford",
-        "name": "hospitals"
-      },
-      {
-        "workspace": "medford",
-        "name": "wetlands"
-      },
-      {
-        "workspace": "medford",
-        "name": "hydro"
-      },
-      {
-        "workspace": "medford",
-        "name": "streets"
-      },
-      {
-        "workspace": "medford",
-        "name": "parks"
-      },
-      {
-        "workspace": "medford",
-        "name": "zoning"
-      },
-      {
-        "workspace": "medford",
-        "name": "buildings"
-      },
-      {
-        "workspace": "medford",
-        "name": "citylimits"
-      },
-      {
-        "workspace": "medford",
-        "name": "elevation"
-      }
-    ],
-    "name": "medford"
+    }
   }
 ]
 ```
