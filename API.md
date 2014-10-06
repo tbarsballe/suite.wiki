@@ -6,6 +6,7 @@ The following are the list of endpoints available through this API.
 * [Maps](Maps API)
 * [Layers](Layers API)
 * [Icons](Icons API)
+* [Stores](Stores API)
 * [Imports](Imports API)
 
 Note this is not designed as a "REST API", although it uses the same HTTP protocol.
