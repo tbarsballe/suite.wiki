@@ -90,3 +90,8 @@ Map definition including list of layers.
   ]
 }
 ```
+
+Where:
+
+* metadata: author, created, modified and change are optional.
+* created and modified: insert appropriate ISO date format here
