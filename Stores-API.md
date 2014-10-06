@@ -35,10 +35,10 @@ List data storage:
 
 ```
 { "enabled": true,
-  "connection": [
-    { "url": "file:workspaces\/medford\/data" },
-    { "namespace": "http:\/\/medford.opengeo.org"}
-  ],
+  "connection": {
+    "url": "file:workspaces\/medford\/data",
+    "namespace": "http:\/\/medford.opengeo.org"
+  },
   "workspace": "medford",
   "description": "Medford Shapefiles",
   "name": "med_shp",
