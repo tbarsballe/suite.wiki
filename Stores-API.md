@@ -1,0 +1,1 @@
+API for managing data storage (file, database or service).
