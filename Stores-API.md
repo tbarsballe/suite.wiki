@@ -7,15 +7,17 @@ API for managing data storage (file, database or service).
 ### LIST
 
 ```
-[{"enabled":true,
-  "workspace":WorkspaceInfoImpl[medford],
-  "description":"Medford Shapefiles",
-  "name":"med_shp",
-  "type":"Directory of spatial files"},
- {"enabled":true,
-  "workspace":WorkspaceInfoImpl[medford],
-  "description":"Medford Digital Elevation Model",
-  "name":"dem_tiff",
-  "type":"GeoTIFF"}
+[{  "enabled": true,
+    "workspace": "medford",
+    "description": "Medford Shapefiles",
+    "name": "med_shp",
+    "type": "Directory of spatial files"
+  },
+  { "enabled": true,
+    "workspace": "medford",
+    "description": "Medford Digital Elevation Model",
+    "name": "dem_tiff",
+    "type": "GeoTIFF"
+  }
 ]
 ```
