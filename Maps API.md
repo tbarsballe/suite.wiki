@@ -7,19 +7,20 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 * PATCH http://localhost:8080/geoserver/app/api/maps/medford/medford - partial update
 * PUT http://localhost:8080/geoserver/app/api/maps/medford/medford - update content
 
-## GET Maps
+## List Maps
 
 List of maps available for use.
 
 * GET api/maps/\<workspace\>
 * GET [http://localhost:8080/geoserver/app/api/maps/medford](http://localhost:8080/geoserver/app/api/maps/medford)
 
-HTTP OK
+**HTTP 200 OK**
 
 ```
 [
   {
     "name": "medford",
+    "workspace": "medford",
     "title": "Medford, OR",
     "description": "Spatial data courtesy of the City of Medford, Oregon <http:\/\/www.ci.medford.or.us\/> and the Jackson County Geographic Information System (GIS) Services <http:\/\/www.smartmap.org\/>.",
     "proj": {
@@ -27,7 +28,6 @@ HTTP OK
       "srs": "EPSG:4326",
       "type": "geographic"
     },
-    "workspace": "medford",
     "bbox": {
       "center": [
         -122.849,
@@ -40,4 +40,53 @@ HTTP OK
     }
   }
 ]
+```
+
+## Get Map
+
+Map definition including list of layers.
+
+* GET http://localhost:8080/geoserver/app/api/maps/medford/medford
+
+**HTTP 200 OK**
+
+```
+{
+  "name": "medford",
+  "workspace": "medford",
+  "title": "Medford, OR",
+  "description": "Spatial data courtesy of the City of Medford, Oregon <http:\/\/www.ci.medford.or.us\/> and the Jackson County Geographic Information System (GIS) Services <http:\/\/www.smartmap.org\/>.",
+  "proj": {
+    "unit": "degrees",
+    "srs": "EPSG:4326",
+    "type": "geographic"
+  },
+  "bbox": {
+    "center": [
+      -122.849,
+      42.3445
+    ],
+    "south": 42.291,
+    "north": 42.398,
+    "east": -122.787,
+    "west": -122.911
+  },
+  "author":"admin",
+  "created":"Wednesday, 24 September 2014 1:08 pm",
+  "modified":"Monday, 6 October 2014 19:22 am",
+  "change":"initial creation",
+  "layers": [
+    { "workspace": "medford", "name": "schools" },
+    { "workspace": "medford", "name": "police" },
+    { "workspace": "medford", "name": "hospitals" },
+    { "workspace": "medford", "name": "wetlands" },
+    { "workspace": "medford", "name": "hydro" },
+    { "workspace": "medford", "name": "streets" },
+    { "workspace": "medford", "name": "parks" },
+    { "workspace": "medford", "name": "zoning" },
+    {  "workspace": "medford", "name": "buildings" },
+    {  "workspace": "medford", "name": "citylimits" },
+    {  "workspace": "medford", "name": "elevation" }
+  ]
+}
 ```
