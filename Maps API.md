@@ -1,11 +1,12 @@
 API for managing maps (represented in GeoServer admin as a LayerGroup).
 
-* GET [http://localhost:8080/geoserver/app/api/maps/medford](http://localhost:8080/geoserver/app/api/maps/medford) <br/> list maps in workspace
-* GET [http://localhost:8080/geoserver/app/api/maps/medford/medford](http://localhost:8080/geoserver/app/api/maps/medford/medford) <br/> map definition
-* POST http://localhost:8080/geoserver/app/api/maps/medford <br/> create with name provided by json object
-* DELETE http://localhost:8080/geoserver/app/api/maps/medford/medford
-* [PUT http://localhost:8080/geoserver/app/api/maps/medford/medford <br/> update content](#put)
+* [GET http://localhost:8080/geoserver/app/api/maps/medford](#getmaps)
+* [GET http://localhost:8080/geoserver/app/api/maps/medford/medford](#get)
+* [POST http://localhost:8080/geoserver/app/api/maps/medford](#post)
+* [DELETE http://localhost:8080/geoserver/app/api/maps/medford/medford](#delete)
+* [PUT http://localhost:8080/geoserver/app/api/maps/medford/medford](#put)
 
+<a name="getmaps"></a>
 # Get Maps
 
 List of maps available for use.
@@ -49,6 +50,7 @@ Where:
 * modified filled in from file handle so you have something
 * layer_count includes both layers and group layers
 
+<a name="get"></a>
 # Get Map
 
 Map definition including list of layers.
@@ -108,12 +110,12 @@ Notes:
 * contained groups describe mode and layer_count
 * Additional metadata can be added, such as background shown above
 
-
+<a name="post"></a>
 # POST Map
 
 Creates a new map.
 
-
+<a name="delete"></a>
 # DELETE Map
 
 Deletes an existing map.
