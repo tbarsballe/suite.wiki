@@ -46,7 +46,7 @@ List of maps available for use.
 
 Map definition including list of layers.
 
-* GET http://localhost:8080/geoserver/app/api/maps/medford/medford
+* GET [http://localhost:8080/geoserver/app/api/maps/medford/medford](http://localhost:8080/geoserver/app/api/maps/medford/medford)
 
 **HTTP 200 OK**
 
