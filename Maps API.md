@@ -7,12 +7,14 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 * PATCH http://localhost:8080/geoserver/app/api/maps/medford/medford <br/> partial update
 * PUT http://localhost:8080/geoserver/app/api/maps/medford/medford <br/> update content
 
-## List Maps
+# Get Maps
 
 List of maps available for use.
 
 * GET api/maps/\<workspace\>
 * GET [http://localhost:8080/geoserver/app/api/maps/medford](http://localhost:8080/geoserver/app/api/maps/medford)
+
+## Response:
 
 **HTTP 200 OK**
 
@@ -48,7 +50,7 @@ Where:
 * modified filled in from file handle so you have something
 * layer_count includes both layers and group layers
 
-## Get Map
+# Get Map
 
 Map definition including list of layers.
 
@@ -107,3 +109,16 @@ Notes:
 * contained groups describe mode and layer_count
 * Additional metadata can be added, such as background shown above
 
+
+# POST Map
+
+Creates a new map.
+
+
+# DELETE Map
+
+Deletes an existing map.
+
+# PUT Map
+
+Edits an existing map.
