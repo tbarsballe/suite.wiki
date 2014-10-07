@@ -182,10 +182,30 @@ Edits an existing map.
 
 ## Request:
 
-## Response: 
-
-Name of deleted map.
+A partial map representation. For example:
 
 ```
-  {"title": "foo"}
+  {"crs": "epsg:3587"}
+```
+
+## Response: 
+
+Representation of modified map.
+
+```
+  {"title": "foo",
+   "projection": "epsg:3587",
+   "abstract": "Spatial data courtesy of the City of Medford \<http://medford.org\>",
+   "workspace": "medford",
+   "bbox": {
+      "center": [
+        -122.849,
+        42.3445
+      ],
+      "south": 42.291,
+      "north": 42.398,
+      "east": -122.787,
+      "west": -122.911
+    }
+  }
 ```
