@@ -4,7 +4,7 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 * GET [http://localhost:8080/geoserver/app/api/maps/medford/medford](http://localhost:8080/geoserver/app/api/maps/medford/medford) <br/> map definition
 * POST http://localhost:8080/geoserver/app/api/maps/medford <br/> create with name provided by json object
 * DELETE http://localhost:8080/geoserver/app/api/maps/medford/medford
-* [PUT http://localhost:8080/geoserver/app/api/maps/medford/medford <br/> update content](# PUT Maps)
+* [PUT http://localhost:8080/geoserver/app/api/maps/medford/medford <br/> update content](#PUT Map)
 
 # Get Maps
 
