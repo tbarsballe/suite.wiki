@@ -48,14 +48,36 @@ Where:
 
 ### GET Store
 
-**HTTP 200 OK**:
+Access store definition:
+
+* http://localhost:8080/geoserver/app/api/stores/medford/dem_tiff
+* http://localhost:8080/geoserver/app/api/stores/medford/med_shp
+
+**HTTP 200 OK**: Example of raster store output
 
 ```
 { "enabled": true,
+  "source": "data directory > workspaces\/medford\/data\/dem.tif",
+  "workspace": "medford",
+  "description": "Medford Digital Elevation Model",
+  "name": "dem_tiff",
+  "format": "GeoTIFF",
+  "type": "FILE",
+  "url": "file:workspaces\/medford\/data\/dem.tif",
+  "kind": "RASTER"
+}
+```
+
+**HTTP 200 OK**: Example of vector store output
+
+```
+{
+  "enabled": true,
   "connection": {
     "url": "file:workspaces\/medford\/data",
     "namespace": "http:\/\/medford.opengeo.org"
   },
+  "source": "data directory > workspaces\/medford\/data\/",
   "workspace": "medford",
   "description": "Medford Shapefiles",
   "name": "med_shp",
