@@ -14,10 +14,9 @@ API for managing a map (represented in GeoServer admin as a LayerGroup).
 
 List maps available for use.
 
-## Request:
-
-* GET api/maps/\<workspace\>
-* GET [http://localhost:8080/geoserver/app/api/maps/medford](http://localhost:8080/geoserver/app/api/maps/medford)
+```
+  GET api/maps/\<workspace\>
+```
 
 ## Response:
 
@@ -62,7 +61,9 @@ Map definition including list of layers.
 
 ## Request:
 
-* GET [http://localhost:8080/geoserver/app/api/maps/medford/medford](http://localhost:8080/geoserver/app/api/maps/medford/medford)
+```
+  GET api/maps/\<workspace\>/\<map\>
+```
 
 ## Response:
 
