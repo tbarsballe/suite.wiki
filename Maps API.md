@@ -17,17 +17,14 @@ List of maps available for use.
 **HTTP 200 OK**
 
 ```
-[
-  {
-    "name": "medford",
-    "workspace": "medford",
+[ {  "abstract": "Spatial data courtesy of the City of Medford, Oregon <http:\/\/www.ci.medford.or.us\/> and the Jackson County Geographic Information System (GIS) Services <http:\/\/www.smartmap.org\/>.",
     "title": "Medford, OR",
-    "description": "Spatial data courtesy of the City of Medford, Oregon <http:\/\/www.ci.medford.or.us\/> and the Jackson County Geographic Information System (GIS) Services <http:\/\/www.smartmap.org\/>.",
     "proj": {
       "unit": "degrees",
       "srs": "EPSG:4326",
       "type": "geographic"
     },
+    "workspace": "medford",
     "bbox": {
       "center": [
         -122.849,
@@ -37,7 +34,10 @@ List of maps available for use.
       "north": 42.398,
       "east": -122.787,
       "west": -122.911
-    }
+    },
+    "layers": 11,
+    "name": "medford",
+    "modified": "Mon, 06 Oct 2014 16:21:53 GMT"
   }
 ]
 ```
