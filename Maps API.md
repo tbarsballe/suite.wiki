@@ -12,7 +12,9 @@ API for managing a map (represented in GeoServer admin as a LayerGroup).
 <a name="getmaps"></a>
 # Get Maps
 
-List of maps available for use.
+List maps available for use.
+
+## Request:
 
 * GET api/maps/\<workspace\>
 * GET [http://localhost:8080/geoserver/app/api/maps/medford](http://localhost:8080/geoserver/app/api/maps/medford)
@@ -58,7 +60,11 @@ Where:
 
 Map definition including list of layers.
 
+## Request:
+
 * GET [http://localhost:8080/geoserver/app/api/maps/medford/medford](http://localhost:8080/geoserver/app/api/maps/medford/medford)
+
+## Response:
 
 **HTTP 200 OK**
 
@@ -133,6 +139,7 @@ Creates a new map.
 
 Representation of created map.
 
+**HTTP 200 OK**
 ```
   {"title": "foo",
    "projection": "epsg:4326",
@@ -169,6 +176,8 @@ Deletes an existing map.
 
 Name of deleted map.
 
+**HTTP 200 OK**
+
 ```
   {"title": "foo"}
 ```
@@ -191,6 +200,8 @@ A partial map representation. For example:
 ## Response: 
 
 Representation of modified map.
+
+**HTTP 200 OK**
 
 ```
   {"title": "foo",
