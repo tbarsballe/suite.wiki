@@ -15,7 +15,7 @@ API for managing a map (represented in GeoServer admin as a LayerGroup).
 List maps available for use.
 
 ```
-  GET api/maps/\<workspace\>
+  GET api/maps/workspace
 ```
 
 ## Response:
@@ -62,7 +62,7 @@ Map definition including list of layers.
 ## Request:
 
 ```
-  GET api/maps/\<workspace\>/\<map\>
+  GET api/maps/workspace/map
 ```
 
 ## Response:
@@ -125,7 +125,9 @@ Notes:
 
 Creates a new map.
 
-* POST api/maps/\<workspace\>/\<map\>
+```
+* POST api/maps/workspace/map
+```
 
 ## Request:
 
@@ -164,7 +166,9 @@ Representation of created map.
 
 Deletes an existing map.
 
-* DELETE api/maps/\<workspace\>/\<map\>
+```
+  DELETE api/maps/workspace/map
+```
 
 ## Request:
 
@@ -188,7 +192,9 @@ Name of deleted map.
 
 Edits an existing map.
 
-* PUT api/maps/\<workspace\>/\<map\>
+```
+   PUT api/maps/workspace/map
+```
 
 ## Request:
 
