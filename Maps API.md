@@ -118,12 +118,22 @@ Notes:
 
 Creates a new map.
 
+* POST api/maps/\<workspace\>/\<map\>
+* POST [http://localhost:8080/geoserver/app/api/maps/medford]
+
+
 <a name="delete"></a>
 # DELETE Map
 
 Deletes an existing map.
 
+* DELETE api/maps/\<workspace\>/\<map\>
+* DELETE [http://localhost:8080/geoserver/app/api/maps/medford]
+
 <a name="put"></a>
 # PUT Map
 
 Edits an existing map.
+
+* PUT api/maps/\<workspace\>/\<map\>
+* PUT [http://localhost:8080/geoserver/app/api/maps/medford]
