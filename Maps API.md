@@ -122,15 +122,18 @@ Creates a new map.
 
 ## Request:
 
+```
   {"name": "foo",
    "projection": "epsg:4326",
    "abstract": "bar"
   }
+```
 
 ## Response:
 
 Representation of created workspace.
 
+```
   {"title": "foo",
    "projection": "epsg:4326",
    "abstract": "Spatial data courtesy of the City of Medford \<http://medford.org\>",
@@ -146,7 +149,7 @@ Representation of created workspace.
       "west": -122.911
     },
   }
-
+```
 
 <a name="delete"></a>
 # DELETE Map
