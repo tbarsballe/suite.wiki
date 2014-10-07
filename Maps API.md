@@ -60,7 +60,7 @@ Map definition including list of layers.
 { "name": "medford",
   "workspace": "medford",
   "title": "Medford, OR",
-  "description": "Spatial data courtesy of the City of Medford, Oregon <http:\/\/www.ci.medford.or.us\/> and the Jackson County Geographic Information System (GIS) Services <http:\/\/www.smartmap.org\/>.",
+  "abstract": "Spatial data courtesy of the City of Medford, Oregon <http:\/\/www.ci.medford.or.us\/> and the Jackson County Geographic Information System (GIS) Services <http:\/\/www.smartmap.org\/>.",
   "proj": {
     "unit": "degrees",
     "srs": "EPSG:4326",
