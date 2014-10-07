@@ -119,7 +119,33 @@ Notes:
 Creates a new map.
 
 * POST api/maps/\<workspace\>/\<map\>
-* POST [http://localhost:8080/geoserver/app/api/maps/medford]
+
+## Request:
+
+  {"name": "foo",
+   "projection": "epsg:4326",
+   "abstract": "bar"
+  }
+
+## Response:
+
+Representation of created workspace.
+
+  {"title": "foo",
+   "projection": "epsg:4326",
+   "abstract": "Spatial data courtesy of the City of Medford \<http://medford.org\>",
+   "workspace": "medford",
+   "bbox": {
+      "center": [
+        -122.849,
+        42.3445
+      ],
+      "south": 42.291,
+      "north": 42.398,
+      "east": -122.787,
+      "west": -122.911
+    },
+  }
 
 
 <a name="delete"></a>
@@ -128,7 +154,6 @@ Creates a new map.
 Deletes an existing map.
 
 * DELETE api/maps/\<workspace\>/\<map\>
-* DELETE [http://localhost:8080/geoserver/app/api/maps/medford]
 
 <a name="put"></a>
 # PUT Map
@@ -136,4 +161,3 @@ Deletes an existing map.
 Edits an existing map.
 
 * PUT api/maps/\<workspace\>/\<map\>
-* PUT [http://localhost:8080/geoserver/app/api/maps/medford]
