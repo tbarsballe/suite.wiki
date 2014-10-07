@@ -58,7 +58,7 @@ Access store definition:
 
 * app/api/stores/\<worksapce\>/\<store\>
 * [http://localhost:8080/geoserver/app/api/stores/medford/dem_tiff](http://localhost:8080/geoserver/app/api/stores/medford/dem_tiff)
-* [http://localhost:8080/geoserver/app/api/stores/medford/med_shp](http://localhost:8080/geoserver/app/api/stores/medford/med_shp
+* [http://localhost:8080/geoserver/app/api/stores/medford/med_shp](http://localhost:8080/geoserver/app/api/stores/medford/med_shp)
 
 **HTTP 200 OK**: Example of raster store output
 
