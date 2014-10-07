@@ -1,6 +1,9 @@
 API for managing maps (represented in GeoServer admin as a LayerGroup).
 
 * [GET http://localhost:8080/geoserver/app/api/maps/medford](#getmaps)
+
+API for managing a map (represented in GeoServer admin as a LayerGroup).
+
 * [GET http://localhost:8080/geoserver/app/api/maps/medford/medford](#get)
 * [POST http://localhost:8080/geoserver/app/api/maps/medford](#post)
 * [DELETE http://localhost:8080/geoserver/app/api/maps/medford/medford](#delete)
