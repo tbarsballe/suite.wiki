@@ -11,40 +11,43 @@ List data storage:
 
 ```
 [ { "enabled": true,
-    "workspace": "medford",
-    "description": "Medford Digital Elevation Model",
-    "name": "dem_tiff",
-    "format": "GeoTIFF",
-    "type": "GENERIC",
-    "kind": "RASTER"
-  },
-  { "enabled": true,
+    "source": "data directory > workspaces\/medford\/data\/",
     "workspace": "medford",
     "description": "Medford Shapefiles",
     "name": "med_shp",
     "format": "Directory of spatial files",
     "type": "FILE",
     "kind": "VECTOR"
+  },
+  { "enabled": true,
+    "source": "data directory > workspaces\/medford\/data\/dem.tif",
+    "workspace": "medford",
+    "description": "Medford Digital Elevation Model",
+    "name": "dem_tiff",
+    "format": "GeoTIFF",
+    "type": "FILE",
+    "kind": "RASTER"
   }
 ]
 ```
 
 Where:
-
+ 
+ * source: is a summary of connection parameters providing a rough indication data provider
  * format: Datastore name provided by GeoTools (so while we cannot change this directly it may be useful)
  * type: is an educated guess based on data storage connection parameters. 
    
    * FILE: If the connection parameters include a file or directory (or if the url refers to a File). Connecting requires file selection.
    * DATABASE: If the connection parameters include dbtype. Connecting requires test of database connection.
-   * SERVICE: For cascading WMS or WFS. Connecting requires test of GetCapabilities URL.
+   * WEB: For cascading WMS or WFS. Connecting requires test of GetCapabilities URL.
    * GENERIC: No special user-interface required
 
 * kind: kind of content being represented.
   
   * RASTER: Raster "Coverage Store" information.
   * VECTOR: Vector "Data Store" information.
-  * CASCADE: Used for external WMS Service.
-  * OTHER: Not currently used.
+  * SERVICE: Used for external WMS Service.
+  * UNKNOWN: Not currently used.
 
 ### GET Store
 
