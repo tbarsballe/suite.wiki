@@ -59,8 +59,6 @@ Where:
 
 Map definition including list of layers.
 
-## Request:
-
 ```
   GET api/maps/workspace/map
 ```
