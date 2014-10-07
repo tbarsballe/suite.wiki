@@ -17,7 +17,7 @@ List of maps available for use.
 **HTTP 200 OK**
 
 ```
-[ {  "abstract": "Spatial data courtesy of the City of Medford, Oregon <http:\/\/www.ci.medford.or.us\/> and the Jackson County Geographic Information System (GIS) Services <http:\/\/www.smartmap.org\/>.",
+[ { "abstract": "Spatial data courtesy of the City of Medford, Oregon <http:\/\/www.ci.medford.or.us\/> and the Jackson County Geographic Information System (GIS) Services <http:\/\/www.smartmap.org\/>.",
     "title": "Medford, OR",
     "proj": {
       "unit": "degrees",
