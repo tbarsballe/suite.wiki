@@ -7,6 +7,9 @@ API for managing data storage (file, database or service).
 
 List data storage:
 
+* app/api/stores/\<workspace\>/
+* [http://localhost:8080/geoserver/app/api/stores/medford](http://localhost:8080/geoserver/app/api/stores/medford) 
+
 **HTTP 200 OK**:
 
 ```
