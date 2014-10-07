@@ -125,13 +125,13 @@ Creates a new map.
 ```
   {"name": "foo",
    "projection": "epsg:4326",
-   "abstract": "bar"
+   "abstract": "Spatial data courtesy of the City of Medford \<http://medford.org\>"
   }
 ```
 
 ## Response:
 
-Representation of created workspace.
+Representation of created map.
 
 ```
   {"title": "foo",
@@ -147,7 +147,7 @@ Representation of created workspace.
       "north": 42.398,
       "east": -122.787,
       "west": -122.911
-    },
+    }
   }
 ```
 
@@ -158,9 +158,34 @@ Deletes an existing map.
 
 * DELETE api/maps/\<workspace\>/\<map\>
 
+## Request:
+
+```
+  {"name": "foo"
+  }
+```
+
+## Response: 
+
+Name of deleted map.
+
+```
+  {"title": "foo"}
+```
+
 <a name="put"></a>
 # PUT Map
 
 Edits an existing map.
 
 * PUT api/maps/\<workspace\>/\<map\>
+
+## Request:
+
+## Response: 
+
+Name of deleted map.
+
+```
+  {"title": "foo"}
+```
