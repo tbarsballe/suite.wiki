@@ -35,12 +35,18 @@ List of maps available for use.
       "east": -122.787,
       "west": -122.911
     },
-    "layer_count": 11,
+    "layer_count": 13,
     "name": "medford",
     "modified": "Mon, 06 Oct 2014 16:21:53 GMT"
   }
 ]
 ```
+
+Where:
+
+* metadata: author, created, modified and change are optional
+* modified filled in from file handle so you have something
+* layer_count includes both layers and group layers
 
 ## Get Map
 
@@ -71,27 +77,33 @@ Map definition including list of layers.
     "west": -122.911
   },
   "author":"admin",
-  "created":"Wednesday, 24 September 2014 1:08 pm",
-  "modified":"Monday, 6 October 2014 19:22 am",
+  "created":"Wed, 24 Sep 2014 01:08:21 GMT",
+  "modified": "Mon, 06 Oct 2014 16:21:53 GMT"
   "change":"initial creation",
-  "layer_count": 11,
+  "layer_count": 13,
   "layers": [
-    { "workspace": "medford", "name": "schools" },
-    { "workspace": "medford", "name": "police" },
-    { "workspace": "medford", "name": "hospitals" },
-    { "workspace": "medford", "name": "wetlands" },
-    { "workspace": "medford", "name": "hydro" },
-    { "workspace": "medford", "name": "streets" },
-    { "workspace": "medford", "name": "parks" },
-    { "workspace": "medford", "name": "zoning" },
-    {  "workspace": "medford", "name": "buildings" },
-    {  "workspace": "medford", "name": "citylimits" },
-    {  "workspace": "medford", "name": "elevation" }
-  ]
+    { "workspace": "medford", "name": "schools", resource: "schools"},
+    { "workspace": "medford", "name": "education", resource: "schools"},
+    { "workspace": "medford", "name": "police", resource: "police" },
+    { "workspace": "medford", "name": "hospitals", resource: "hospitals"  },
+    { "workspace": "medford", "name": "wetlands", resource: "wetlands"  },
+    { "workspace": "medford", "name": "hydro", resource: "hydro"  },
+    { "workspace": "medford", "name": "streets", resource: "streets"  },
+    { "workspace": "medford", "name": "parks", resource: "parks"  },
+    { "workspace": "medford", "name": "zoning", resource: "zoning"  },
+    { "workspace": "medford", "name": "buildings", resource: "buildings"  },
+    { "workspace": "medford", "name": "citylimits", resource: "citylimits"  },
+    { "workspace": "medford", "name": "elevation", resource: "elevation"  },
+    { "workspace": "basemap", "name": "cultural", "group": "single", "layer_count": 3 },
+  ],
+  "metadata": { "background": "#CCDCAB"}
+  }
 }
 ```
 
-Where:
+Notes:
 
-* metadata: author, created, modified and change are optional.
-* created and modified: insert appropriate ISO date format here
+* contained layers indicate which resource
+* contained groups describe mode and layer_count
+* Additional metadata can be added, such as background shown above
+
