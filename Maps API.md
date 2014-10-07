@@ -35,7 +35,7 @@ List of maps available for use.
       "east": -122.787,
       "west": -122.911
     },
-    "layers": 11,
+    "layer_count": 11,
     "name": "medford",
     "modified": "Mon, 06 Oct 2014 16:21:53 GMT"
   }
@@ -51,8 +51,7 @@ Map definition including list of layers.
 **HTTP 200 OK**
 
 ```
-{
-  "name": "medford",
+{ "name": "medford",
   "workspace": "medford",
   "title": "Medford, OR",
   "description": "Spatial data courtesy of the City of Medford, Oregon <http:\/\/www.ci.medford.or.us\/> and the Jackson County Geographic Information System (GIS) Services <http:\/\/www.smartmap.org\/>.",
@@ -75,6 +74,7 @@ Map definition including list of layers.
   "created":"Wednesday, 24 September 2014 1:08 pm",
   "modified":"Monday, 6 October 2014 19:22 am",
   "change":"initial creation",
+  "layer_count": 11,
   "layers": [
     { "workspace": "medford", "name": "schools" },
     { "workspace": "medford", "name": "police" },
