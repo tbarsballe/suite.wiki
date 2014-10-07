@@ -1,7 +1,7 @@
 API for managing data storage (file, database or service).
 
-* http://localhost:8080/geoserver/app/api/stores/medford <br/> list stores in workspace
-* http://localhost:8080/geoserver/app/api/stores/medford/med_shp <br/> details on data storage
+* [http://localhost:8080/geoserver/app/api/stores/medford](http://localhost:8080/geoserver/app/api/stores/medford) <br/> list stores in workspace
+* [http://localhost:8080/geoserver/app/api/stores/medford/med_shp](http://localhost:8080/geoserver/app/api/stores/medford/med_shp) <br/> details on data storage
 
 ### LIST
 
