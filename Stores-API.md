@@ -231,27 +231,33 @@ Details:
 [GeoTIFF](http://localhost:8080/geoserver/app/api/stores/medford/dem_tiff):
 
 ```
-{   "workspace": "medford",
+{
     "name": "dem_tiff",
+    "workspace": "medford",
+    "enabled": true,
     "description": "Medford Digital Elevation Model",
-    "source": "workspaces/medford/data/dem.tif",
     "format": "GeoTIFF",
+    "source": "workspaces/medford/data/dem.tif",
     "type": "FILE",
     "kind": "RASTER",
     "connection": {
         "raster": "file:workspaces/medford/data/dem.tif"
     },
-    "enabled": true,
-    "resources": [
-        {
-            "layers": [],
-            "name": "dem"
-        }
-    ],
     "layers": [
         {
-            "workspace": "medford",
-            "name": "elevation"
+            "name": "elevation",
+            "workspace": "medford"
+        }
+    ],
+    "resources": [
+        {
+            "name": "dem",
+            "layers": [
+                {
+                    "name": "elevation",
+                    "workspace": "medford"
+                }
+            ]
         }
     ]
 }
