@@ -13,8 +13,8 @@ List data storage:
 **HTTP 200 OK**:
 
 ```
-[   {   "name": <name>,
-        "workspace": <workspace>,
+[   {   "workspace": <workspace>,
+        "name": <name>,
         "description": <abstract>,
         "source": <source>,
         "format": <format>,
@@ -30,7 +30,8 @@ List data storage:
 
 Where:
  
- * *worksapce* and *name* identify the store
+ * *workspace* and *name* identify the store
+ * *description* text abstract
  * *source* provides a summary of the connection parameters indicating file/directory/service used
  * *format* documents the GeoTools implementation used - so while we cannot change this directly it may be useful
  * *type* is an educated guess of data provider based on data storage connection parameters:
@@ -40,7 +41,7 @@ Where:
    * WEB: For cascading WMS or WFS. Connecting requires test of GetCapabilities URL.
    * GENERIC: No special user-interface required
 
-* *kind* is am educated guess of content based on data storage connection parameters:
+* *kind* is an educated guess of content based on data storage connection parameters:
   
   * RASTER: Raster "Coverage Store" information.
   * VECTOR: Vector "Data Store" information.
@@ -132,7 +133,63 @@ Access store definition:
 * [http://localhost:8080/geoserver/app/api/stores/medford/dem_tiff](http://localhost:8080/geoserver/app/api/stores/medford/dem_tiff)
 * [http://localhost:8080/geoserver/app/api/stores/medford/med_shp](http://localhost:8080/geoserver/app/api/stores/medford/med_shp)
 
-**HTTP 200 OK**: Example of raster store output
+HTTP OK:
+
+```
+{
+    "enabled": false,
+    "connection": {
+        "Connection timeout": "20",
+        "port": "5432",
+        "passwd": "postgres",
+        "dbtype": "postgis",
+        "host": "localhost",
+        "Evictor tests per run": "3",
+        "validate connections": "true",
+        "encode functions": "false",
+        "max connections": "10",
+        "Support on the fly geometry simplification": "true",
+        "database": "training",
+        "Max connection idle time": "300",
+        "Evictor run periodicity": "300",
+        "namespace": "http://medford.opengeo.org",
+        "schema": "public",
+        "Test while idle": "true",
+        "Loose bbox": "true",
+        "Expose primary keys": "false",
+        "create database": "false",
+        "Max open prepared statements": "50",
+        "fetch size": "1000",
+        "preparedStatements": "false",
+        "Estimated extends": "true",
+        "user": "postgres",
+        "min connections": "1"
+    },
+    "error": {
+        "message": "Unable to obtain connection: Cannot create PoolableConnectionFactory (Connection refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.)",
+        "trace": [
+            "java.io.IOException",
+            "java.lang.RuntimeException: Unable to obtain connection: Cannot create PoolableConnectionFactory (Connection refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.)",
+            "org.apache.commons.dbcp.SQLNestedException: Cannot create PoolableConnectionFactory (Connection refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.)",
+            "org.postgresql.util.PSQLException: Connection refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.",
+            "java.net.ConnectException: Connection refused"
+        ]
+    },
+    "source": "localhost:5432/postgis/training/public",
+    "workspace": "medford",
+    "description": "training database",
+    "layers": [
+        {
+            "workspace": "medford",
+            "name": "roads"
+        }
+    ],
+    "name": "training",
+    "format": "PostGIS",
+    "type": "DATABASE",
+    "kind": "VECTOR"
+}
+```
 
 Summary:
 
@@ -144,243 +201,320 @@ Summary:
 
 Details:
 
+* *connection* parameters used for data access
 * *enabled* stores may be disabled due to connector error, or manually during database upgrade
 * *error* documents any issues preventing store from being used
-* *connection* parameters used for data access
-* *content* simple list of data available for publication
+* *resources* list of data available for publication
 * *layers* layers published using this store
 
+[GeoTIFF](http://localhost:8080/geoserver/app/api/stores/medford/dem_tiff):
+
 ```
-{
+{   "workspace": "medford",
     "name": "dem_tiff",
-    "workspace": "medford",
     "description": "Medford Digital Elevation Model",
+    "source": "workspaces/medford/data/dem.tif",
     "format": "GeoTIFF",
     "type": "FILE",
-    "kind": "RASTER"
-    "enabled": true,
+    "kind": "RASTER",
     "connection": {
         "raster": "file:workspaces/medford/data/dem.tif"
     },
-    "source": "workspaces/medford/data/dem.tif",
-    "contents": [
+    "enabled": true,
+    "resources": [
         {
-            "name": "dem",
-            "geometry": "raster"
+            "layers": [],
+            "name": "dem"
         }
     ],
     "layers": [
         {
-            "content": "elevation",
-            "title": "Medford, OR - Digital Elevation",
-            "description": "50 Meters USGS 30 Meter Digital Elevation Model Color Shaded Relief of Medford, Oregon taken as of 01/23/2001.",
-            "name": "elevation",
-            "type": "raster"
+            "workspace": "medford",
+            "name": "elevation"
         }
-    ],
+    ]
 }
 ```
 
-**HTTP 200 OK**: Example of vector store output
-
-* content: able to pull title and geometry from data (this may be cut to avoid data access)
-* layers: 
+PostGIS: Disabled due to error
 
 ```
 {
-    "name": "med_shp",
     "workspace": "medford",
+    "name": "training",
+    "description": "training database",
+    "format": "PostGIS",
+    "type": "DATABASE",
+    "kind": "VECTOR",
+    "source": "localhost:5432/postgis/training/public",
+    "connection": {
+        "Connection timeout": "20",
+        "port": "5432",
+        "passwd": "postgres",
+        "dbtype": "postgis",
+        "host": "localhost",
+        "Evictor tests per run": "3",
+        "validate connections": "true",
+        "encode functions": "false",
+        "max connections": "10",
+        "Support on the fly geometry simplification": "true",
+        "database": "training",
+        "Max connection idle time": "300",
+        "Evictor run periodicity": "300",
+        "namespace": "http://medford.opengeo.org",
+        "schema": "public",
+        "Test while idle": "true",
+        "Loose bbox": "true",
+        "Expose primary keys": "false",
+        "create database": "false",
+        "Max open prepared statements": "50",
+        "fetch size": "1000",
+        "preparedStatements": "false",
+        "Estimated extends": "true",
+        "user": "postgres",
+        "min connections": "1"
+    },
+    "enabled": false,
+    "error": {
+        "message": "Unable to obtain connection: Cannot create PoolableConnectionFactory (Connection refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.)",
+        "trace": [
+            "java.io.IOException",
+            "java.lang.RuntimeException: Unable to obtain connection: Cannot create PoolableConnectionFactory (Connection refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.)",
+            "org.apache.commons.dbcp.SQLNestedException: Cannot create PoolableConnectionFactory (Connection refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.)",
+            "org.postgresql.util.PSQLException: Connection refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.",
+            "java.net.ConnectException: Connection refused"
+        ]
+    },
+    "layers": [
+        {
+            "workspace": "medford",
+            "name": "roads"
+        }
+    ]
+}
+```
+
+
+Shapefile Directory:
+
+```
+{   "workspace": "medford",
+    "name": "med_shp",
     "description": "Medford Shapefiles",
     "format": "Directory of spatial files",
     "type": "FILE",
     "kind": "VECTOR",
-    "enabled": true,
+    "source": "workspaces/medford/data/",
     "connection": {
         "url": "file:workspaces/medford/data",
         "namespace": "http://medford.opengeo.org"
     },
-    "source": "workspaces/medford/data/",
-    "contents": [
+    "enabled": true,
+    "resources": [
         {
-            "title": "zoning",
-            "name": "zoning",
-            "geometry": "MultiPolygon"
+            "layers": [
+                {
+                    "workspace": "medford",
+                    "name": "zoning"
+                }
+            ],
+            "name": "zoning"
         },
         {
-            "title": "wetlands",
-            "name": "wetlands",
-            "geometry": "MultiPolygon"
+            "layers": [
+                {
+                    "workspace": "medford",
+                    "name": "wetlands"
+                }
+            ],
+            "name": "wetlands"
         },
         {
-            "title": "schools",
-            "name": "schools",
-            "geometry": "Point"
+            "layers": [
+                {
+                    "workspace": "medford",
+                    "name": "schools"
+                }
+            ],
+            "name": "schools"
         },
         {
-            "title": "bikelanes",
-            "name": "bikelanes",
-            "geometry": "MultiLineString"
+            "layers": [
+                {
+                    "workspace": "medford",
+                    "name": "bikelanes"
+                }
+            ],
+            "name": "bikelanes"
         },
         {
-            "title": "firestations",
-            "name": "firestations",
-            "geometry": "Point"
+            "layers": [
+                {
+                    "workspace": "medford",
+                    "name": "firestations"
+                }
+            ],
+            "name": "firestations"
         },
         {
-            "title": "streets",
-            "name": "streets",
-            "geometry": "MultiLineString"
+            "layers": [
+                {
+                    "workspace": "medford",
+                    "name": "streets"
+                },
+                {
+                    "workspace": "medford",
+                    "name": "roads"
+                }
+            ],
+            "name": "streets"
         },
         {
-            "title": "hospital",
-            "name": "hospital",
-            "geometry": "Point"
+            "layers": [
+                {
+                    "workspace": "medford",
+                    "name": "hospitals"
+                }
+            ],
+            "name": "hospital"
         },
         {
-            "title": "police",
-            "name": "police",
-            "geometry": "Point"
+            "layers": [
+                {
+                    "workspace": "medford",
+                    "name": "police"
+                }
+            ],
+            "name": "police"
         },
         {
-            "title": "buildings",
-            "name": "buildings",
-            "geometry": "MultiPolygon"
+            "layers": [
+                {
+                    "workspace": "medford",
+                    "name": "buildings"
+                }
+            ],
+            "name": "buildings"
         },
         {
-            "title": "parks",
-            "name": "parks",
-            "geometry": "MultiPolygon"
+            "layers": [
+                {
+                    "workspace": "medford",
+                    "name": "parks"
+                }
+            ],
+            "name": "parks"
         },
         {
-            "title": "stormdrains",
-            "name": "stormdrains",
-            "geometry": "MultiLineString"
+            "layers": [
+                {
+                    "workspace": "medford",
+                    "name": "stormdrains"
+                }
+            ],
+            "name": "stormdrains"
         },
         {
-            "title": "citylimits",
-            "name": "citylimits",
-            "geometry": "MultiPolygon"
+            "layers": [
+                {
+                    "workspace": "medford",
+                    "name": "citylimits"
+                }
+            ],
+            "name": "citylimits"
         },
         {
-            "title": "hydro",
-            "name": "hydro",
-            "geometry": "MultiLineString"
+            "layers": [
+                {
+                    "workspace": "medford",
+                    "name": "hydrology"
+                },
+                {
+                    "workspace": "medford",
+                    "name": "hydro"
+                }
+            ],
+            "name": "hydro"
         },
         {
-            "title": "taxlots",
-            "name": "taxlots",
-            "geometry": "MultiPolygon"
+            "layers": [
+                {
+                    "workspace": "medford",
+                    "name": "taxlots"
+                }
+            ],
+            "name": "taxlots"
         },
         {
-            "title": "library",
-            "name": "library",
-            "geometry": "Point"
+            "layers": [
+                {
+                    "workspace": "medford",
+                    "name": "libraries"
+                }
+            ],
+            "name": "library"
         }
     ],
     "layers": [
         {
-            "content": "bikelanes",
-            "title": "Medford, OR - Bike Lanes",
-            "description": "Bike lanes in Jackson County, Oregon as of December 2008.",
-            "name": "bikelanes",
-            "type": "vector"
+            "workspace": "medford",
+            "name": "bikelanes"
         },
         {
-            "content": "buildings",
-            "title": "Medford, OR - Buildings",
-            "description": "The building outlines for Medford, Oregon as of March 2009.",
-            "name": "buildings",
-            "type": "vector"
+            "workspace": "medford",
+            "name": "buildings"
         },
         {
-            "content": "citylimits",
-            "title": "Medford, OR - City Limits",
-            "description": "Local Jurisdiction of Medford, Oregon as of July 2009.",
-            "name": "citylimits",
-            "type": "vector"
+            "workspace": "medford",
+            "name": "citylimits"
         },
         {
-            "content": "firestations",
-            "title": "Medford, OR - Firestations",
-            "description": "Location of Fire Stations in Jackson County as April 2009.",
-            "name": "firestations",
-            "type": "vector"
+            "workspace": "medford",
+            "name": "firestations"
         },
         {
-            "content": "hospital",
-            "title": "Medford, OR - Hospitals",
-            "description": "Location of Hospitals in Jackson County, Oregon as of October 2006.",
-            "name": "hospitals",
-            "type": "vector"
+            "workspace": "medford",
+            "name": "hospitals"
         },
         {
-            "content": "hydro",
-            "title": "Medford, OR - Hydro",
-            "description": "US Fish & Wildlife National Wetlands Inventory of wetland linear features as of October 2000.",
-            "name": "hydro",
-            "type": "vector"
+            "workspace": "medford",
+            "name": "hydro"
         },
         {
-            "content": "library",
-            "title": "Medford, OR - Libraries",
-            "description": "Location of Libraries in Jackson County, Oregon as of August 2006.",
-            "name": "libraries",
-            "type": "vector"
+            "workspace": "medford",
+            "name": "libraries"
         },
         {
-            "content": "parks",
-            "title": "Medford, OR - Parks",
-            "description": "Open parks within Medford, Oregon.",
-            "name": "parks",
-            "type": "vector"
+            "workspace": "medford",
+            "name": "parks"
         },
         {
-            "content": "police",
-            "title": "Medford, OR - Police",
-            "description": "Location of Police Stations in Jackson County, OR as April 2009.",
-            "name": "police",
-            "type": "vector"
+            "workspace": "medford",
+            "name": "police"
         },
         {
-            "content": "schools",
-            "title": "Medford, OR - Schools",
-            "description": "Location of Jackson County, Oregon schools as of March 2009.",
-            "name": "schools",
-            "type": "vector"
+            "workspace": "medford",
+            "name": "schools"
         },
         {
-            "content": "stormdrains",
-            "title": "Medford, OR - Storm Drains",
-            "description": "Storm drains within Medford, Oregon.",
-            "name": "stormdrains",
-            "type": "vector"
+            "workspace": "medford",
+            "name": "stormdrains"
         },
         {
-            "content": "streets",
-            "title": "Medford, OR - Streets",
-            "description": "All public streets within Jackson County, Oregon as of September 2009.",
-            "name": "streets",
-            "type": "vector"
+            "workspace": "medford",
+            "name": "streets"
         },
         {
-            "content": "taxlots",
-            "title": "Medford, OR - Taxlots",
-            "name": "taxlots",
-            "type": "vector"
+            "workspace": "medford",
+            "name": "taxlots"
         },
         {
-            "content": "wetlands",
-            "title": "Medford, OR - Wetlands",
-            "description": "US Fish & Wildlife National Wetlands Inventory of Jackson County, Oregon wetland areas as of October 2000.",
-            "name": "wetlands",
-            "type": "vector"
+            "workspace": "medford",
+            "name": "wetlands"
         },
         {
-            "content": "zoning",
-            "title": "Medford, OR - Zoning",
-            "description": "City Zones from the Jackson County City Planning as of April 2008.",
-            "name": "zoning",
-            "type": "vector"
+            "workspace": "medford",
+            "name": "zoning"
         }
     ]
 }
