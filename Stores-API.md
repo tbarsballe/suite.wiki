@@ -8,6 +8,8 @@ API for managing data storage (file, database or service).
 List data storage:
 
 * app/api/stores/\<workspace\>
+* [http://horizon.boundlessgeo.com/geoserver/app/api/stores/medford](http://horizon.boundlessgeo.com/geoserver/app/api/stores/medford]
+* [http://localhost:8080/geoserver/app/api/stores/medford](http://localhost:8080/geoserver/app/api/stores/medford):
 
 **HTTP 200 OK**:
 
@@ -49,7 +51,7 @@ Where:
 
 * *enabled* stores may be disabled due to connector error, or manually during database upgrade
 
-[Shapefile](http://localhost:8080/geoserver/app/api/stores/medford):
+Shapefile:
 
 ```
     {
@@ -129,8 +131,8 @@ ArcGRID:
 Access store definition:
 
 * app/api/stores/\<worksapce\>/\<store\>
+* [http://horizon.boundlessgeo.com/geoserver/app/api/stores/medford/dem_tiff](http://horizon.boundlessgeo.com/geoserver/app/api/stores/medford/dem_tiff)
 * [http://localhost:8080/geoserver/app/api/stores/medford/dem_tiff](http://localhost:8080/geoserver/app/api/stores/medford/dem_tiff)
-* [http://localhost:8080/geoserver/app/api/stores/medford/med_shp](http://localhost:8080/geoserver/app/api/stores/medford/med_shp)
 
 HTTP OK:
 
