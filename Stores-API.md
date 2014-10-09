@@ -124,6 +124,12 @@ Access store definition:
 }
 ```
 
+Where:
+
+* connection: connection parameters used to access data
+* content: quick list of data available for publication
+* layers: layers published using this store
+
 **HTTP 200 OK**: Example of vector store output
 
 ```
