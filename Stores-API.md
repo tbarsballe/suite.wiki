@@ -1,14 +1,13 @@
 API for managing data storage (file, database or service).
 
-* [http://localhost:8080/geoserver/app/api/stores/medford](http://localhost:8080/geoserver/app/api/stores/medford) <br/> list stores in workspace
-* [http://localhost:8080/geoserver/app/api/stores/medford/med_shp](http://localhost:8080/geoserver/app/api/stores/medford/med_shp) <br/> details on data storage
+* app/api/stores/\<workspace\> <br/> list stores in workspace
+* app/api/stores/\<workspace\>/ <br/> details on data storage
 
 ### LIST
 
 List data storage:
 
-* app/api/stores/\<workspace\>/
-* [http://localhost:8080/geoserver/app/api/stores/medford](http://localhost:8080/geoserver/app/api/stores/medford) 
+* app/api/stores/\<workspace\>
 
 **HTTP 200 OK**:
 
@@ -50,7 +49,7 @@ Where:
 
 * *enabled* stores may be disabled due to connector error, or manually during database upgrade
 
-Shapefile:
+[Shapefile](http://localhost:8080/geoserver/app/api/stores/medford):
 
 ```
     {
