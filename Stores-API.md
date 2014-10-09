@@ -1,7 +1,7 @@
 API for managing data storage (file, database or service).
 
 * app/api/stores/\<workspace\> <br/> list stores in workspace
-* app/api/stores/\<workspace\>/ <br/> details on data storage
+* app/api/stores/\<workspace\>/\<store\> <br/> details on data storage
 
 ### LIST
 
