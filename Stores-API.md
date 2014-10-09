@@ -34,13 +34,13 @@ Where:
 [
     {
         "enabled": true,
-        "source": "workspaces/medford/data/dem.tif",
+        "source": "workspaces/medford/data/hydro.shp",
         "workspace": "medford",
-        "description": "Medford Digital Elevation Model",
-        "name": "dem_tiff",
-        "format": "GeoTIFF",
+        "description": "Hydrology",
+        "name": "hydrology",
+        "format": "Shapefile",
         "type": "FILE",
-        "kind": "RASTER"
+        "kind": "VECTOR"
     },
     {
         "enabled": true,
@@ -51,6 +51,26 @@ Where:
         "format": "Directory of spatial files",
         "type": "FILE",
         "kind": "VECTOR"
+    },
+    {
+        "enabled": true,
+        "source": "localhost:5432/postgis/training/public",
+        "workspace": "medford",
+        "description": "training database",
+        "name": "training",
+        "format": "PostGIS",
+        "type": "DATABASE",
+        "kind": "VECTOR"
+    },
+    {
+        "enabled": true,
+        "source": "workspaces/medford/data/dem.tif",
+        "workspace": "medford",
+        "description": "Medford Digital Elevation Model",
+        "name": "dem_tiff",
+        "format": "GeoTIFF",
+        "type": "FILE",
+        "kind": "RASTER"
     }
 ]
 ```
