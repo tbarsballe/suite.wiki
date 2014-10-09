@@ -12,33 +12,42 @@ List data storage:
 
 **HTTP 200 OK**:
 
+```
+[   {   "name": <name>,
+        "workspace": <workspace>,
+        "description": <abstract>,
+        "source": <source>,
+        "format": <format>,
+        "type": <type>,
+        "kind": <vector>
+        "enabled": <enabled>,
+    },
+    <store description>,
+    ...
+    <store description>
+]
+```
+
 Where:
  
- * identification provided by *workspace* and *name*.
- * source: Summary of the *connection parameters* providing a rough indication data file/directory/service used
- * format: store implementation (provided by GeoTools) - so while we cannot change this directly it may be useful
- * type: Educated guess of data provider based on data storage connection parameters:
+ * *worksapce* and *name* identify the store
+ * *source* provides a summary of the connection parameters indicating file/directory/service used
+ * *format* documents the GeoTools implementation used - so while we cannot change this directly it may be useful
+ * *type* is an educated guess of data provider based on data storage connection parameters:
    
    * FILE: If the connection parameters include a file or directory (or if the url refers to a File). Connecting requires file selection.
    * DATABASE: If the connection parameters include dbtype. Connecting requires test of database connection.
    * WEB: For cascading WMS or WFS. Connecting requires test of GetCapabilities URL.
    * GENERIC: No special user-interface required
 
-* kind: Educated guess of content based on data storage connection parameters:
+* *kind* is am educated guess of content based on data storage connection parameters:
   
   * RASTER: Raster "Coverage Store" information.
   * VECTOR: Vector "Data Store" information.
   * SERVICE: Used for external WMS Service.
   * UNKNOWN: Not currently used.
 
-* enabled: stores may be disabled due to connector error, or manually during database upgrade
-* error: connection error (message, stack)
-
-```
-[   <store description>,
-    <store description>
-]
-```
+* *enabled* stores may be disabled due to connector error, or manually during database upgrade
 
 Shapefile:
 
@@ -70,11 +79,11 @@ Shapefile directory:
     }
 ```
 
-PostGIS:
+PostGIS: (disabled due to database being down)
 
 ```
     {
-        "enabled": true,
+        "enabled": false,
         "source": "localhost:5432/postgis/training/public",
         "workspace": "medford",
         "description": "training database",
@@ -125,9 +134,21 @@ Access store definition:
 
 **HTTP 200 OK**: Example of raster store output
 
-* connection: connection parameters used to access data
-* content: quick list of data available for publication
-* layers: layers published using this store
+Summary:
+
+ * *workspace* and *name* for store identification
+ * *source* indicating file/directory/service used
+ * *format* documents the GeoTools implementation used
+ * *type* (FILE,DATABASE,WEB,GENERIC) educated guess of data provider
+ * *kind* (RASTER,VECTOR,SERVICE,UNKNOWN) educated guess of content
+
+Details:
+
+* *enabled* stores may be disabled due to connector error, or manually during database upgrade
+* *error* documents any issues preventing store from being used
+* *connection* parameters used for data access
+* *content* simple list of data available for publication
+* *layers* layers published using this store
 
 ```
 {
