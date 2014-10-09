@@ -14,24 +14,35 @@ List data storage:
 
 Where:
  
- * source: is a summary of connection parameters providing a rough indication data provider
- * format: Datastore name provided by GeoTools (so while we cannot change this directly it may be useful)
- * type: is an educated guess based on data storage connection parameters. 
+ * identification provided by *workspace* and *name*.
+ * source: Summary of the *connection parameters* providing a rough indication data file/directory/service used
+ * format: store implementation (provided by GeoTools) - so while we cannot change this directly it may be useful
+ * type: Educated guess of data provider based on data storage connection parameters:
    
    * FILE: If the connection parameters include a file or directory (or if the url refers to a File). Connecting requires file selection.
    * DATABASE: If the connection parameters include dbtype. Connecting requires test of database connection.
    * WEB: For cascading WMS or WFS. Connecting requires test of GetCapabilities URL.
    * GENERIC: No special user-interface required
 
-* kind: kind of content being represented.
+* kind: Educated guess of content based on data storage connection parameters:
   
   * RASTER: Raster "Coverage Store" information.
   * VECTOR: Vector "Data Store" information.
   * SERVICE: Used for external WMS Service.
   * UNKNOWN: Not currently used.
 
+* enabled: stores may be disabled due to connector error, or manually during database upgrade
+* error: connection error (message, stack)
+
 ```
-[
+[   <store description>,
+    <store description>
+]
+```
+
+Shapefile:
+
+```
     {
         "enabled": true,
         "source": "workspaces/medford/data/hydro.shp",
@@ -41,7 +52,12 @@ Where:
         "format": "Shapefile",
         "type": "FILE",
         "kind": "VECTOR"
-    },
+    }
+```
+
+Shapefile directory:
+
+````
     {
         "enabled": true,
         "source": "workspaces/medford/data/",
@@ -51,7 +67,12 @@ Where:
         "format": "Directory of spatial files",
         "type": "FILE",
         "kind": "VECTOR"
-    },
+    }
+```
+
+PostGIS:
+
+```
     {
         "enabled": true,
         "source": "localhost:5432/postgis/training/public",
@@ -61,7 +82,11 @@ Where:
         "format": "PostGIS",
         "type": "DATABASE",
         "kind": "VECTOR"
-    },
+    }
+```
+
+GeoTIFF
+```
     {
         "enabled": true,
         "source": "workspaces/medford/data/dem.tif",
@@ -73,6 +98,21 @@ Where:
         "kind": "RASTER"
     }
 ]
+```
+
+ArcGRID:
+
+```
+    {
+        "enabled": true,
+        "source": "/Users/jody/Data/spearfish_elevation/elevation.asc",
+        "workspace": "medford",
+        "description": "Elevation from Spearfish",
+        "name": "elevation",
+        "format": "ArcGrid",
+        "type": "FILE",
+        "kind": "RASTER"
+    }
 ```
 
 ### GET Store
