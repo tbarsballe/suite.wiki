@@ -66,15 +66,61 @@ Access store definition:
 **HTTP 200 OK**: Example of raster store output
 
 ```
-{ "enabled": true,
-  "source": "data directory > workspaces\/medford\/data\/dem.tif",
-  "workspace": "medford",
-  "description": "Medford Digital Elevation Model",
-  "name": "dem_tiff",
-  "format": "GeoTIFF",
-  "type": "FILE",
-  "url": "file:workspaces\/medford\/data\/dem.tif",
-  "kind": "RASTER"
+{
+    "name": "dem_tiff",
+    "workspace": "medford",
+    "description": "Medford Digital Elevation Model",
+    "format": "GeoTIFF",
+    "type": "FILE",
+    "kind": "RASTER",
+    "enabled": true,
+    "connection": {
+        "raster": "file:workspaces/medford/data/dem.tif"
+    },
+    "source": "workspaces/medford/data/dem.tif",
+    "contents": [
+        {
+            "name": "dem",
+            "geometry": "raster"
+        }
+    ],
+    "layers": [
+        {
+            "title": "Medford, OR - Digital Elevation",
+            "proj": {
+                "unit": "degrees",
+                "srs": "EPSG:4326",
+                "type": "geographic"
+            },
+            "workspace": "medford",
+            "bbox": {
+                "lonlat": {
+                    "center": [
+                        -122.773,
+                        42.493
+                    ],
+                    "south": 42.231,
+                    "north": 42.755,
+                    "east": -122.499,
+                    "west": -123.047
+                },
+                "native": {
+                    "center": [
+                        -122.773,
+                        42.493
+                    ],
+                    "south": 42.231,
+                    "north": 42.755,
+                    "east": -122.499,
+                    "west": -123.047
+                }
+            },
+            "description": "50 Meters USGS 30 Meter Digital Elevation Model Color Shaded Relief of Medford, Oregon taken as of 01/23/2001.",
+            "name": "elevation",
+            "type": "raster",
+            "geometry": "raster"
+        }
+    ]
 }
 ```
 
