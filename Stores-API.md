@@ -136,58 +136,30 @@ Access store definition:
 HTTP OK:
 
 ```
-{
-    "enabled": false,
+[   "workspace": <workspace>,
+    "name": <name>,
+    "description": <abstract>,
+    "source": <source>,
+    "format": <format>,
+    "type": <type>,
+    "kind": <vector>
+    "enabled": <enabled>,
     "connection": {
-        "Connection timeout": "20",
-        "port": "5432",
-        "passwd": "postgres",
-        "dbtype": "postgis",
-        "host": "localhost",
-        "Evictor tests per run": "3",
-        "validate connections": "true",
-        "encode functions": "false",
-        "max connections": "10",
-        "Support on the fly geometry simplification": "true",
-        "database": "training",
-        "Max connection idle time": "300",
-        "Evictor run periodicity": "300",
-        "namespace": "http://medford.opengeo.org",
-        "schema": "public",
-        "Test while idle": "true",
-        "Loose bbox": "true",
-        "Expose primary keys": "false",
-        "create database": "false",
-        "Max open prepared statements": "50",
-        "fetch size": "1000",
-        "preparedStatements": "false",
-        "Estimated extends": "true",
-        "user": "postgres",
-        "min connections": "1"
+        "<key>: "<value",
     },
     "error": {
-        "message": "Unable to obtain connection: Cannot create PoolableConnectionFactory (Connection refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.)",
+        "message": "<message>",
         "trace": [
-            "java.io.IOException",
-            "java.lang.RuntimeException: Unable to obtain connection: Cannot create PoolableConnectionFactory (Connection refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.)",
-            "org.apache.commons.dbcp.SQLNestedException: Cannot create PoolableConnectionFactory (Connection refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.)",
-            "org.postgresql.util.PSQLException: Connection refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.",
-            "java.net.ConnectException: Connection refused"
+            "<trace1>",
+            ...
         ]
     },
-    "source": "localhost:5432/postgis/training/public",
-    "workspace": "medford",
-    "description": "training database",
     "layers": [
         {
-            "workspace": "medford",
-            "name": "roads"
+            "workspace": "<workspace>",
+            "name": "<layer>"
         }
     ],
-    "name": "training",
-    "format": "PostGIS",
-    "type": "DATABASE",
-    "kind": "VECTOR"
 }
 ```
 
@@ -206,6 +178,54 @@ Details:
 * *error* documents any issues preventing store from being used
 * *resources* list of data available for publication
 * *layers* layers published using this store
+
+[Shapefile](http://localhost:8080/geoserver/app/api/stores/medford/hydrology):
+
+```
+{
+    "workspace": "medford",
+    "name": "hydrology",
+    "description": "Hydrology",
+    "source": "workspaces/medford/data/hydro.shp",
+    "format": "Shapefile",
+    "type": "FILE",
+    "kind": "VECTOR",
+    "connection": {
+        "memory mapped buffer": "true",
+        "timezone": "America/Vancouver",
+        "fstype": "shape",
+        "create spatial index": "true",
+        "charset": "ISO-8859-1",
+        "filetype": "shapefile",
+        "cache and reuse memory maps": "true",
+        "enable spatial index": "true",
+        "url": "file:workspaces/medford/data/hydro.shp",
+        "namespace": "http://medford.opengeo.org"
+    },
+    "enabled": true,
+    "resources": [
+        {
+            "layers": [
+                {
+                    "workspace": "medford",
+                    "name": "hydrology"
+                },
+                {
+                    "workspace": "medford",
+                    "name": "hydro"
+                }
+            ],
+            "name": "hydro"
+        }
+    ],
+    "layers": [
+        {
+            "workspace": "medford",
+            "name": "hydrology"
+        }
+    ]
+}
+```
 
 [GeoTIFF](http://localhost:8080/geoserver/app/api/stores/medford/dem_tiff):
 
@@ -515,6 +535,45 @@ Shapefile Directory:
         {
             "workspace": "medford",
             "name": "zoning"
+        }
+    ]
+}
+```
+
+[ArcGrid](http://localhost:8080/geoserver/app/api/stores/medford/elevation):
+
+```
+{
+    "workspace": "medford",
+    "name": "elevation",
+    "description": "Elevation from Spearfish",
+    "format": "ArcGrid",
+    "source": "/Users/jody/Data/spearfish_elevation/elevation.asc",
+    "type": "FILE",
+    "kind": "RASTER",
+    "connection": {
+        "raster": "file:///Users/jody/Data/spearfish_elevation/elevation.asc"
+    },
+    "enabled": true,
+    "resources": [
+        {
+            "layers": [
+                {
+                    "workspace": "medford",
+                    "name": "elevation"
+                },
+                {
+                    "workspace": "medford",
+                    "name": "height"
+                }
+            ],
+            "name": "elevation"
+        }
+    ],
+    "layers": [
+        {
+            "workspace": "medford",
+            "name": "height"
         }
     ]
 }
