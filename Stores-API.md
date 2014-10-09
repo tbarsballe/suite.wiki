@@ -184,11 +184,12 @@ Details:
 
 ```
 {
-    "workspace": "medford",
     "name": "hydrology",
+    "workspace": "medford",
+    "enabled": true,
     "description": "Hydrology",
-    "source": "workspaces/medford/data/hydro.shp",
     "format": "Shapefile",
+    "source": "workspaces/medford/data/hydro.shp",
     "type": "FILE",
     "kind": "VECTOR",
     "connection": {
@@ -198,31 +199,26 @@ Details:
         "create spatial index": "true",
         "charset": "ISO-8859-1",
         "filetype": "shapefile",
-        "cache and reuse memory maps": "true",
         "enable spatial index": "true",
+        "cache and reuse memory maps": "true",
         "url": "file:workspaces/medford/data/hydro.shp",
         "namespace": "http://medford.opengeo.org"
     },
-    "enabled": true,
-    "resources": [
-        {
-            "layers": [
-                {
-                    "workspace": "medford",
-                    "name": "hydrology"
-                },
-                {
-                    "workspace": "medford",
-                    "name": "hydro"
-                }
-            ],
-            "name": "hydro"
-        }
-    ],
     "layers": [
         {
-            "workspace": "medford",
-            "name": "hydrology"
+            "name": "hydrology",
+            "workspace": "medford"
+        }
+    ],
+    "resources": [
+        {
+            "name": "hydro",
+            "layers": [
+                {
+                    "name": "hydrology",
+                    "workspace": "medford"
+                }
+            ]
         }
     ]
 }
