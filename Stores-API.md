@@ -13,24 +13,27 @@ List data storage:
 **HTTP 200 OK**:
 
 ```
-[ { "enabled": true,
-    "source": "data directory > workspaces\/medford\/data\/",
-    "workspace": "medford",
-    "description": "Medford Shapefiles",
-    "name": "med_shp",
-    "format": "Directory of spatial files",
-    "type": "FILE",
-    "kind": "VECTOR"
-  },
-  { "enabled": true,
-    "source": "data directory > workspaces\/medford\/data\/dem.tif",
-    "workspace": "medford",
-    "description": "Medford Digital Elevation Model",
-    "name": "dem_tiff",
-    "format": "GeoTIFF",
-    "type": "FILE",
-    "kind": "RASTER"
-  }
+[
+    {
+        "enabled": true,
+        "source": "workspaces/medford/data/dem.tif",
+        "workspace": "medford",
+        "description": "Medford Digital Elevation Model",
+        "name": "dem_tiff",
+        "format": "GeoTIFF",
+        "type": "FILE",
+        "kind": "RASTER"
+    },
+    {
+        "enabled": true,
+        "source": "workspaces/medford/data/",
+        "workspace": "medford",
+        "description": "Medford Shapefiles",
+        "name": "med_shp",
+        "format": "Directory of spatial files",
+        "type": "FILE",
+        "kind": "VECTOR"
+    }
 ]
 ```
 
