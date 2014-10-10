@@ -156,10 +156,21 @@ HTTP OK:
         ],
         "stack": "<stack>"
     },
+    "resources": [
+        {   "name":"<native name>",
+            "schema":<native schema>,
+            "layers": [
+               {
+                 "workspace": "<workspace>",
+                 "name": "<layer>"
+               }
+            ]
+        }
+    ],
     "layers": [
-        {
-            "workspace": "<workspace>",
-            "name": "<layer>"
+        {   "name": "<layer>"
+            "workspace": "<workspace>",            
+            "schema": <schema>
         }
     ],
 }
@@ -178,7 +189,7 @@ Details:
 * *connection* parameters used for data access
 * *enabled* stores may be disabled due to connector error, or manually during database upgrade
 * *error* describe message/stack/cause for an issue preventing store from being used
-* *resources* list of data available for publication
+* *resources* list of data available for publication, use of native name/schema, layers used to publish
 * *layers* layers published using this store
 
 [Shapefile](http://localhost:8080/geoserver/app/api/stores/medford/hydrology):
@@ -205,15 +216,165 @@ Details:
         "url": "file:workspaces/medford/data/hydro.shp",
         "namespace": "http://medford.opengeo.org"
     },
+    "error": {
+        "message": "Unknown error"
+    },
     "layers": [
         {
             "name": "hydrology",
-            "workspace": "medford"
+            "workspace": "medford",
+            "schema": {
+                "simple": true,
+                "name": "hydrology",
+                "attributes": [
+                    {
+                        "name": "the_geom",
+                        "type": "MultiLineString",
+                        "min-occurs": 0,
+                        "max-occurs": 1,
+                        "nillable": true,
+                        "proj": {
+                            "unit": "degrees",
+                            "srs": "EPSG:4326",
+                            "type": "geographic"
+                        }
+                    },
+                    {
+                        "name": "LENGTH",
+                        "type": "Long",
+                        "min-occurs": 0,
+                        "max-occurs": 1,
+                        "nillable": true,
+                        "length": 16,
+                        "validate": [
+                            "length(LENGTH) <= 16"
+                        ]
+                    },
+                    {
+                        "name": "STREAM",
+                        "type": "String",
+                        "min-occurs": 0,
+                        "max-occurs": 1,
+                        "nillable": true,
+                        "length": 32,
+                        "validate": [
+                            "length(STREAM) <= 32"
+                        ]
+                    },
+                    {
+                        "name": "STREAM_NAM",
+                        "type": "String",
+                        "min-occurs": 0,
+                        "max-occurs": 1,
+                        "nillable": true,
+                        "length": 24,
+                        "validate": [
+                            "length(STREAM_NAM) <= 24"
+                        ]
+                    },
+                    {
+                        "name": "LINE_ID",
+                        "type": "String",
+                        "min-occurs": 0,
+                        "max-occurs": 1,
+                        "nillable": true,
+                        "length": 16,
+                        "validate": [
+                            "length(LINE_ID) <= 16"
+                        ]
+                    },
+                    {
+                        "name": "len",
+                        "type": "Double",
+                        "min-occurs": 0,
+                        "max-occurs": 1,
+                        "nillable": true,
+                        "length": 19,
+                        "validate": [
+                            "length(len) <= 19"
+                        ]
+                    }
+                ],
+                "namespace": "http://medford.opengeo.org"
+            }
         }
     ],
     "resources": [
         {
             "name": "hydro",
+            "schema": {
+                "simple": true,
+                "name": "hydro",
+                "attributes": [
+                    {
+                        "name": "the_geom",
+                        "type": "MultiLineString",
+                        "min-occurs": 0,
+                        "max-occurs": 1,
+                        "nillable": true,
+                        "proj": {
+                            "unit": "degrees",
+                            "type": "geographic"
+                        }
+                    },
+                    {
+                        "name": "LENGTH",
+                        "type": "Long",
+                        "min-occurs": 0,
+                        "max-occurs": 1,
+                        "nillable": true,
+                        "length": 16,
+                        "validate": [
+                            "length(LENGTH) <= 16"
+                        ]
+                    },
+                    {
+                        "name": "STREAM",
+                        "type": "String",
+                        "min-occurs": 0,
+                        "max-occurs": 1,
+                        "nillable": true,
+                        "length": 32,
+                        "validate": [
+                            "length(STREAM) <= 32"
+                        ]
+                    },
+                    {
+                        "name": "STREAM_NAM",
+                        "type": "String",
+                        "min-occurs": 0,
+                        "max-occurs": 1,
+                        "nillable": true,
+                        "length": 24,
+                        "validate": [
+                            "length(STREAM_NAM) <= 24"
+                        ]
+                    },
+                    {
+                        "name": "LINE_ID",
+                        "type": "String",
+                        "min-occurs": 0,
+                        "max-occurs": 1,
+                        "nillable": true,
+                        "length": 16,
+                        "validate": [
+                            "length(LINE_ID) <= 16"
+                        ]
+                    },
+                    {
+                        "name": "len",
+                        "type": "Double",
+                        "min-occurs": 0,
+                        "max-occurs": 1,
+                        "nillable": true,
+                        "length": 19,
+                        "validate": [
+                            "length(len) <= 19"
+                        ]
+                    }
+                ],
+                "namespace": "http://medford.opengeo.org"
+            },
             "layers": [
                 {
                     "name": "hydrology",
@@ -240,15 +401,70 @@ Details:
     "connection": {
         "raster": "file:workspaces/medford/data/dem.tif"
     },
+    "error": {
+        "message": "Unknown error"
+    },
     "layers": [
         {
             "name": "elevation",
-            "workspace": "medford"
+            "workspace": "medford",
+            "schema": {
+                "simple": true,
+                "name": "GridCoverage",
+                "attributes": [
+                    {
+                        "name": "geom",
+                        "type": "Polygon",
+                        "min-occurs": 0,
+                        "max-occurs": 1,
+                        "nillable": true,
+                        "proj": {
+                            "unit": "degrees",
+                            "srs": "EPSG:4326",
+                            "type": "geographic"
+                        }
+                    },
+                    {
+                        "name": "grid",
+                        "type": "grid",
+                        "binding": "GridCoverage",
+                        "min-occurs": 0,
+                        "max-occurs": 1,
+                        "nillable": true
+                    }
+                ]
+            }
         }
     ],
     "resources": [
         {
             "name": "dem",
+            "schema": {
+                "simple": true,
+                "name": "GridCoverage",
+                "attributes": [
+                    {
+                        "name": "geom",
+                        "type": "Polygon",
+                        "min-occurs": 0,
+                        "max-occurs": 1,
+                        "nillable": true,
+                        "proj": {
+                            "unit": "degrees",
+                            "srs": "EPSG:4326",
+                            "type": "geographic"
+                        }
+                    },
+                    {
+                        "name": "grid",
+                        "type": "grid",
+                        "binding": "GridCoverage",
+                        "min-occurs": 0,
+                        "max-occurs": 1,
+                        "nillable": true
+                    }
+                ]
+            },
             "layers": [
                 {
                     "name": "elevation",
