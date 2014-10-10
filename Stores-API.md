@@ -540,8 +540,9 @@ PostGIS: Disabled due to error
 
 ```
 {
-    "workspace": "medford",
     "name": "elevation",
+    "workspace": "medford",
+    "enabled": true,
     "description": "Elevation from Spearfish",
     "format": "ArcGrid",
     "source": "/Users/jody/Data/spearfish_elevation/elevation.asc",
@@ -550,26 +551,21 @@ PostGIS: Disabled due to error
     "connection": {
         "raster": "file:///Users/jody/Data/spearfish_elevation/elevation.asc"
     },
-    "enabled": true,
-    "resources": [
-        {
-            "layers": [
-                {
-                    "workspace": "medford",
-                    "name": "elevation"
-                },
-                {
-                    "workspace": "medford",
-                    "name": "height"
-                }
-            ],
-            "name": "elevation"
-        }
-    ],
     "layers": [
         {
-            "workspace": "medford",
-            "name": "height"
+            "name": "height",
+            "workspace": "medford"
+        }
+    ],
+    "resources": [
+        {
+            "name": "elevation",
+            "layers": [
+                {
+                    "name": "height",
+                    "workspace": "medford"
+                }
+            ]
         }
     ]
 }
