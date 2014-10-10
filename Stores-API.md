@@ -318,226 +318,219 @@ PostGIS: Disabled due to error
 ```
 
 
-Shapefile Directory:
+[Shapefile Directory](http://localhost:8080/geoserver/app/api/stores/medford/med_shp):
 
 ```
-{   "workspace": "medford",
+{
     "name": "med_shp",
+    "workspace": "medford",
+    "enabled": true,
     "description": "Medford Shapefiles",
     "format": "Directory of spatial files",
+    "source": "workspaces/medford/data/",
     "type": "FILE",
     "kind": "VECTOR",
-    "source": "workspaces/medford/data/",
     "connection": {
         "url": "file:workspaces/medford/data",
         "namespace": "http://medford.opengeo.org"
     },
-    "enabled": true,
-    "resources": [
-        {
-            "layers": [
-                {
-                    "workspace": "medford",
-                    "name": "zoning"
-                }
-            ],
-            "name": "zoning"
-        },
-        {
-            "layers": [
-                {
-                    "workspace": "medford",
-                    "name": "wetlands"
-                }
-            ],
-            "name": "wetlands"
-        },
-        {
-            "layers": [
-                {
-                    "workspace": "medford",
-                    "name": "schools"
-                }
-            ],
-            "name": "schools"
-        },
-        {
-            "layers": [
-                {
-                    "workspace": "medford",
-                    "name": "bikelanes"
-                }
-            ],
-            "name": "bikelanes"
-        },
-        {
-            "layers": [
-                {
-                    "workspace": "medford",
-                    "name": "firestations"
-                }
-            ],
-            "name": "firestations"
-        },
-        {
-            "layers": [
-                {
-                    "workspace": "medford",
-                    "name": "streets"
-                },
-                {
-                    "workspace": "medford",
-                    "name": "roads"
-                }
-            ],
-            "name": "streets"
-        },
-        {
-            "layers": [
-                {
-                    "workspace": "medford",
-                    "name": "hospitals"
-                }
-            ],
-            "name": "hospital"
-        },
-        {
-            "layers": [
-                {
-                    "workspace": "medford",
-                    "name": "police"
-                }
-            ],
-            "name": "police"
-        },
-        {
-            "layers": [
-                {
-                    "workspace": "medford",
-                    "name": "buildings"
-                }
-            ],
-            "name": "buildings"
-        },
-        {
-            "layers": [
-                {
-                    "workspace": "medford",
-                    "name": "parks"
-                }
-            ],
-            "name": "parks"
-        },
-        {
-            "layers": [
-                {
-                    "workspace": "medford",
-                    "name": "stormdrains"
-                }
-            ],
-            "name": "stormdrains"
-        },
-        {
-            "layers": [
-                {
-                    "workspace": "medford",
-                    "name": "citylimits"
-                }
-            ],
-            "name": "citylimits"
-        },
-        {
-            "layers": [
-                {
-                    "workspace": "medford",
-                    "name": "hydrology"
-                },
-                {
-                    "workspace": "medford",
-                    "name": "hydro"
-                }
-            ],
-            "name": "hydro"
-        },
-        {
-            "layers": [
-                {
-                    "workspace": "medford",
-                    "name": "taxlots"
-                }
-            ],
-            "name": "taxlots"
-        },
-        {
-            "layers": [
-                {
-                    "workspace": "medford",
-                    "name": "libraries"
-                }
-            ],
-            "name": "library"
-        }
-    ],
     "layers": [
         {
-            "workspace": "medford",
-            "name": "bikelanes"
+            "name": "bikelanes",
+            "workspace": "medford"
         },
         {
-            "workspace": "medford",
-            "name": "buildings"
+            "name": "buildings",
+            "workspace": "medford"
         },
         {
-            "workspace": "medford",
-            "name": "citylimits"
+            "name": "citylimits",
+            "workspace": "medford"
         },
         {
-            "workspace": "medford",
-            "name": "firestations"
+            "name": "firestations",
+            "workspace": "medford"
         },
         {
-            "workspace": "medford",
-            "name": "hospitals"
+            "name": "hospitals",
+            "workspace": "medford"
         },
         {
-            "workspace": "medford",
-            "name": "hydro"
+            "name": "hydro",
+            "workspace": "medford"
         },
         {
-            "workspace": "medford",
-            "name": "libraries"
+            "name": "libraries",
+            "workspace": "medford"
         },
         {
-            "workspace": "medford",
-            "name": "parks"
+            "name": "parks",
+            "workspace": "medford"
         },
         {
-            "workspace": "medford",
-            "name": "police"
+            "name": "police",
+            "workspace": "medford"
         },
         {
-            "workspace": "medford",
-            "name": "schools"
+            "name": "schools",
+            "workspace": "medford"
         },
         {
-            "workspace": "medford",
-            "name": "stormdrains"
+            "name": "stormdrains",
+            "workspace": "medford"
         },
         {
-            "workspace": "medford",
-            "name": "streets"
+            "name": "streets",
+            "workspace": "medford"
         },
         {
-            "workspace": "medford",
-            "name": "taxlots"
+            "name": "taxlots",
+            "workspace": "medford"
         },
         {
-            "workspace": "medford",
-            "name": "wetlands"
+            "name": "wetlands",
+            "workspace": "medford"
         },
         {
-            "workspace": "medford",
-            "name": "zoning"
+            "name": "zoning",
+            "workspace": "medford"
+        }
+    ],
+    "resources": [
+        {
+            "name": "zoning",
+            "layers": [
+                {
+                    "name": "zoning",
+                    "workspace": "medford"
+                }
+            ]
+        },
+        {
+            "name": "wetlands",
+            "layers": [
+                {
+                    "name": "wetlands",
+                    "workspace": "medford"
+                }
+            ]
+        },
+        {
+            "name": "schools",
+            "layers": [
+                {
+                    "name": "schools",
+                    "workspace": "medford"
+                }
+            ]
+        },
+        {
+            "name": "bikelanes",
+            "layers": [
+                {
+                    "name": "bikelanes",
+                    "workspace": "medford"
+                }
+            ]
+        },
+        {
+            "name": "firestations",
+            "layers": [
+                {
+                    "name": "firestations",
+                    "workspace": "medford"
+                }
+            ]
+        },
+        {
+            "name": "streets",
+            "layers": [
+                {
+                    "name": "streets",
+                    "workspace": "medford"
+                }
+            ]
+        },
+        {
+            "name": "hospital",
+            "layers": [
+                {
+                    "name": "hospitals",
+                    "workspace": "medford"
+                }
+            ]
+        },
+        {
+            "name": "police",
+            "layers": [
+                {
+                    "name": "police",
+                    "workspace": "medford"
+                }
+            ]
+        },
+        {
+            "name": "buildings",
+            "layers": [
+                {
+                    "name": "buildings",
+                    "workspace": "medford"
+                }
+            ]
+        },
+        {
+            "name": "parks",
+            "layers": [
+                {
+                    "name": "parks",
+                    "workspace": "medford"
+                }
+            ]
+        },
+        {
+            "name": "stormdrains",
+            "layers": [
+                {
+                    "name": "stormdrains",
+                    "workspace": "medford"
+                }
+            ]
+        },
+        {
+            "name": "citylimits",
+            "layers": [
+                {
+                    "name": "citylimits",
+                    "workspace": "medford"
+                }
+            ]
+        },
+        {
+            "name": "hydro",
+            "layers": [
+                {
+                    "name": "hydro",
+                    "workspace": "medford"
+                }
+            ]
+        },
+        {
+            "name": "taxlots",
+            "layers": [
+                {
+                    "name": "taxlots",
+                    "workspace": "medford"
+                }
+            ]
+        },
+        {
+            "name": "library",
+            "layers": [
+                {
+                    "name": "libraries",
+                    "workspace": "medford"
+                }
+            ]
         }
     ]
 }
