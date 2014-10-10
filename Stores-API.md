@@ -150,10 +150,11 @@ HTTP OK:
     },
     "error": {
         "message": "<message>",
-        "trace": [
+        "cause": [
             "<trace1>",
             ...
-        ]
+        ],
+        "stack": "<stack>"
     },
     "layers": [
         {
@@ -176,7 +177,7 @@ Details:
 
 * *connection* parameters used for data access
 * *enabled* stores may be disabled due to connector error, or manually during database upgrade
-* *error* describes any issues preventing store from being used
+* *error* describe message/stack/cause for an issue preventing store from being used
 * *resources* list of data available for publication
 * *layers* layers published using this store
 
