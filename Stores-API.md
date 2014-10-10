@@ -81,7 +81,7 @@ Shapefile directory:
     }
 ```
 
-PostGIS: (disabled due to database being down)
+[PostGIS](http://localhost:8080/geoserver/app/api/stores/medford/training): (disabled due to database being down)
 
 ```
     {
@@ -536,7 +536,7 @@ PostGIS: Disabled due to error
 }
 ```
 
-[ArcGrid](http://localhost:8080/geoserver/app/api/stores/medford/elevation):
+[ArcGrid](http://localhost:8080/geoserver/app/api/stores/medford/elevation): (shows use of absolute path)
 
 ```
 {
