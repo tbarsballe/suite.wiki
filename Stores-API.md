@@ -158,7 +158,8 @@ HTTP OK:
     },
     "resources": [
         {   "name":"<native name>",
-            "schema":<native schema>,
+            "namespace":"<gml namespace>",
+            "schema": <native schema>,
             "layers": [
                {
                  "workspace": "<workspace>",
@@ -170,7 +171,6 @@ HTTP OK:
     "layers": [
         {   "name": "<layer>"
             "workspace": "<workspace>",            
-            "schema": <schema>
         }
     ],
 }
