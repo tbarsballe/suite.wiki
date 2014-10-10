@@ -222,81 +222,7 @@ Details:
     "layers": [
         {
             "name": "hydrology",
-            "workspace": "medford",
-            "schema": {
-                "simple": true,
-                "name": "hydrology",
-                "attributes": [
-                    {
-                        "name": "the_geom",
-                        "type": "MultiLineString",
-                        "min-occurs": 0,
-                        "max-occurs": 1,
-                        "nillable": true,
-                        "proj": {
-                            "unit": "degrees",
-                            "srs": "EPSG:4326",
-                            "type": "geographic"
-                        }
-                    },
-                    {
-                        "name": "LENGTH",
-                        "type": "Long",
-                        "min-occurs": 0,
-                        "max-occurs": 1,
-                        "nillable": true,
-                        "length": 16,
-                        "validate": [
-                            "length(LENGTH) <= 16"
-                        ]
-                    },
-                    {
-                        "name": "STREAM",
-                        "type": "String",
-                        "min-occurs": 0,
-                        "max-occurs": 1,
-                        "nillable": true,
-                        "length": 32,
-                        "validate": [
-                            "length(STREAM) <= 32"
-                        ]
-                    },
-                    {
-                        "name": "STREAM_NAM",
-                        "type": "String",
-                        "min-occurs": 0,
-                        "max-occurs": 1,
-                        "nillable": true,
-                        "length": 24,
-                        "validate": [
-                            "length(STREAM_NAM) <= 24"
-                        ]
-                    },
-                    {
-                        "name": "LINE_ID",
-                        "type": "String",
-                        "min-occurs": 0,
-                        "max-occurs": 1,
-                        "nillable": true,
-                        "length": 16,
-                        "validate": [
-                            "length(LINE_ID) <= 16"
-                        ]
-                    },
-                    {
-                        "name": "len",
-                        "type": "Double",
-                        "min-occurs": 0,
-                        "max-occurs": 1,
-                        "nillable": true,
-                        "length": 19,
-                        "validate": [
-                            "length(len) <= 19"
-                        ]
-                    }
-                ],
-                "namespace": "http://medford.opengeo.org"
-            }
+            "workspace": "medford"
         }
     ],
     "resources": [
@@ -308,10 +234,8 @@ Details:
                 "attributes": [
                     {
                         "name": "the_geom",
+                        "property": "geometry",
                         "type": "MultiLineString",
-                        "min-occurs": 0,
-                        "max-occurs": 1,
-                        "nillable": true,
                         "proj": {
                             "unit": "degrees",
                             "type": "geographic"
@@ -319,58 +243,28 @@ Details:
                     },
                     {
                         "name": "LENGTH",
-                        "type": "Long",
-                        "min-occurs": 0,
-                        "max-occurs": 1,
-                        "nillable": true,
-                        "length": 16,
-                        "validate": [
-                            "length(LENGTH) <= 16"
-                        ]
+                        "property": "attribute",
+                        "type": "Long"
                     },
                     {
                         "name": "STREAM",
-                        "type": "String",
-                        "min-occurs": 0,
-                        "max-occurs": 1,
-                        "nillable": true,
-                        "length": 32,
-                        "validate": [
-                            "length(STREAM) <= 32"
-                        ]
+                        "property": "attribute",
+                        "type": "String"
                     },
                     {
                         "name": "STREAM_NAM",
-                        "type": "String",
-                        "min-occurs": 0,
-                        "max-occurs": 1,
-                        "nillable": true,
-                        "length": 24,
-                        "validate": [
-                            "length(STREAM_NAM) <= 24"
-                        ]
+                        "property": "attribute",
+                        "type": "String"
                     },
                     {
                         "name": "LINE_ID",
-                        "type": "String",
-                        "min-occurs": 0,
-                        "max-occurs": 1,
-                        "nillable": true,
-                        "length": 16,
-                        "validate": [
-                            "length(LINE_ID) <= 16"
-                        ]
+                        "property": "attribute",
+                        "type": "String"
                     },
                     {
                         "name": "len",
-                        "type": "Double",
-                        "min-occurs": 0,
-                        "max-occurs": 1,
-                        "nillable": true,
-                        "length": 19,
-                        "validate": [
-                            "length(len) <= 19"
-                        ]
+                        "property": "attribute",
+                        "type": "Double"
                     }
                 ],
                 "namespace": "http://medford.opengeo.org"
@@ -407,33 +301,7 @@ Details:
     "layers": [
         {
             "name": "elevation",
-            "workspace": "medford",
-            "schema": {
-                "simple": true,
-                "name": "GridCoverage",
-                "attributes": [
-                    {
-                        "name": "geom",
-                        "type": "Polygon",
-                        "min-occurs": 0,
-                        "max-occurs": 1,
-                        "nillable": true,
-                        "proj": {
-                            "unit": "degrees",
-                            "srs": "EPSG:4326",
-                            "type": "geographic"
-                        }
-                    },
-                    {
-                        "name": "grid",
-                        "type": "grid",
-                        "binding": "GridCoverage",
-                        "min-occurs": 0,
-                        "max-occurs": 1,
-                        "nillable": true
-                    }
-                ]
-            }
+            "workspace": "medford"
         }
     ],
     "resources": [
@@ -445,10 +313,8 @@ Details:
                 "attributes": [
                     {
                         "name": "geom",
+                        "property": "geometry",
                         "type": "Polygon",
-                        "min-occurs": 0,
-                        "max-occurs": 1,
-                        "nillable": true,
                         "proj": {
                             "unit": "degrees",
                             "srs": "EPSG:4326",
@@ -457,11 +323,8 @@ Details:
                     },
                     {
                         "name": "grid",
-                        "type": "grid",
-                        "binding": "GridCoverage",
-                        "min-occurs": 0,
-                        "max-occurs": 1,
-                        "nillable": true
+                        "property": "attribute",
+                        "type": "grid"
                     }
                 ]
             },
@@ -529,7 +392,8 @@ PostGIS: Disabled due to error
     "layers": [
         {
             "name": "roads",
-            "workspace": "medford"
+            "workspace": "medford",
+            "schema": {}
         }
     ]
 }
@@ -551,6 +415,9 @@ PostGIS: Disabled due to error
     "connection": {
         "url": "file:workspaces/medford/data",
         "namespace": "http://medford.opengeo.org"
+    },
+    "error": {
+        "message": "Unknown error"
     },
     "layers": [
         {
@@ -617,6 +484,93 @@ PostGIS: Disabled due to error
     "resources": [
         {
             "name": "zoning",
+            "schema": {
+                "simple": true,
+                "name": "zoning",
+                "attributes": [
+                    {
+                        "name": "the_geom",
+                        "property": "geometry",
+                        "type": "MultiPolygon",
+                        "proj": {
+                            "unit": "degrees",
+                            "srs": "EPSG:4326",
+                            "type": "geographic"
+                        }
+                    },
+                    {
+                        "name": "objectid",
+                        "property": "attribute",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "cityzone",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "zone",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "revdate",
+                        "property": "attribute",
+                        "type": "Date"
+                    },
+                    {
+                        "name": "finord",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "filenum",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "acres",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "misc",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "shape_leng",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "perimeter",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "area",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "shape_le_1",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "shape_area",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "hectares",
+                        "property": "attribute",
+                        "type": "Double"
+                    }
+                ],
+                "namespace": "http://medford.opengeo.org"
+            },
             "layers": [
                 {
                     "name": "zoning",
@@ -626,6 +580,137 @@ PostGIS: Disabled due to error
         },
         {
             "name": "wetlands",
+            "schema": {
+                "simple": true,
+                "name": "wetlands",
+                "attributes": [
+                    {
+                        "name": "the_geom",
+                        "property": "geometry",
+                        "type": "MultiPolygon",
+                        "proj": {
+                            "unit": "degrees",
+                            "type": "geographic"
+                        }
+                    },
+                    {
+                        "name": "wetland_id",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "square_ft",
+                        "property": "attribute",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "acres",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "field_ver",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "dsl_det_",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "vernal_p",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "mosaic",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "z5_lwi__",
+                        "property": "attribute",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "nwitype1",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "nwitype2",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "hgm",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "nwitype3",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "poly_id",
+                        "property": "attribute",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "ofwam_id",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "significan",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "delineated",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "site",
+                        "property": "attribute",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "zone",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "overlay",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "planmap",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "area",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "area_1",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "len",
+                        "property": "attribute",
+                        "type": "Double"
+                    }
+                ],
+                "namespace": "http://medford.opengeo.org"
+            },
             "layers": [
                 {
                     "name": "wetlands",
@@ -635,6 +720,77 @@ PostGIS: Disabled due to error
         },
         {
             "name": "schools",
+            "schema": {
+                "simple": true,
+                "name": "schools",
+                "attributes": [
+                    {
+                        "name": "the_geom",
+                        "property": "geometry",
+                        "type": "Point",
+                        "proj": {
+                            "unit": "degrees",
+                            "type": "geographic"
+                        }
+                    },
+                    {
+                        "name": "grade",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "office",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "dist",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "type",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "category",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "name",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "address",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "city",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "zipcode",
+                        "property": "attribute",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "phone_num",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "students",
+                        "property": "attribute",
+                        "type": "Long"
+                    }
+                ],
+                "namespace": "http://medford.opengeo.org"
+            },
             "layers": [
                 {
                     "name": "schools",
@@ -644,6 +800,47 @@ PostGIS: Disabled due to error
         },
         {
             "name": "bikelanes",
+            "schema": {
+                "simple": true,
+                "name": "bikelanes",
+                "attributes": [
+                    {
+                        "name": "the_geom",
+                        "property": "geometry",
+                        "type": "MultiLineString",
+                        "proj": {
+                            "unit": "degrees",
+                            "type": "geographic"
+                        }
+                    },
+                    {
+                        "name": "streetname",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "lane_type",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "stage",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "bike_plan",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "len",
+                        "property": "attribute",
+                        "type": "Double"
+                    }
+                ],
+                "namespace": "http://medford.opengeo.org"
+            },
             "layers": [
                 {
                     "name": "bikelanes",
@@ -653,6 +850,47 @@ PostGIS: Disabled due to error
         },
         {
             "name": "firestations",
+            "schema": {
+                "simple": true,
+                "name": "firestations",
+                "attributes": [
+                    {
+                        "name": "the_geom",
+                        "property": "geometry",
+                        "type": "Point",
+                        "proj": {
+                            "unit": "degrees",
+                            "type": "geographic"
+                        }
+                    },
+                    {
+                        "name": "objectid_1",
+                        "property": "attribute",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "objectid",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "district",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "legend",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "station",
+                        "property": "attribute",
+                        "type": "String"
+                    }
+                ],
+                "namespace": "http://medford.opengeo.org"
+            },
             "layers": [
                 {
                     "name": "firestations",
@@ -662,6 +900,312 @@ PostGIS: Disabled due to error
         },
         {
             "name": "streets",
+            "schema": {
+                "simple": true,
+                "name": "streets",
+                "attributes": [
+                    {
+                        "name": "the_geom",
+                        "property": "geometry",
+                        "type": "MultiLineString",
+                        "proj": {
+                            "unit": "degrees",
+                            "type": "geographic"
+                        }
+                    },
+                    {
+                        "name": "idnum",
+                        "property": "attribute",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "prefix",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "streetname",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "streettype",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "suffix",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "cfcc",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "city_l",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "city_r",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "fromleft",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "toleft",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "fromright",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "toright",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "zip_l",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "zip_r",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "police_l",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "police_r",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "fire_l",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "fire_r",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "ems_l",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "ems_r",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "p_beat_l",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "p_beat_r",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "map_page1",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "map_page2",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "map_page3",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "x1",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "y1",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "x2",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "y2",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "type",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "labeltype",
+                        "property": "attribute",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "lesn",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "resn",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "name",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "street",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "legalname",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "surf_type",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "speed",
+                        "property": "attribute",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "lcity",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "rcity",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "oneway",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "named",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "addressed",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "namelow",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "length",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "county",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "reversed",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "blm",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "usfs",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "mp_dist",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "mp_beg",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "mp_end",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "roadnumb",
+                        "property": "attribute",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "flipme",
+                        "property": "attribute",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "shape_leng",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "cross2",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "cross1",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "sld_type",
+                        "property": "attribute",
+                        "type": "String"
+                    }
+                ],
+                "namespace": "http://medford.opengeo.org"
+            },
             "layers": [
                 {
                     "name": "streets",
@@ -671,6 +1215,27 @@ PostGIS: Disabled due to error
         },
         {
             "name": "hospital",
+            "schema": {
+                "simple": true,
+                "name": "hospital",
+                "attributes": [
+                    {
+                        "name": "the_geom",
+                        "property": "geometry",
+                        "type": "Point",
+                        "proj": {
+                            "unit": "degrees",
+                            "type": "geographic"
+                        }
+                    },
+                    {
+                        "name": "name",
+                        "property": "attribute",
+                        "type": "String"
+                    }
+                ],
+                "namespace": "http://medford.opengeo.org"
+            },
             "layers": [
                 {
                     "name": "hospitals",
@@ -680,6 +1245,42 @@ PostGIS: Disabled due to error
         },
         {
             "name": "police",
+            "schema": {
+                "simple": true,
+                "name": "police",
+                "attributes": [
+                    {
+                        "name": "the_geom",
+                        "property": "geometry",
+                        "type": "Point",
+                        "proj": {
+                            "unit": "degrees",
+                            "type": "geographic"
+                        }
+                    },
+                    {
+                        "name": "objectid",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "place",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "name",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "type",
+                        "property": "attribute",
+                        "type": "String"
+                    }
+                ],
+                "namespace": "http://medford.opengeo.org"
+            },
             "layers": [
                 {
                     "name": "police",
@@ -689,6 +1290,53 @@ PostGIS: Disabled due to error
         },
         {
             "name": "buildings",
+            "schema": {
+                "simple": true,
+                "name": "buildings",
+                "attributes": [
+                    {
+                        "name": "the_geom",
+                        "property": "geometry",
+                        "type": "MultiPolygon",
+                        "proj": {
+                            "unit": "degrees",
+                            "srs": "EPSG:4326",
+                            "type": "geographic"
+                        }
+                    },
+                    {
+                        "name": "layer",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "elevation",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "shape_leng",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "shape_area",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "key",
+                        "property": "attribute",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "zone",
+                        "property": "attribute",
+                        "type": "String"
+                    }
+                ],
+                "namespace": "http://medford.opengeo.org"
+            },
             "layers": [
                 {
                     "name": "buildings",
@@ -698,6 +1346,63 @@ PostGIS: Disabled due to error
         },
         {
             "name": "parks",
+            "schema": {
+                "simple": true,
+                "name": "parks",
+                "attributes": [
+                    {
+                        "name": "the_geom",
+                        "property": "geometry",
+                        "type": "MultiPolygon",
+                        "proj": {
+                            "unit": "degrees",
+                            "srs": "EPSG:4326",
+                            "type": "geographic"
+                        }
+                    },
+                    {
+                        "name": "owner",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "agency",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "name",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "usage",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "parktype",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "number_fac",
+                        "property": "attribute",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "area",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "len",
+                        "property": "attribute",
+                        "type": "Double"
+                    }
+                ],
+                "namespace": "http://medford.opengeo.org"
+            },
             "layers": [
                 {
                     "name": "parks",
@@ -707,6 +1412,268 @@ PostGIS: Disabled due to error
         },
         {
             "name": "stormdrains",
+            "schema": {
+                "simple": true,
+                "name": "stormdrains",
+                "attributes": [
+                    {
+                        "name": "the_geom",
+                        "property": "geometry",
+                        "type": "MultiLineString",
+                        "proj": {
+                            "unit": "degrees",
+                            "srs": "EPSG:4326",
+                            "type": "geographic"
+                        }
+                    },
+                    {
+                        "name": "gid",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "pipe_gradi",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "pipe_dia",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "pipe_type",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "pipe_matrl",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "start_node",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "end_node",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "start_gl",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "end_gl",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "start_il",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "end_il",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "geom_lengt",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "comments",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "tag_x",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "tag_y",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "tag_value",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "tag_size",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "tag_angle",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "tag_just",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "sdsegs_id",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "facil_id",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "s_mode",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "descrip",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "block",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "x_coord",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "y_coord",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "obj_date",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "obj_time",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "id_oper",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "node_fm",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "node_to",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "lngth",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "size_1",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "size_2",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "matl",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "plan_no",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "ie_dn",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "ie_up",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "cadlng",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "datav",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "basin",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "from_to",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "dup",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "upd_commen",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "seg_no",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "pipe_id",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "data_sourc",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "jurisdicti",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "len",
+                        "property": "attribute",
+                        "type": "Double"
+                    }
+                ],
+                "namespace": "http://medford.opengeo.org"
+            },
             "layers": [
                 {
                     "name": "stormdrains",
@@ -716,6 +1683,38 @@ PostGIS: Disabled due to error
         },
         {
             "name": "citylimits",
+            "schema": {
+                "simple": true,
+                "name": "citylimits",
+                "attributes": [
+                    {
+                        "name": "the_geom",
+                        "property": "geometry",
+                        "type": "MultiPolygon",
+                        "proj": {
+                            "unit": "degrees",
+                            "srs": "EPSG:4326",
+                            "type": "geographic"
+                        }
+                    },
+                    {
+                        "name": "acres",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "perimeter",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "area",
+                        "property": "attribute",
+                        "type": "Double"
+                    }
+                ],
+                "namespace": "http://medford.opengeo.org"
+            },
             "layers": [
                 {
                     "name": "citylimits",
@@ -725,6 +1724,47 @@ PostGIS: Disabled due to error
         },
         {
             "name": "hydro",
+            "schema": {
+                "simple": true,
+                "name": "hydro",
+                "attributes": [
+                    {
+                        "name": "the_geom",
+                        "property": "geometry",
+                        "type": "MultiLineString",
+                        "proj": {
+                            "unit": "degrees",
+                            "type": "geographic"
+                        }
+                    },
+                    {
+                        "name": "LENGTH",
+                        "property": "attribute",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "STREAM",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "STREAM_NAM",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "LINE_ID",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "len",
+                        "property": "attribute",
+                        "type": "Double"
+                    }
+                ],
+                "namespace": "http://medford.opengeo.org"
+            },
             "layers": [
                 {
                     "name": "hydro",
@@ -734,6 +1774,217 @@ PostGIS: Disabled due to error
         },
         {
             "name": "taxlots",
+            "schema": {
+                "simple": true,
+                "name": "taxlots",
+                "attributes": [
+                    {
+                        "name": "the_geom",
+                        "property": "geometry",
+                        "type": "MultiPolygon",
+                        "proj": {
+                            "unit": "degrees",
+                            "type": "geographic"
+                        }
+                    },
+                    {
+                        "name": "MAPNUMBER",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "SHAPE_AREA",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "SHAPE_LEN",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "MAPNUM",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "GIS_AREA",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "MAPLOT",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "ACCOUNT",
+                        "property": "attribute",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "LOTTYPE",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "FEEOWNER",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "CONTRACT",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "INCAREOF",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "ADDRESS1",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "ADDRESS2",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "CITY",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "STATE",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "ZIPCODE",
+                        "property": "attribute",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "COMMSQFT",
+                        "property": "attribute",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "ACREAGE",
+                        "property": "attribute",
+                        "type": "Double"
+                    },
+                    {
+                        "name": "IMPVALUE",
+                        "property": "attribute",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "LANDVALUE",
+                        "property": "attribute",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "LOTDEPTH",
+                        "property": "attribute",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "LOTWIDTH",
+                        "property": "attribute",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "PROPCLASS",
+                        "property": "attribute",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "ADDRESSNUM",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "STREETNAME",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "BUILDCODE",
+                        "property": "attribute",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "YEARBLT",
+                        "property": "attribute",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "TAXCODE",
+                        "property": "attribute",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "ASSESSIMP",
+                        "property": "attribute",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "ASSESSLAND",
+                        "property": "attribute",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "MAINTENANC",
+                        "property": "attribute",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "TM_MAPLOT",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "SCHEDULECO",
+                        "property": "attribute",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "NEIGHBORHO",
+                        "property": "attribute",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "OWNERSORT",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "ADDSORT",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "TRSSORT",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "SITEADD",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "TAXLOT",
+                        "property": "attribute",
+                        "type": "Integer"
+                    }
+                ],
+                "namespace": "http://medford.opengeo.org"
+            },
             "layers": [
                 {
                     "name": "taxlots",
@@ -743,6 +1994,33 @@ PostGIS: Disabled due to error
         },
         {
             "name": "library",
+            "schema": {
+                "simple": true,
+                "name": "library",
+                "attributes": [
+                    {
+                        "name": "the_geom",
+                        "property": "geometry",
+                        "type": "Point",
+                        "proj": {
+                            "unit": "degrees",
+                            "srs": "EPSG:4326",
+                            "type": "geographic"
+                        }
+                    },
+                    {
+                        "name": "use",
+                        "property": "attribute",
+                        "type": "String"
+                    },
+                    {
+                        "name": "branchname",
+                        "property": "attribute",
+                        "type": "String"
+                    }
+                ],
+                "namespace": "http://medford.opengeo.org"
+            },
             "layers": [
                 {
                     "name": "libraries",
@@ -769,6 +2047,9 @@ PostGIS: Disabled due to error
     "connection": {
         "raster": "file:///Users/jody/Data/spearfish_elevation/elevation.asc"
     },
+    "error": {
+        "message": "Unknown error"
+    },
     "layers": [
         {
             "name": "height",
@@ -778,6 +2059,27 @@ PostGIS: Disabled due to error
     "resources": [
         {
             "name": "elevation",
+            "schema": {
+                "simple": true,
+                "name": "GridCoverage",
+                "attributes": [
+                    {
+                        "name": "geom",
+                        "property": "geometry",
+                        "type": "Polygon",
+                        "proj": {
+                            "unit": "m",
+                            "srs": "EPSG:26713",
+                            "type": "projected"
+                        }
+                    },
+                    {
+                        "name": "grid",
+                        "property": "attribute",
+                        "type": "grid"
+                    }
+                ]
+            },
             "layers": [
                 {
                     "name": "height",
