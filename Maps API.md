@@ -60,7 +60,7 @@ Where:
 Map definition including list of layers.
 
 ```
-  GET api/maps/workspace/map
+GET api/maps/<workspace>/<map>
 ```
 
 ## Response:
@@ -124,7 +124,7 @@ Notes:
 Creates a new map.
 
 ```
-* POST api/maps/workspace/map
+POST api/maps/<workspace>/<map>
 ```
 
 ## Request:
@@ -165,7 +165,7 @@ Representation of created map.
 Deletes an existing map.
 
 ```
-  DELETE api/maps/workspace/map
+DELETE api/maps/<workspace>/<map>
 ```
 
 ## Request:
