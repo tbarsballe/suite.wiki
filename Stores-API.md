@@ -1,8 +1,29 @@
 API for managing data storage (file, database or service).
 
-* app/api/stores/\<workspace\> <br/> list stores in workspace
-* app/api/stores/\<workspace\>/\<store\> <br/> details on data storage
+* app/api/stores/\<workspace\>
+  
+  GET - quick list stores in workspace (does not hit disk/service)
 
+* app/api/stores/\<workspace\>/\<store\>
+  
+  GET - details on data storage, focus on connection parameters, will force connection to disk/service)
+  
+  DELETE - remove store (if all layers removed). Use recurse=true to force the removal of all layers.
+
+  POST - create a new store
+
+  PUT - replace store with new definition
+  
+  PATCH - update store in place
+
+* app/api/stores/formats - pending
+  
+  GET - list defined formats
+
+* app/api/stores/formats/\<format\> - pending
+  
+  GET - details on format including connection parameters
+  
 ### LIST
 
 List data storage:
