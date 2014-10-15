@@ -1,15 +1,22 @@
 API for managing maps (represented in GeoServer admin as a LayerGroup).
 
-* [GET http://localhost:8080/geoserver/app/api/maps/medford](#getmaps)
+* [/app/api/maps/\<workspace\>](http://localhost:8080/geoserver/app/api/maps/medford)
+  
+  * [GET](#list) - list available maps 
 
-API for managing a map (represented in GeoServer admin as a LayerGroup).
+* [/app/api/maps/\<workspace\>/\<map\>](http://localhost:8080/geoserver/app/api/maps/medford/medford)
+  
+  * [GET](#get) - complete map definition (represented in GeoServer admin as a LayerGroup)
+ 
+  * [POST](#post) - create new map
 
-* [GET http://localhost:8080/geoserver/app/api/maps/medford/medford](#get)
-* [POST http://localhost:8080/geoserver/app/api/maps/medford](#post)
-* [DELETE http://localhost:8080/geoserver/app/api/maps/medford/medford](#delete)
-* [PUT http://localhost:8080/geoserver/app/api/maps/medford/medford](#put)
+  * [PUT](#put) - replace definition of existing map
+  
+  * [PATCH](#patch) - updating existing map with partial definition
 
-<a name="getmaps"></a>
+  * [DELETE](#delete) - remove indicated map
+ 
+<a name="list"></a>
 # Get Maps
 
 List maps available for use.
