@@ -10,7 +10,7 @@ API for managing data storage (file, database or service).
   
   * [POST](#post) - create a new store
 
-  * [PUT](#put) - replace store with new definition
+  * (not implemented until needed) [PUT](#put) - replace store with new definition
   
   * [PATCH](#patch) - update store in place using a partial definition
 
