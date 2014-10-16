@@ -6,7 +6,7 @@ API for managing data storage (file, database or service).
 
 * app/api/stores/\<workspace\>/\<store\>
   
-  * [GET](#get) - details on data storage, focus on connection parameters, will force connection to disk/service)
+  * [GET](#get) - details on data storage, focus on connection parameters
   
   * [POST](#post) - create a new store
 
@@ -16,11 +16,15 @@ API for managing data storage (file, database or service).
 
   * [DELETE](#delete) - remove store (if all layers removed). Use recurse=true to force the removal of all layers.
 
-* app/api/stores/formats - pending
-  
-  * [GET](#formats) - list defined formats
+* app/api/stores/\<workspace\>/\<store\>/\<resource\>
 
-* app/api/stores/formats/\<format\> - pending
+  * [GET](#resource) - grab resource details (including raw schema)
+
+* app/api/formats - pending
+  
+  * [GET](#formats) - list defined formats, will force connection to disk/service)
+
+* app/api/formats/\<format\> - pending
   
   * [GET](#format) - details on format including connection parameters
 
