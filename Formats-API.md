@@ -8,6 +8,8 @@ List of formats along with details on connection parameters.
   
   * [GET](#format) - details on format including connection parameters
 
+**Discussion**
+
 The formats defined here used by the [Stores API](Stores API) as a reference when providing connection parameters:
 
 ```
@@ -132,6 +134,38 @@ The formats defined here used by the [Stores API](Stores API) as a reference whe
 
 <a name="format"/>
 ### FORMAT
+
+Extended description of format including connection parameters.
+
+Talking through the description of the shapefile format provided below:
+
+* user - there is one user parameter.
+  
+  * The **url** parameter is required, and expects a string that can be used as a URL type with the extension "shp". A file URL is expected there, the most common example is a relative URL accessing the data directory.
+
+* advanced - there are several advanced parameters. These do not have to be shown to the user for the first cut (they could adjust these settings using the geoserver admin app).
+  
+  * namespace - optional namespace override. GeoServer fills this in automatically based on workspace namespace.
+  
+  * enable spatial index - optional boolean (defaults to true) allowing GeoServer to generate a spatial index the first time the shapefile is accessed. This may take a long time (or exhaust memory) which is why we have the false setting.
+  
+  * charset - optional override of DBF file character set (since DBF file format is so old it does not natively support many character sets such as Korean)
+
+  * timezone - optional override used to account for data recorded in different timezones around the world. defaults to local timezone.
+  
+  * memory mapped buffer - optional performance setting allowing operating system to stage the file into memory. Great for small shapefiles that are used frequently.
+
+  * fstype - optional flag to control which implementation of shapefile is used for access.
+    
+    This is an example of an option being expressed as a parameter (often represented as a dropdown list).
+
+* There should be one program level setting:
+
+  * filetype - optional flag that must be set to "shapefile". Acts as a quick flag used by directory data store to notice appropriate file format (similar to dbtype for databases).
+    
+    This should be marked as level=program rather level=advanced as it is not a manual setting.
+
+Description of shapefile format:
 
 ```
 {
