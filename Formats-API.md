@@ -1,10 +1,10 @@
 List of formats along with details on connection parameters.
 
-* app/api/formats - pending
+* app/api/formats
   
   * [GET](#formats) - list defined formats, will force connection to disk/service)
 
-* app/api/formats/\<format\> - pending
+* app/api/formats/\<format\>
   
   * [GET](#format) - details on format including connection parameters
 
@@ -30,6 +30,19 @@ The formats defined here used by the [Stores API](Stores API) as a reference whe
 
 <a name="formats"/>
 ### LIST
+
+Lists the installed formats:
+
+* app/api/formats - vector formats listed, rater coming soon!
+
+Each format is described using:
+
+* name: simplified name (derived from title)
+* title: format display name
+* description: format description
+* available: if a format has not been installed correctly it may be marked with avaialble=false. This is often an indication that an appropriate JDBC driver, or native library, is still required.
+
+HTTP OK
 
 ```
 [
@@ -134,6 +147,33 @@ The formats defined here used by the [Stores API](Stores API) as a reference whe
 
 <a name="format"/>
 ### FORMAT
+
+Each format is described using:
+
+* name: simplified name (derived from title)
+* title: format display name
+* description: format description
+* available: if a format has not been installed correctly it may be marked with avaialble=false. This is often an indication that an appropriate JDBC driver, or native library, is still required.
+* connection: description of the connection parameters used when defining a store. Connection parameters are defined in three different levels: user indicates a parameter is suitable for end-users, advanced parameters often need a trip the user guide to determine what the settings do, and program parameters are used internally by geoserver and should not be user editable.
+  
+  Each parameter is described using:
+  
+  * name - key value to use in store connection
+  * title - display name
+  * description - quick description of parameter purpose
+  * type - type of value expected
+  * min / max - indicate if single parameter or list of settings can be used
+  * level - expected use (user, advanced, program)
+  * required - marks parameters that must be included when connecting
+  
+  Hints and restrictions:
+
+  * password - true for password fields where the value should not be displayed to the user
+  * ext - indicate file extension (such as "shp" or "property"). Any provided URL should end with this extension.
+  * options - if input is restricted to several options they are provided as a list. This is often presented to a user as a drop down list or radio buttons.
+  * isLargeText - flag indicating text field will require more area (example use is the input of SQL)
+  * length - limit length of text input
+  * crs - limit coordinate reference system (or srs) accepted
 
 Extended description of format including connection parameters.
 
