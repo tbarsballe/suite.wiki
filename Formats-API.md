@@ -14,84 +14,100 @@ List of formats along with details on connection parameters.
 ```
 [
     {
-        "name": "ArcSDE (JNDI)",
-        "description": "ESRI(tm) ArcSDE 9.2+ vector data store (JNDI)",
-        "available": false
-    },
-    {
-        "name": "Microsoft SQL Server",
-        "description": "Microsoft SQL Server",
-        "available": false
-    },
-    {
-        "name": "Web Feature Server (NG)",
-        "description": "Provides access to the Features published a Web Feature Service, and the ability to perform transactions on the server (when supported / allowed).",
-        "available": true
-    },
-    {
-        "name": "Oracle NG (OCI)",
-        "description": "Oracle Database (OCI)",
-        "available": false
-    },
-    {
-        "name": "Oracle NG (JNDI)",
-        "description": "Oracle Database (JNDI)",
-        "available": true
-    },
-    {
-        "name": "Properties",
-        "description": "Allows access to Java Property files containing Feature information",
-        "available": true
-    },
-    {
-        "name": "Microsoft SQL Server (JNDI)",
-        "description": "Microsoft SQL Server (JNDI)",
-        "available": true
-    },
-    {
-        "name": "PostGIS",
-        "description": "PostGIS Database",
-        "available": true
-    },
-    {
-        "name": "H2 (JNDI)",
-        "description": "H2 Embedded Database (JNDI)",
-        "available": true
-    },
-    {
-        "name": "PostGIS (JNDI)",
-        "description": "PostGIS Database (JNDI)",
-        "available": true
-    },
-    {
-        "name": "ArcSDE",
-        "description": "ESRI(tm) ArcSDE 9.2+ vector data store",
-        "available": false
-    },
-    {
-        "name": "Oracle NG",
-        "description": "Oracle Database",
-        "available": false
-    },
-    {
-        "name": "CSV",
-        "description": "Comma delimited text file",
-        "available": true
-    },
-    {
-        "name": "Shapefile",
-        "description": "ESRI(tm) Shapefiles (*.shp)",
-        "available": true
-    },
-    {
-        "name": "H2",
+        "name": "h2",
+        "title": "H2",
         "description": "H2 Embedded Database",
         "available": true
     },
     {
-        "name": "Directory of spatial files (shapefiles)",
+        "name": "sql_server_jndi",
+        "title": "Microsoft SQL Server (JNDI)",
+        "description": "Microsoft SQL Server (JNDI)",
+        "available": true
+    },
+    {
+        "name": "properties",
+        "title": "Properties",
+        "description": "Allows access to Java Property files containing Feature information",
+        "available": true
+    },
+    {
+        "name": "arcsde",
+        "title": "ArcSDE",
+        "description": "ESRI(tm) ArcSDE 9.2+ vector data store",
+        "available": false
+    },
+    {
+        "name": "postgis_jndi",
+        "title": "PostGIS (JNDI)",
+        "description": "PostGIS Database (JNDI)",
+        "available": true
+    },
+    {
+        "name": "arcsde_jndi",
+        "title": "ArcSDE (JNDI)",
+        "description": "ESRI(tm) ArcSDE 9.2+ vector data store (JNDI)",
+        "available": false
+    },
+    {
+        "name": "shapefile",
+        "title": "Shapefile",
+        "description": "ESRI(tm) Shapefiles (*.shp)",
+        "available": true
+    },
+    {
+        "name": "oracle_jndi",
+        "title": "Oracle NG (JNDI)",
+        "description": "Oracle Database (JNDI)",
+        "available": true
+    },
+    {
+        "name": "web_feature_server",
+        "title": "Web Feature Server (NG)",
+        "description": "Provides access to the Features published a Web Feature Service, and the ability to perform transactions on the server (when supported / allowed).",
+        "available": true
+    },
+    {
+        "name": "oracle_jndi",
+        "title": "Oracle NG (OCI)",
+        "description": "Oracle Database (OCI)",
+        "available": false
+    },
+    {
+        "name": "postgis",
+        "title": "PostGIS",
+        "description": "PostGIS Database",
+        "available": true
+    },
+    {
+        "name": "csv",
+        "title": "CSV",
+        "description": "Comma delimited text file",
+        "available": true
+    },
+    {
+        "name": "directory",
+        "title": "Directory of spatial files (shapefiles)",
         "description": "Takes a directory of shapefiles and exposes it as a data store",
         "available": true
+    },
+    {
+        "name": "h2_jndi",
+        "title": "H2 (JNDI)",
+        "description": "H2 Embedded Database (JNDI)",
+        "available": true
+    },
+    {
+        "name": "oracle",
+        "title": "Oracle NG",
+        "description": "Oracle Database",
+        "available": false
+    },
+    {
+        "name": "sql_server",
+        "title": "Microsoft SQL Server",
+        "description": "Microsoft SQL Server",
+        "available": false
     }
 ]
 ```
