@@ -8,6 +8,23 @@ List of formats along with details on connection parameters.
   
   * [GET](#format) - details on format including connection parameters
 
+The formats defined here used by the [Stores API](Stores API) as a reference when providing connection parameters:
+
+```
+    "connection": {
+        "memory mapped buffer": "true",
+        "timezone": "America/Vancouver",
+        "fstype": "shape",
+        "create spatial index": "true",
+        "charset": "ISO-8859-1",
+        "filetype": "shapefile",
+        "enable spatial index": "true",
+        "cache and reuse memory maps": "true",
+        "url": "file:workspaces/medford/data/hydro.shp",
+        "namespace": "http://medford.opengeo.org"
+    }
+```
+
 <a name="formats"/>
 ### LIST
 
