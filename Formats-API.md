@@ -117,7 +117,8 @@ List of formats along with details on connection parameters.
 
 ```
 {
-    "name": "Shapefile",
+    "name": "shapefile",
+    "title": "Shapefile",
     "description": "ESRI(tm) Shapefiles (*.shp)",
     "available": true,
     "connection": [
@@ -147,7 +148,7 @@ List of formats along with details on connection parameters.
         {
             "name": "enable spatial index",
             "title": "enable spatial index",
-            "description": "enable\/disable the use of spatial index for local shapefiles",
+            "description": "enable/disable the use of spatial index for local shapefiles",
             "type": "Boolean",
             "default": true,
             "min": 1,
@@ -159,7 +160,7 @@ List of formats along with details on connection parameters.
         {
             "name": "create spatial index",
             "title": "create spatial index",
-            "description": "enable\/disable the automatic creation of spatial index",
+            "description": "enable/disable the automatic creation of spatial index",
             "type": "Boolean",
             "default": true,
             "min": 1,
@@ -173,7 +174,7 @@ List of formats along with details on connection parameters.
             "title": "charset",
             "description": "character used to decode strings from the DBF file",
             "type": "Charset",
-            "default": ISO-8859-1,
+            "default": "ISO-8859-1",
             "min": 1,
             "max": 1,
             "level": "advanced",
@@ -185,32 +186,7 @@ List of formats along with details on connection parameters.
             "title": "timezone",
             "description": "time zone used to read dates from the DBF file",
             "type": "TimeZone",
-            "default": sun.util.calendar.ZoneInfo[
-                id="America/Vancouver",
-                offset=-28800000,
-                dstSavings=3600000,
-                useDaylight=true,
-                transitions=189,
-                lastRule=java.util.SimpleTimeZone[
-                    id=America/Vancouver,
-                    offset=-28800000,
-                    dstSavings=3600000,
-                    useDaylight=true,
-                    startYear=0,
-                    startMode=3,
-                    startMonth=2,
-                    startDay=8,
-                    startDayOfWeek=1,
-                    startTime=7200000,
-                    startTimeMode=0,
-                    endMode=3,
-                    endMonth=10,
-                    endDay=1,
-                    endDayOfWeek=1,
-                    endTime=7200000,
-                    endTimeMode=0
-                ]
-            ],
+            "default": "Pacific Standard Time",
             "min": 1,
             "max": 1,
             "level": "advanced",
@@ -220,7 +196,7 @@ List of formats along with details on connection parameters.
         {
             "name": "memory mapped buffer",
             "title": "memory mapped buffer",
-            "description": "enable\/disable the use of memory-mapped io",
+            "description": "enable/disable the use of memory-mapped io",
             "type": "Boolean",
             "default": false,
             "min": 1,
