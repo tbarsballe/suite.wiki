@@ -11,6 +11,7 @@ List of formats along with details on connection parameters.
 The formats defined here used by the [Stores API](Stores API) as a reference when providing connection parameters:
 
 ```
+    "format": "shapefile",
     "connection": {
         "memory mapped buffer": "true",
         "timezone": "America/Vancouver",
