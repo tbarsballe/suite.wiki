@@ -159,7 +159,7 @@ Talking through the description of the shapefile format provided below:
     
     This is an example of an option being expressed as a parameter (often represented as a dropdown list).
 
-* There should be one program level setting:
+* program - there should be one program level setting
 
   * filetype - optional flag that must be set to "shapefile". Acts as a quick flag used by directory data store to notice appropriate file format (similar to dbtype for databases).
     
