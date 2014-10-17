@@ -20,14 +20,6 @@ API for managing data storage (file, database or service).
 
   * [GET](#resource) - grab resource details (including raw schema)
 
-* app/api/formats - pending
-  
-  * [GET](#formats) - list defined formats, will force connection to disk/service)
-
-* app/api/formats/\<format\> - pending
-  
-  * [GET](#format) - details on format including connection parameters
-
 <a name="list"/>
 ### LIST
 
