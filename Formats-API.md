@@ -170,9 +170,114 @@ Each format is described using:
   * length - limit length of text input
   * crs - limit coordinate reference system (or srs) accepted
 
-Extended description of format including connection parameters.
+[Shapefile](http://localhost:8080/geoserver/app/api/formats/shapefile): use of required URL
 
-Talking through the description of the shapefile format provided below:
+```
+{
+    "name": "shapefile",
+    "title": "Shapefile",
+    "description": "ESRI(tm) Shapefiles (*.shp)",
+    "available": true,
+    "connection": [
+        {
+            "name": "url",
+            "title": "url",
+            "description": "url to a .shp file",
+            "type": "URL",
+            "level": "user",
+            "required": true,
+            "ext": "shp"
+        },
+        {
+            "name": "namespace",
+            "title": "namespace",
+            "description": "uri to a the namespace",
+            "type": "URI",
+            "level": "advanced",
+            "required": false
+        },
+        {
+            "name": "enable spatial index",
+            "title": "enable spatial index",
+            "description": "enable/disable the use of spatial index for local shapefiles",
+            "type": "Boolean",
+            "default": true,
+            "level": "advanced",
+            "required": false
+        },
+        {
+            "name": "create spatial index",
+            "title": "create spatial index",
+            "description": "enable/disable the automatic creation of spatial index",
+            "type": "Boolean",
+            "default": true,
+            "level": "advanced",
+            "required": false
+        },
+        {
+            "name": "charset",
+            "title": "charset",
+            "description": "character used to decode strings from the DBF file",
+            "type": "Charset",
+            "default": "ISO-8859-1",
+            "level": "advanced",
+            "required": false
+        },
+        {
+            "name": "timezone",
+            "title": "timezone",
+            "description": "time zone used to read dates from the DBF file",
+            "type": "TimeZone",
+            "default": "Pacific Standard Time",
+            "level": "advanced",
+            "required": false
+        },
+        {
+            "name": "memory mapped buffer",
+            "title": "memory mapped buffer",
+            "description": "enable/disable the use of memory-mapped io",
+            "type": "Boolean",
+            "default": false,
+            "level": "advanced",
+            "required": false
+        },
+        {
+            "name": "cache and reuse memory maps",
+            "title": "cache and reuse memory maps",
+            "description": "only memory map a file one, then cache and reuse the map",
+            "type": "Boolean",
+            "default": true,
+            "level": "advanced",
+            "required": false
+        },
+        {
+            "name": "filetype",
+            "title": "filetype",
+            "description": "Discriminator for directory stores",
+            "type": "String",
+            "default": "shapefile",
+            "level": "advanced",
+            "required": false
+        },
+        {
+            "name": "fstype",
+            "title": "fstype",
+            "description": "Enable using a setting of 'shape'.",
+            "type": "String",
+            "default": "shape",
+            "level": "advanced",
+            "required": false,
+            "options": [
+                "shape-ng",
+                "shape",
+                "index"
+            ]
+        }
+    ]
+}
+```
+
+Notes on the description of the shapefile format provided above:
 
 * user - there is one user parameter.
   
@@ -200,136 +305,44 @@ Talking through the description of the shapefile format provided below:
     
     This should be marked as level=program rather level=advanced as it is not a manual setting.
 
-Description of shapefile format:
+[Property](http://localhost:8080/geoserver/app/api/formats/csv): shows use of file (rather than URL)
 
 ```
 {
-    "name": "shapefile",
-    "title": "Shapefile",
-    "description": "ESRI(tm) Shapefiles (*.shp)",
+    "name": "csv",
+    "title": "CSV",
+    "description": "Comma delimited text file",
     "available": true,
     "connection": [
         {
-            "name": "url",
-            "title": "url",
-            "description": "url to a .shp file",
+            "name": "file",
+            "title": "file",
+            "description": "csv file",
+            "type": "File",
+            "level": "user",
+            "required": false
+        }
+    ]
+}
+```
+
+[GeoTiff](http://localhost:8080/geoserver/app/api/formats/geotiff): 
+```
+{
+    "name": "geotiff",
+    "title": "GeoTIFF",
+    "description": "Tagged Image File Format with Geographic information",
+    "available": true,
+    "vendor": "Geotools",
+    "version": "1.1",
+    "connection": [
+        {
+            "name": "raster",
+            "title": "URL",
+            "description": "Tagged Image File Format with Geographic information",
             "type": "URL",
             "level": "user",
-            "required": true,
-            "password": false,
-            "ext": "shp"
-        },
-        {
-            "name": "namespace",
-            "title": "namespace",
-            "description": "uri to a the namespace",
-            "type": "URI",
-            "min": 1,
-            "max": 1,
-            "level": "advanced",
-            "required": false,
-            "password": false
-        },
-        {
-            "name": "enable spatial index",
-            "title": "enable spatial index",
-            "description": "enable/disable the use of spatial index for local shapefiles",
-            "type": "Boolean",
-            "default": true,
-            "min": 1,
-            "max": 1,
-            "level": "advanced",
-            "required": false,
-            "password": false
-        },
-        {
-            "name": "create spatial index",
-            "title": "create spatial index",
-            "description": "enable/disable the automatic creation of spatial index",
-            "type": "Boolean",
-            "default": true,
-            "min": 1,
-            "max": 1,
-            "level": "advanced",
-            "required": false,
-            "password": false
-        },
-        {
-            "name": "charset",
-            "title": "charset",
-            "description": "character used to decode strings from the DBF file",
-            "type": "Charset",
-            "default": "ISO-8859-1",
-            "min": 1,
-            "max": 1,
-            "level": "advanced",
-            "required": false,
-            "password": false
-        },
-        {
-            "name": "timezone",
-            "title": "timezone",
-            "description": "time zone used to read dates from the DBF file",
-            "type": "TimeZone",
-            "default": "Pacific Standard Time",
-            "min": 1,
-            "max": 1,
-            "level": "advanced",
-            "required": false,
-            "password": false
-        },
-        {
-            "name": "memory mapped buffer",
-            "title": "memory mapped buffer",
-            "description": "enable/disable the use of memory-mapped io",
-            "type": "Boolean",
-            "default": false,
-            "min": 1,
-            "max": 1,
-            "level": "advanced",
-            "required": false,
-            "password": false
-        },
-        {
-            "name": "cache and reuse memory maps",
-            "title": "cache and reuse memory maps",
-            "description": "only memory map a file one, then cache and reuse the map",
-            "type": "Boolean",
-            "default": true,
-            "min": 1,
-            "max": 1,
-            "level": "advanced",
-            "required": false,
-            "password": false
-        },
-        {
-            "name": "filetype",
-            "title": "filetype",
-            "description": "Discriminator for directory stores",
-            "type": "String",
-            "default": "shapefile",
-            "min": 1,
-            "max": 1,
-            "level": "advanced",
-            "required": false,
-            "password": false
-        },
-        {
-            "name": "fstype",
-            "title": "fstype",
-            "description": "Enable using a setting of 'shape'.",
-            "type": "String",
-            "default": "shape",
-            "min": 1,
-            "max": 1,
-            "level": "advanced",
-            "required": false,
-            "password": false,
-            "options": [
-                "shape-ng",
-                "shape",
-                "index"
-            ]
+            "required": true
         }
     ]
 }
