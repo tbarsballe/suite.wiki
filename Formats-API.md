@@ -2,11 +2,11 @@ List of formats along with details on connection parameters.
 
 * app/api/formats
   
-  * [GET](#formats) - list defined formats, will force connection to disk/service)
+  * [GET](#list) - list defined formats, will force connection to disk/service)
 
 * app/api/formats/\<format\>
   
-  * [GET](#format) - details on format including connection parameters
+  * [GET](#get) - details on format including connection parameters
 
 **Discussion**
 
@@ -28,7 +28,7 @@ The formats defined here used by the [Stores API](Stores API) as a reference whe
     }
 ```
 
-<a name="formats"/>
+<a name="list"/>
 ### LIST
 
 Lists the installed formats:
@@ -127,6 +127,8 @@ Details on format including connection parameters:
     "title": <title>
     "description": <description>
     "available": <available>
+    "type": <type>
+    "kind: <kind>
     "connection": [
         {
             "name": "url",
@@ -149,6 +151,8 @@ Each format is described using:
 * title: format display name
 * description: format description
 * available: if a format has not been installed correctly it may be marked with avaialble=false. This is often an indication that an appropriate JDBC driver, or native library, is still required.
+* type: data provider (one of FILE,DATABASE,WEB,GENERIC) as described for [Stores](Stores API)
+* kind: kind of content (one of RASTER,VECTOR,SERVICE,UNKNOWN) as described for [Stores](Stores API)
 * connection: description of the connection parameters used when defining a store. Connection parameters are defined in three different levels: user indicates a parameter is suitable for end-users, advanced parameters often need a trip the user guide to determine what the settings do, and program parameters are used internally by geoserver and should not be user editable.
   
   Each parameter is described using:
@@ -178,6 +182,8 @@ Each format is described using:
     "title": "Shapefile",
     "description": "ESRI(tm) Shapefiles (*.shp)",
     "available": true,
+    "type": "FILE",
+    "kind": "VECTOR",
     "connection": [
         {
             "name": "url",
@@ -313,6 +319,8 @@ Notes on the description of the shapefile format provided above:
     "title": "CSV",
     "description": "Comma delimited text file",
     "available": true,
+    "type": "FILE",
+    "kind": "VECTOR",
     "connection": [
         {
             "name": "file",
@@ -340,6 +348,29 @@ Notes on the description of the shapefile format provided above:
             "name": "raster",
             "title": "URL",
             "description": "Tagged Image File Format with Geographic information",
+            "type": "URL",
+            "level": "user",
+            "required": true
+        }
+    ]
+}
+```
+
+[Web Map Service](http://localhost:8080/geoserver/app/api/formats/wms):
+
+```
+{
+    "name": "wms",
+    "title": "Web Map Service",
+    "description": "Cascade layers from a remote Web Map Service",
+    "available": true,
+    "type": "WEB",
+    "kind": "SERVICE",
+    "connection": [
+        {
+            "name": "wms",
+            "title": "URL",
+            "description": "GetCapabilities URL for WMS Service",
             "type": "URL",
             "level": "user",
             "required": true
