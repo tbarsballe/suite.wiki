@@ -106,7 +106,7 @@ Raster file format:
     }
 ````
 
-<a name="format"/>
+<a name="get"/>
 ### FORMAT
 
 Details on format including connection parameters:
