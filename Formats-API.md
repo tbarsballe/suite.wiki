@@ -33,120 +33,115 @@ The formats defined here used by the [Stores API](Stores API) as a reference whe
 
 Lists the installed formats:
 
-* app/api/formats - vector formats listed, rater coming soon!
+* app/api/formats
+* [http://horizon.boundlessgeo.com/geoserver/app/api/formats](http://horizon.boundlessgeo.com/geoserver/app/api/formats)
+* [http://localhost:8080/geoserver/app/api/app/api/formats](http://localhost:8080/geoserver/app/api/app/api/formats)
+* 
 
-Each format is described using:
+**HTTP 200 OK**
+
+```
+[   {   "name": <name>,
+        "title": <title>,
+        "description": <abstract>,
+        "available": <enabled>,
+        "type": <type>,
+        "kind": <vector>
+    },
+    <format description>,
+    ...
+    <format description>
+]
+```
+
+Where:
 
 * name: simplified name (derived from title)
 * title: format display name
 * description: format description
-* available: if a format has not been installed correctly it may be marked with avaialble=false. This is often an indication that an appropriate JDBC driver, or native library, is still required.
+* available: if a format has not been installed correctly it may be marked with available=false. This is often an indication that an appropriate JDBC driver, or native library, is still required.
+* type: data provider (one of FILE,DATABASE,WEB,GENERIC) as described for [Stores](Stores API)
+* kind: kind of content (one of RASTER,VECTOR,SERVICE,UNKNOWN) as described for [Stores](Stores API)
 
-HTTP OK
+Database: (in this case NG for next generation does not provide value)
 
-```
-[
-    {
-        "name": "h2",
-        "title": "H2",
-        "description": "H2 Embedded Database",
-        "available": true
-    },
-    {
-        "name": "sql_server_jndi",
-        "title": "Microsoft SQL Server (JNDI)",
-        "description": "Microsoft SQL Server (JNDI)",
-        "available": true
-    },
-    {
-        "name": "properties",
-        "title": "Properties",
-        "description": "Allows access to Java Property files containing Feature information",
-        "available": true
-    },
-    {
-        "name": "arcsde",
-        "title": "ArcSDE",
-        "description": "ESRI(tm) ArcSDE 9.2+ vector data store",
-        "available": false
-    },
-    {
-        "name": "postgis_jndi",
-        "title": "PostGIS (JNDI)",
-        "description": "PostGIS Database (JNDI)",
-        "available": true
-    },
-    {
-        "name": "arcsde_jndi",
-        "title": "ArcSDE (JNDI)",
-        "description": "ESRI(tm) ArcSDE 9.2+ vector data store (JNDI)",
-        "available": false
-    },
-    {
-        "name": "shapefile",
-        "title": "Shapefile",
-        "description": "ESRI(tm) Shapefiles (*.shp)",
-        "available": true
-    },
-    {
-        "name": "oracle_jndi",
-        "title": "Oracle NG (JNDI)",
-        "description": "Oracle Database (JNDI)",
-        "available": true
-    },
-    {
-        "name": "web_feature_server",
-        "title": "Web Feature Server (NG)",
-        "description": "Provides access to the Features published a Web Feature Service, and the ability to perform transactions on the server (when supported / allowed).",
-        "available": true
-    },
-    {
-        "name": "oracle_jndi",
-        "title": "Oracle NG (OCI)",
-        "description": "Oracle Database (OCI)",
-        "available": false
-    },
-    {
-        "name": "postgis",
-        "title": "PostGIS",
-        "description": "PostGIS Database",
-        "available": true
-    },
-    {
-        "name": "csv",
-        "title": "CSV",
-        "description": "Comma delimited text file",
-        "available": true
-    },
-    {
-        "name": "directory",
-        "title": "Directory of spatial files (shapefiles)",
-        "description": "Takes a directory of shapefiles and exposes it as a data store",
-        "available": true
-    },
-    {
-        "name": "h2_jndi",
-        "title": "H2 (JNDI)",
-        "description": "H2 Embedded Database (JNDI)",
-        "available": true
-    },
+````
     {
         "name": "oracle",
         "title": "Oracle NG",
         "description": "Oracle Database",
         "available": false
     },
+````
+
+Service:
+
+````
     {
-        "name": "sql_server",
-        "title": "Microsoft SQL Server",
-        "description": "Microsoft SQL Server",
-        "available": false
+        "name": "web_feature_server",
+        "title": "Web Feature Server (NG)",
+        "description": "Provides access to the Features published a Web Feature Service, and the ability to perform transactions on the server (when supported / allowed).",
+        "available": true
     }
-]
-```
+````
+
+Vector file format:
+
+````
+    {
+        "name": "csv",
+        "title": "CSV",
+        "description": "Comma delimited text file",
+        "available": true
+    }
+````
+
+Raster file format:
+````
+    {
+        "name": "geotiff",
+        "title": "GeoTIFF",
+        "description": "Tagged Image File Format with Geographic information",
+        "available": true
+    }
+````
 
 <a name="format"/>
 ### FORMAT
+
+Details on format including connection parameters:
+
+* app/api/formats/\<format\>
+* http://horizon.boundlessgeo.com/geoserver/app/api/formats/worldimage
+* http://horizon.boundlessgeo.com/geoserver/app/api/formats/shapefile
+* http://horizon.boundlessgeo.com/geoserver/app/api/formats/postgis
+* http://localhost:8080/geoserver/app/api/formats/worldimage
+* http://localhost:8080/geoserver/app/api/formats/shapefile
+* http://localhost:8080/geoserver/app/api/formats/postgis
+
+**HTTP 200 OK**
+
+````
+{
+    "name": <name>
+    "title": <title>
+    "description": <description>
+    "available": <available>
+    "connection": [
+        {
+            "name": "url",
+            "title": "url",
+            "description": "url to a .shp file",
+            "type": "URL",
+            "level": "user",
+            "required": true,
+            "password": false,
+            "ext": "shp"
+        },
+        <parameter>,
+    ]
+}
+````
 
 Each format is described using:
 
@@ -219,8 +214,6 @@ Description of shapefile format:
             "title": "url",
             "description": "url to a .shp file",
             "type": "URL",
-            "min": 1,
-            "max": 1,
             "level": "user",
             "required": true,
             "password": false,
