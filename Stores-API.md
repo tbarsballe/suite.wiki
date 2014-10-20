@@ -169,7 +169,7 @@ Details:
   
   Modify example to show *zone* being published twice, and *stormdrains* being unpublished.
 
-[ArcGrid](http://localhost:8080/geoserver/app/api/stores/medford/elevation): (shows use of absolute path)
+[ArcGrid](http://localhost:8080/geoserver/app/api/stores/medford/elevation):
 
 * [http://horizon.boundlessgeo.com/geoserver/app/api/stores/medford/elevation](http://horizon.boundlessgeo.com/geoserver/app/api/stores/medford/elevation)
   
