@@ -147,21 +147,9 @@ Details:
 
 [PostGIS](http://localhost:8080/geoserver/app/api/stores/medford/postgis): Disabled due to error
 
-```
-    ...
-    "error": {
-        "message": "Unable to obtain connection: Cannot create PoolableConnectionFactory (Connection refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.)",
-        "cause": [
-            "java.io.IOException",
-            "java.lang.RuntimeException: Unable to obtain connection: Cannot create PoolableConnectionFactory (Connection refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.)",
-            "org.apache.commons.dbcp.SQLNestedException: Cannot create PoolableConnectionFactory (Connection refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.)",
-            "org.postgresql.util.PSQLException: Connection refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.",
-            "java.net.ConnectException: Connection refused"
-        ],
-        "trace": "java.io.IOException\n\tat org.geoserver.catalog.ResourcePool.getDataStore(ResourcePool.java:623)..."
-    },
-    ...
-```
+* [http://horizon.boundlessgeo.com/geoserver/app/api/stores/medford/opengeo](http://horizon.boundlessgeo.com/geoserver/app/api/stores/medford/opengeo)
+  
+  Example of store disabled due to error
 
 [Shapefile Directory](http://localhost:8080/geoserver/app/api/stores/medford/med_shp):
 
