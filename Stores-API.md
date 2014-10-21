@@ -159,9 +159,7 @@ Details:
 
 [ArcGrid](http://localhost:8080/geoserver/app/api/stores/medford/elevation):
 
-* [http://horizon.boundlessgeo.com/geoserver/app/api/stores/medford/elevation](http://horizon.boundlessgeo.com/geoserver/app/api/stores/medford/elevation)
-  
-  Example shows the use of an absolute path.
+Use of an absolute path.
 
 ```
 {   ...
