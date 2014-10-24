@@ -1,18 +1,16 @@
 API Endpoint to support icon use in style editor:
 
-* [GET app/api/\<workspace\>/icons](#list)
+* app/api/\<workspace\>/icons
+ 
+  * [GET](#list) - List of icons contained in workspace.
 
-  List of icons contained in workspace.
+  * [PUT](#put) - List of icons (including new filenames)
 
-* [PUT app/api/\<workspace\>/icons](#put)
+* app/api/\<workspace\>/icons/\<filename.png\>
   
-  List of icons (including new filenames)
+  * [GET](#get) - direct access to icon in workspace.
 
-* [GET app/api/\<workspace\>/icons/\<filename.png\>](#get)
-  
-  Direct access to icon in workspace.
-
-* [DELETE app/api/\<workspace\>/icons/\<filename.png\>](#delete)
+  * [DELETE](#delete)
 
 Icons formats:
 
@@ -21,9 +19,6 @@ Icons formats:
 * jpg: image/jpeg
 * png: image/png
 * svg: image/svg+xml
-   
-Icon sets formats:
-  
 * properties: text/x-java-properties
 * ttf: application/font-sfnt
 
