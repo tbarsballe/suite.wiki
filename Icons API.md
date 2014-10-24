@@ -77,6 +77,12 @@ Response:
 
 # GET Icon
 
+Direct raw access to icon:
+
+* api/icons/\<workspace\>\<filename.png\>
+
+The response mime type is based on the file extension.
+
 [api/icons/\<workspace\>\<filename.png\>](http://localhost:8080/geoserver/app/api/icons/medford/police13.png):
 
 * [GET http://horizon.boundlessgeo.com/geoserver/app/api/icons/medford/police13.png](GET http://horizon.boundlessgeo.com/geoserver/app/api/icons/medford/police13.png)
