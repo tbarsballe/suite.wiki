@@ -44,7 +44,7 @@ HTTP 200 OK:
 
 [api/icons/\<workspace\>](http:localhost:8080/geoserver/api/icons/medford):
 
-* [GET http://horizon.boundlessgeo.com/geoserver/app/api/icons/medford](GET http://horizon.boundlessgeo.com/geoserver/app/api/icons/medford)
+* [http://horizon.boundlessgeo.com/geoserver/app/api/icons/medford](http://horizon.boundlessgeo.com/geoserver/app/api/icons/medford)
 
 <a name="put"/>
 
@@ -80,9 +80,9 @@ The response mime type is based on the file extension.
 
 [api/icons/\<workspace\>\<filename.png\>](http://localhost:8080/geoserver/app/api/icons/medford/police13.png):
 
-* [GET http://horizon.boundlessgeo.com/geoserver/app/api/icons/medford/police13.png](GET http://horizon.boundlessgeo.com/geoserver/app/api/icons/medford/police13.png)
+* [http://horizon.boundlessgeo.com/geoserver/app/api/icons/medford/police13.png](http://horizon.boundlessgeo.com/geoserver/app/api/icons/medford/police13.png)
 <a name="delete"/a>
-* [GET http://horizon.boundlessgeo.com/geoserver/app/api/icons/medford/middle_school20.png](http://horizon.boundlessgeo.com/geoserver/app/api/icons/medford/middle_school20.png)
+* [http://horizon.boundlessgeo.com/geoserver/app/api/icons/medford/middle_school20.png](http://horizon.boundlessgeo.com/geoserver/app/api/icons/medford/middle_school20.png)
 
 <a name="delete"/a>
 
