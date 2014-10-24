@@ -37,6 +37,7 @@ HTTP 200 OK:
   "mime":"image/png",
   "format":"png",
   "modified": <date>
+  "url": "<url>",
   "used":true,
  }
 ]
