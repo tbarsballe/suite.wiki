@@ -19,8 +19,16 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 * [/app/api/maps/\{workspace\}/\{map\}/layers](http://localhost:8080/geoserver/app/api/maps/medford/medford/layers)
 
   * [GET](#layers) - list of layers used by map, in order displayed
-  
-  * [PUT](#layersPut) - upload modified list of layers
+
+  * [PUT](#layersAdd) - add one or more layers
+
+  * [PATCH](#layersPut) - upload modified list of layers
+
+[/app/api/maps/\{workspace\}/\{map\}/layers/\<name->]
+
+  * [GET](#layerGet)
+
+  * [DELETE](#layerDelete)
 
 # Get Maps <a name="list"/>
 
