@@ -130,8 +130,7 @@ Notes:
 * contained groups describe mode and layer_count
 * Additional metadata can be added, such as background shown above
 
-<a name="post"></a>
-# POST Map
+# POST Map <a name="post"/>
 
 Creates a new map.
 
@@ -171,8 +170,7 @@ Representation of created map.
   }
 ```
 
-<a name="delete"></a>
-# DELETE Map
+# DELETE Map <a name="delete"/>
 
 Deletes an existing map.
 
@@ -197,8 +195,7 @@ Name of deleted map.
   {"title": "foo"}
 ```
 
-<a name="put"></a>
-# PUT Map
+# PUT Map <a name="put"/a>
 
 Edits an existing map.
 
@@ -241,6 +238,10 @@ Representation of modified map.
 ## List Layers <a name="layers"/>
 
 List of layers used by map, in order displayed.
+
+* [/app/api/maps/\{workspace\}/\{map\}/layers]
+* [http:http://horizon.boundlessgeo.com/geoserver/app/api/stores/medford/layers]
+* [http://localhost:8080/geoserver/app/api/stores/medford/layers]
  
 ## Modify Layers <a name="layersPut"/>
 
