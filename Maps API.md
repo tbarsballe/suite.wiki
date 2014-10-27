@@ -24,7 +24,7 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 
   * [PATCH](#layersPut) - upload modified list of layers
 
-[/app/api/maps/\{workspace\}/\{map\}/layers/\<name->]
+* [/app/api/maps/\{workspace\}/\{map\}/layers/\<name->](http://localhost:8080/geoserver/app/api/maps/medford/medford/layers/schools)
 
   * [GET](#layerGet)
 
