@@ -16,8 +16,14 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 
   * [DELETE](#delete) - remove indicated map
  
+* [/app/api/maps/{workspace}/{map}/layers]((http://localhost:8080/geoserver/app/api/maps/medford/medford/layers)
 <a name="list"></a>
-# Get Maps
+
+  * [GET](#layers) - list of layers used by map, in order displayed
+  
+  * [PUT](#layersPut) - upload modified list of layers
+
+# Get Maps <a name="list"/>
 
 List maps available for use.
 
@@ -232,3 +238,11 @@ Representation of modified map.
     }
   }
 ```
+
+## List Layers <a name="layers"/>
+
+List of layers used by map, in order displayed.
+ 
+## Modify Layers <a name="layersPut"/>
+
+Upload modified list of layers
