@@ -20,7 +20,8 @@ API for managing data storage (file, database or service).
 
   * [GET](#resource) - grab resource details (including raw schema)
 
-### LIST <a name="list"/>
+<a name="list"/>
+### LIST
 
 List data storage:
 
