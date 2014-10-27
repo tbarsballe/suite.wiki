@@ -68,7 +68,7 @@ Where:
 
 * *enabled* stores may be disabled due to connector error, or manually during database upgrade
 
-### GET Store
+### GET Store <a name="get"/>
 
 Access store definition:
 
