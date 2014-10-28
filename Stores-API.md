@@ -38,7 +38,7 @@ List data storage:
         "source": <source>,
         "format": <format>,
         "type": <type>,
-        "kind": <vector>
+        "kind": <kind>
         "enabled": <enabled>,
     },
     <store description>,
@@ -53,14 +53,14 @@ Where:
  * *description* text abstract
  * *source* provides a summary of the connection parameters indicating file/directory/service used
  * *format* documents the GeoTools implementation used - so while we cannot change this directly it may be useful
- * *type* is an educated guess of data provider based on data storage connection parameters:
+ * *kind* is an educated guess of data provider based on data storage connection parameters:
    
    * FILE: If the connection parameters include a file or directory (or if the url refers to a File). Connecting requires file selection.
    * DATABASE: If the connection parameters include dbtype. Connecting requires test of database connection.
    * WEB: For cascading WMS or WFS. Connecting requires test of GetCapabilities URL.
    * GENERIC: No special user-interface required
 
-* *kind* is an educated guess of content based on data storage connection parameters:
+* *type* is an educated guess of content based on data storage connection parameters:
   
   * RASTER: Raster "Coverage Store" information.
   * VECTOR: Vector "Data Store" information.
