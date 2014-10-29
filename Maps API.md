@@ -1,10 +1,10 @@
 API for managing maps (represented in GeoServer admin as a LayerGroup).
 
-* [/app/api/maps/\<workspace\>](http://localhost:8080/geoserver/app/api/maps/medford)
+* [/api/maps/\<workspace\>](http://localhost:8080/geoserver/api/maps/medford)
   
   * [GET](#list) - list available maps 
 
-* [/app/api/maps/\<workspace\>/\<map\>](http://localhost:8080/geoserver/app/api/maps/medford/medford)
+* [/api/maps/\<workspace\>/\<map\>](http://localhost:8080/geoserver/api/maps/medford/medford)
   
   * [GET](#get) - complete map definition
  
@@ -16,7 +16,7 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 
   * [DELETE](#delete) - remove indicated map
  
-* [/app/api/maps/\{workspace\}/\{map\}/layers](http://localhost:8080/geoserver/app/api/maps/medford/medford/layers)
+* [/api/maps/\{workspace\}/\{map\}/layers](http://localhost:8080/geoserver/api/maps/medford/medford/layers)
 
   * [GET](#layers) - list of layers used by map, in order displayed
 
@@ -24,7 +24,7 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 
   * [POST](#layersPost) - append one (or more) layers to the list
 
-* [/app/api/maps/\{workspace\}/\{map\}/layers/\{name\}](http://localhost:8080/geoserver/app/api/maps/medford/medford/layers/schools)
+* [/api/maps/\{workspace\}/\{map\}/layers/\{name\}](http://localhost:8080/geoserver/api/maps/medford/medford/layers/schools)
 
   * [GET](#layerGet) - access an individual layer in the map list
 
@@ -253,4 +253,45 @@ List of layers used by map, in order displayed.
  
 ## Modify Layers <a name="layersPut"/>
 
-Upload modified list of layers
+Replace the references in the list of layers (can be used to bulk move references, add references or remove references).
+
+PUT:
+
+* [/app/api/maps/\{workspace\}/\{map\}/layers]
+
+````
+{  { workspace=<workspace>,
+     name=<layer>},
+   <reference>
+}
+````
+
+Where:
+
+* reference: provides a workspace and name used to locate a layer
+
+Notes:
+
+Removing references listed in a Map does not delete the layer from the workspace (your layer and style remain unmodified and available for use in other Maps).
+
+HTTP 200:
+
+List of layers after modification.
+
+HTTP 400:
+
+- not found: item referencing a workspace layer that cannot be found
+- bad request: adding two items referencing the same workspace layer
+
+## Modify Layers <a name="layersPut"/>
+
+Append additional items to the list of layers.
+
+HTTP 200:
+
+List of layers after modification (see [GET](#layers)).
+
+HTTP 400:
+
+- not found: item referencing a workspace layer that cannot be found
+- bad request: adding two items referencing the same workspace layer
