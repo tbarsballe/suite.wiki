@@ -26,9 +26,9 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 
 * [/app/api/maps/\{workspace\}/\{map\}/layers/\{name\}](http://localhost:8080/geoserver/app/api/maps/medford/medford/layers/schools)
 
-  * [GET](#layerGet)
+  * [GET](#layerGet) - access an individual layer in the map list
 
-  * [DELETE](#layerDelete)
+  * [DELETE](#layerDelete) - remove an individual layer from the map list
 
 # Get Maps <a name="list"/>
 
