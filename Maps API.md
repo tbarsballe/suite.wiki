@@ -6,7 +6,7 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 
 * [/app/api/maps/\<workspace\>/\<map\>](http://localhost:8080/geoserver/app/api/maps/medford/medford)
   
-  * [GET](#get) - complete map definition (represented in GeoServer admin as a LayerGroup)
+  * [GET](#get) - complete map definition
  
   * [POST](#post) - create new map
 
