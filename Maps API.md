@@ -234,7 +234,7 @@ Access an individual layer by name or index.
 
 * GET /api/maps/\{workspace\}/\{map\}/layers/\{name\}
 * http://horizon.boundlessgeo.com/geoserver/api/maps/medford/medford/layers/schools
-* http://horizon.boundlessgeo.com/geoserver/api/stores/medford/medford/layers/2
+* http://horizon.boundlessgeo.com/geoserver/api/maps/medford/medford/layers/2
 * [http://localhost:8080/geoserver/api/maps/medford/medford/layers/schools](http://localhost:8080/geoserver/api/maps/medford/medford/layers/schools)
 * [http://localhost:8080/geoserver/api/maps/medford/medford/layers/2](http://localhost:8080/geoserver/api/maps/medford/medford/layers/2)
 
