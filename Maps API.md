@@ -36,7 +36,7 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 
 ## Get Maps
 
-List maps available for use.
+List maps available in a workspace.
 
 * /api/maps/\{workspace\}
 * [http:http://horizon.boundlessgeo.com/geoserver/api/maps/medford](http:http://horizon.boundlessgeo.com/geoserver/api/maps/medford)
@@ -63,6 +63,10 @@ Where each map summary provides details sufficient for listing available maps:
 * metadata: author, created, modified and change are optional
 * modified filled in from file handle so you have something
 * layer_count includes both layers and group layers
+
+**HTTP 404**
+
+* notfound
 
 # Map
 
