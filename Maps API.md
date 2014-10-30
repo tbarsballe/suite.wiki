@@ -117,7 +117,7 @@ Resulting map definition.
 
 Deletes an existing map.
 
-* DELETE api/maps/<workspace>/<map>
+* DELETE /api/maps/\{workspace\}/\{map\}
 
 **HTTP 200**
 
@@ -129,7 +129,7 @@ Deletes an existing map.
 
 Edits an existing map.
 
-* PUT api/maps/workspace/map
+* PUT /api/maps/\{workspace\}/\{map\}
 
 ```
   {"crs": "epsg:3587"}
