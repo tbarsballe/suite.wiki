@@ -1,10 +1,12 @@
 API for managing maps (represented in GeoServer admin as a LayerGroup).
 
-[Maps](#maps)
+Map List
 
 [/api/maps/\<workspace\>](http://localhost:8080/geoserver/api/maps/medford)
-  
+
 * [GET](#list) - list available maps 
+
+Map
 
 [/api/maps/\<workspace\>/\<map\>](http://localhost:8080/geoserver/api/maps/medford/medford)
   
@@ -18,7 +20,7 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 
 * [DELETE](#delete) - remove indicated map
 
-[Layers List](#layerList)
+Layers List
 
 [/api/maps/\{workspace\}/\{map\}/layers](http://localhost:8080/geoserver/api/maps/medford/medford/layers)
 
@@ -28,7 +30,7 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 
 * [POST](#layersPost) - append one (or more) layer references
 
-[Layer Reference](#reference)
+Layer Reference
 
 [/api/maps/\{workspace\}/\{map\}/layers/\{name\}](http://localhost:8080/geoserver/api/maps/medford/medford/layers/schools)
 
@@ -36,119 +38,59 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 
 * [DELETE](#layerDelete) - remove an individual layer by name or index
 
-<a name="maps"/>
-# Maps
-
-
+# Map List
 
 <a name="list"/>
+
 ## Get Maps
 
 List maps available for use.
 
-```
-  GET api/maps/workspace
-```
-
-## Response:
+* [/api/maps/\{workspace\}
+* [http:http://horizon.boundlessgeo.com/geoserver/api/maps/medford](http:http://horizon.boundlessgeo.com/geoserver/api/maps/medford)
+* [http://localhost:8080/geoserver/app/api/stores/maps/medford](http://localhost:8080/geoserver/app/api/stores/maps/medford)
 
 **HTTP 200 OK**
 
 ```
-[ { "abstract": "Spatial data courtesy of the City of Medford, Oregon <http:\/\/www.ci.medford.or.us\/> and the Jackson County Geographic Information System (GIS) Services <http:\/\/www.smartmap.org\/>.",
-    "title": "Medford, OR",
-    "proj": {
-      "unit": "degrees",
-      "srs": "EPSG:4326",
-      "type": "geographic"
-    },
-    "workspace": "medford",
-    "bbox": {
-      "center": [
-        -122.849,
-        42.3445
-      ],
-      "south": 42.291,
-      "north": 42.398,
-      "east": -122.787,
-      "west": -122.911
-    },
+[ { "name" : <name>,
+    "workspace" : <workspace>
+    "title": <title>,
+    "description" : <description>,
+    "proj": <proj>,
+    "bbox": <bbox>,
     "layer_count": 13,
-    "name": "medford",
     "modified": "Mon, 06 Oct 2014 16:21:53 GMT"
   }
+  <map summary>
 ]
 ```
 
-Where:
+Where each map summary provides details sufficient for listing available maps:
 
 * metadata: author, created, modified and change are optional
 * modified filled in from file handle so you have something
 * layer_count includes both layers and group layers
 
+# Map
+
 <a name="get"></a>
-# Get Map
+
+## Get Map
 
 Map definition including list of layers.
 
-```
-GET api/maps/<workspace>/<map>
-```
-
-## Response:
+* [/api/maps/\{workspace\}/\{map\}
+* [http:http://horizon.boundlessgeo.com/geoserver/api/maps/medford/medford](http:http://horizon.boundlessgeo.com/geoserver/api/maps/medford/medford)
+* [http://localhost:8080/geoserver/app/api/stores/maps/medford/medford](http://localhost:8080/geoserver/app/api/stores/maps/medford/medford)
 
 **HTTP 200 OK**
 
-```
-{ "name": "medford",
-  "workspace": "medford",
-  "title": "Medford, OR",
-  "abstract": "Spatial data courtesy of the City of Medford, Oregon <http:\/\/www.ci.medford.or.us\/> and the Jackson County Geographic Information System (GIS) Services <http:\/\/www.smartmap.org\/>.",
-  "proj": {
-    "unit": "degrees",
-    "srs": "EPSG:4326",
-    "type": "geographic"
-  },
-  "bbox": {
-    "center": [
-      -122.849,
-      42.3445
-    ],
-    "south": 42.291,
-    "north": 42.398,
-    "east": -122.787,
-    "west": -122.911
-  },
-  "author":"admin",
-  "created":"Wed, 24 Sep 2014 01:08:21 GMT",
-  "modified": "Mon, 06 Oct 2014 16:21:53 GMT"
-  "change":"initial creation",
-  "layer_count": 13,
-  "layers": [
-    { "workspace": "medford", "name": "schools", resource: "schools"},
-    { "workspace": "medford", "name": "education", resource: "schools"},
-    { "workspace": "medford", "name": "police", resource: "police" },
-    { "workspace": "medford", "name": "hospitals", resource: "hospitals"  },
-    { "workspace": "medford", "name": "wetlands", resource: "wetlands"  },
-    { "workspace": "medford", "name": "hydro", resource: "hydro"  },
-    { "workspace": "medford", "name": "streets", resource: "streets"  },
-    { "workspace": "medford", "name": "parks", resource: "parks"  },
-    { "workspace": "medford", "name": "zoning", resource: "zoning"  },
-    { "workspace": "medford", "name": "buildings", resource: "buildings"  },
-    { "workspace": "medford", "name": "citylimits", resource: "citylimits"  },
-    { "workspace": "medford", "name": "elevation", resource: "elevation"  },
-    { "workspace": "basemap", "name": "cultural", "group": "single", "layer_count": 3 },
-  ],
-  "metadata": { "background": "#CCDCAB"}
-  }
-}
-```
+Map definition suitable for editing.
 
-Notes:
-
-* contained layers indicate which resource
 * contained groups describe mode and layer_count
-* Additional metadata can be added, such as background shown above
+* contained layers indicate which resource
+* additional metadata can be added, such as background
 
 # POST Map <a name="post"/>
 
