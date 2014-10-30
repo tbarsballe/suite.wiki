@@ -39,8 +39,8 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 List maps available in a workspace.
 
 * /api/maps/\{workspace\}
-* [http:http://horizon.boundlessgeo.com/geoserver/api/maps/medford](http:http://horizon.boundlessgeo.com/geoserver/api/maps/medford)
-* [http://localhost:8080/geoserver/app/api/stores/maps/medford](http://localhost:8080/geoserver/app/api/stores/maps/medford)
+* http://horizon.boundlessgeo.com/geoserver/api/maps/medford
+* http://localhost:8080/geoserver/api/stores/maps/medford
 
 **HTTP 200 OK**
 
@@ -76,8 +76,8 @@ Where each map summary provides details sufficient for listing available maps:
 
 Map definition including list of layers.
 
-* [/api/maps/\{workspace\}/\{map\}
-* [http:http://horizon.boundlessgeo.com/geoserver/api/maps/medford/medford](http:http://horizon.boundlessgeo.com/geoserver/api/maps/medford/medford)
+* /api/maps/\{workspace\}/\{map\}
+* [http://horizon.boundlessgeo.com/geoserver/api/maps/medford/medford](http://horizon.boundlessgeo.com/geoserver/api/maps/medford/medford)
 * [http://localhost:8080/geoserver/app/api/stores/maps/medford/medford](http://localhost:8080/geoserver/app/api/stores/maps/medford/medford)
 
 **HTTP 200 OK**
@@ -153,8 +153,8 @@ Representation of modified map.
 
 List of layers used by map, in order displayed.
 
-* GET /app/api/maps/\{workspace\}/\{map\}/layers
-* GET [http://horizon.boundlessgeo.com/geoserver/api/maps/medford/medford/layers](http://horizon.boundlessgeo.com/geoserver/api/maps/medford/medford/layers)
+* GET /api/maps/\{workspace\}/\{map\}/layers
+* [http://horizon.boundlessgeo.com/geoserver/api/maps/medford/medford/layers](http://horizon.boundlessgeo.com/geoserver/api/maps/medford/medford/layers)
 * GET [http://localhost:8080/geoserver/api/maps/medford/medford/layers](http://localhost:8080/geoserver/api/maps/medford/medford/layers)
 
 **HTTP 200**
@@ -232,11 +232,11 @@ List of layers after modification (see [GET](#layers)).
 
 Access an individual layer by name or index.
 
-* GET [/app/api/maps/\{workspace\}/\{map\}/layers/\{name\}]
-* [http://horizon.boundlessgeo.com/geoserver/api/maps/medford/medford/layers/schools]
-* [http://horizon.boundlessgeo.com/geoserver/api/stores/medford/medford/layers/2]
-* [http://localhost:8080/geoserver/api/maps/medford/medford/layers/schools]
-* [http://localhost:8080/geoserver/api/maps/medford/medford/layers/2]
+* GET /api/maps/\{workspace\}/\{map\}/layers/\{name\}
+* [http://horizon.boundlessgeo.com/geoserver/api/maps/medford/medford/layers/schools](http://horizon.boundlessgeo.com/geoserver/api/maps/medford/medford/layers/schools)
+* [http://horizon.boundlessgeo.com/geoserver/api/stores/medford/medford/layers/2](http://horizon.boundlessgeo.com/geoserver/api/stores/medford/medford/layers/2)
+* [http://localhost:8080/geoserver/api/maps/medford/medford/layers/schools](http://localhost:8080/geoserver/api/maps/medford/medford/layers/schools)
+* [http://localhost:8080/geoserver/api/maps/medford/medford/layers/2](http://localhost:8080/geoserver/api/maps/medford/medford/layers/2)
 
 ## Delete Map Layer Reference <a name="layerDelete">
 
