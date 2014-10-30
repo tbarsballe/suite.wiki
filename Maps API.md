@@ -1,12 +1,8 @@
 API for managing maps (represented in GeoServer admin as a LayerGroup).
 
-Map List
-
 [/api/maps/\<workspace\>](http://localhost:8080/geoserver/api/maps/medford)
 
 * [GET](#list) - list available maps 
-
-Map
 
 [/api/maps/\<workspace\>/\<map\>](http://localhost:8080/geoserver/api/maps/medford/medford)
   
@@ -20,8 +16,6 @@ Map
 
 * [DELETE](#delete) - remove indicated map
 
-Layers List
-
 [/api/maps/\{workspace\}/\{map\}/layers](http://localhost:8080/geoserver/api/maps/medford/medford/layers)
 
 * [GET](#layers) - list of layer references, in order displayed by map
@@ -29,8 +23,6 @@ Layers List
 * [PATCH](#layersPut) - replace lost of layer references
 
 * [POST](#layersPost) - append one (or more) layer references
-
-Layer Reference
 
 [/api/maps/\{workspace\}/\{map\}/layers/\{name\}](http://localhost:8080/geoserver/api/maps/medford/medford/layers/schools)
 
