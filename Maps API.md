@@ -1,36 +1,48 @@
 API for managing maps (represented in GeoServer admin as a LayerGroup).
 
-* [/api/maps/\<workspace\>](http://localhost:8080/geoserver/api/maps/medford)
-  
-  * [GET](#list) - list available maps 
+[Maps](#maps)
 
-* [/api/maps/\<workspace\>/\<map\>](http://localhost:8080/geoserver/api/maps/medford/medford)
+[/api/maps/\<workspace\>](http://localhost:8080/geoserver/api/maps/medford)
   
-  * [GET](#get) - complete map definition
+* [GET](#list) - list available maps 
+
+[/api/maps/\<workspace\>/\<map\>](http://localhost:8080/geoserver/api/maps/medford/medford)
+  
+* [GET](#get) - complete map definition
  
-  * [POST](#post) - create new map
+* [POST](#post) - create new map
 
-  * [PUT](#put) - replace definition of existing map
+* [PUT](#put) - replace definition of existing map
   
-  * [PATCH](#patch) - updating existing map with partial definition
+* [PATCH](#patch) - updating existing map with partial definition
 
-  * [DELETE](#delete) - remove indicated map
- 
-* [/api/maps/\{workspace\}/\{map\}/layers](http://localhost:8080/geoserver/api/maps/medford/medford/layers)
+* [DELETE](#delete) - remove indicated map
 
-  * [GET](#layers) - list of layer references, in order displayed by map
+[Layers List](#layerList)
 
-  * [PATCH](#layersPut) - replace lost of layer references
+[/api/maps/\{workspace\}/\{map\}/layers](http://localhost:8080/geoserver/api/maps/medford/medford/layers)
 
-  * [POST](#layersPost) - append one (or more) layer references
+* [GET](#layers) - list of layer references, in order displayed by map
 
-* [/api/maps/\{workspace\}/\{map\}/layers/\{name\}](http://localhost:8080/geoserver/api/maps/medford/medford/layers/schools)
+* [PATCH](#layersPut) - replace lost of layer references
 
-  * [GET](#layerGet) - access an individual layer by name or index
+* [POST](#layersPost) - append one (or more) layer references
 
-  * [DELETE](#layerDelete) - remove an individual layer by name or index
+[Layer Reference](#reference)
 
-# Get Maps <a name="list"/>
+[/api/maps/\{workspace\}/\{map\}/layers/\{name\}](http://localhost:8080/geoserver/api/maps/medford/medford/layers/schools)
+
+* [GET](#layerGet) - access an individual layer by name or index
+
+* [DELETE](#layerDelete) - remove an individual layer by name or index
+
+<a name="maps"/>
+# Maps
+
+
+
+<a name="list"/>
+## Get Maps
 
 List maps available for use.
 
