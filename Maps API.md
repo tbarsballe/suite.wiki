@@ -203,13 +203,9 @@ Representation of modified map.
 
 List of layers used by map, in order displayed.
 
-* [/app/api/maps/\{workspace\}/\{map\}/layers]
-* [http:http://horizon.boundlessgeo.com/geoserver/app/api/stores/medford/layers]
-* [http://localhost:8080/geoserver/app/api/stores/medford/layers]
-
-GET:
-
-* [/app/api/maps/\{workspace\}/\{map\}/layers]
+* GET /app/api/maps/\{workspace\}/\{map\}/layers
+* GET [http://horizon.boundlessgeo.com/geoserver/api/maps/medford/medford/layers](http://horizon.boundlessgeo.com/geoserver/api/maps/medford/medford/layers)
+* GET [http://localhost:8080/geoserver/api/maps/medford/medford/layers](http://localhost:8080/geoserver/api/maps/medford/medford/layers)
 
 HTTP 200:
 
@@ -221,7 +217,7 @@ Replace the references in the list of layers (can be used to bulk move reference
 
 PUT:
 
-* [/app/api/maps/\{workspace\}/\{map\}/layers]
+* PUT [/app/api/maps/\{workspace\}/\{map\}/layers]
 
 ````
 {  { workspace=<workspace>,
@@ -254,7 +250,7 @@ Append one (or more) layer references.
 
 POST:
 
-* [/app/api/maps/\{workspace\}/\{map\}/layers]
+* POST [/app/api/maps/\{workspace\}/\{map\}/layers]
 
 ````
 {  { workspace=<workspace>,
@@ -282,12 +278,27 @@ HTTP 400:
 
 Access an individual layer by name or index.
 
-* [/app/api/maps/\{workspace\}/\{map\}/layers/\{name\}]
-* [http:http://horizon.boundlessgeo.com/geoserver/app/api/stores/medford/layers/schools]
-* [http:http://horizon.boundlessgeo.com/geoserver/app/api/stores/medford/layers/2]
-* [http://localhost:8080/geoserver/app/api/stores/medford/layers/schools]
-* [http://localhost:8080/geoserver/app/api/stores/medford/layers/2]
+* GET [/app/api/maps/\{workspace\}/\{map\}/layers/\{name\}]
+* [http://horizon.boundlessgeo.com/geoserver/api/maps/medford/medford/layers/schools]
+* [http://horizon.boundlessgeo.com/geoserver/api/stores/medford/medford/layers/2]
+* [http://localhost:8080/geoserver/api/maps/medford/medford/layers/schools]
+* [http://localhost:8080/geoserver/api/maps/medford/medford/layers/2]
 
 ## Delete Map Layer Reference <a name="layerDelete">
 
 Remove an individual layer by name or index.
+
+HTTP 200:
+
+* DELETE [/app/api/maps/\{workspace\}/\{map\}/layers/\{name\}]
+
+````
+{ name: <name>
+  removed: <boolean>
+}
+````
+
+HTTP 400:
+
+- not found: layer reference does not match a published layer
+- bad request: adding two references for the same published layer
