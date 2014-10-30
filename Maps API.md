@@ -199,7 +199,7 @@ Representation of modified map.
 
 # Map Layer List
 
-## List Layers <a name="layers"/>
+## List Layer References  <a name="layers"/>
 
 List of layers used by map, in order displayed.
 
@@ -211,7 +211,7 @@ HTTP 200:
 
 * List of layer references in order displayed
 
-## Modify Layers <a name="layersPut"/>
+## List Layer References PUT <a name="layersPut"/>
 
 Replace the references in the list of layers (can be used to bulk move references, add references or remove references).
 
@@ -244,7 +244,7 @@ HTTP 400:
 - bad request: adding two references for the same published layer
 - bad request: removing the last layer
 
-## Layer Reference List Post <a name="layersPost"/>
+## List Layer References Post <a name="layersPost"/>
 
 Append one (or more) layer references.
 
