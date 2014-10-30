@@ -38,7 +38,7 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 
 List maps available for use.
 
-* [/api/maps/\{workspace\}
+* /api/maps/\{workspace\}
 * [http:http://horizon.boundlessgeo.com/geoserver/api/maps/medford](http:http://horizon.boundlessgeo.com/geoserver/api/maps/medford)
 * [http://localhost:8080/geoserver/app/api/stores/maps/medford](http://localhost:8080/geoserver/app/api/stores/maps/medford)
 
