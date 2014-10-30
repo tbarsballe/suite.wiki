@@ -133,12 +133,11 @@ Edits an existing map.
 
 A partial map definition (as shown above).
 
-
-**HTTP 200 OK**
+**HTTP 200**
 
 Representation of modified map.
 
-**HTTP 400**
+**HTTP 404**
 
 * notfound
 
@@ -154,9 +153,13 @@ List of layers used by map, in order displayed.
 * GET [http://horizon.boundlessgeo.com/geoserver/api/maps/medford/medford/layers](http://horizon.boundlessgeo.com/geoserver/api/maps/medford/medford/layers)
 * GET [http://localhost:8080/geoserver/api/maps/medford/medford/layers](http://localhost:8080/geoserver/api/maps/medford/medford/layers)
 
-HTTP 200:
+**HTTP 200**
 
 * List of layer references in order displayed
+
+**HTTP 404**
+
+* notfound
 
 ## List Layer References PUT <a name="layersPut"/>
 
@@ -181,21 +184,21 @@ Notes:
 
 Removing references listed in a Map does not delete the published layer (your layer and style remain unmodified and available for use in other Maps).
 
-HTTP 200:
+**HTTP 200**
 
 List of layers after modification.
 
-HTTP 400:
+**HTTP 404**
 
 - not found: layer reference does not match a published layer
 - bad request: adding two references for the same published layer
 - bad request: removing the last layer
 
-## List Layer References Post <a name="layersPost"/>
+<a name="layersPost"/>
+
+## List Layer References Post 
 
 Append one (or more) layer references.
-
-POST:
 
 * POST [/app/api/maps/\{workspace\}/\{map\}/layers]
 
@@ -210,11 +213,11 @@ Where:
 
 * reference: provides a workspace and name used to locate a published layer
 
-HTTP 200:
+**HTTP 200**
 
 List of layers after modification (see [GET](#layers)).
 
-HTTP 400:
+**HTTP 404**
 
 - not found: layer reference does not match a published layer
 - bad request: adding two references for the same published layer
@@ -235,9 +238,9 @@ Access an individual layer by name or index.
 
 Remove an individual layer by name or index.
 
-HTTP 200:
-
 * DELETE [/app/api/maps/\{workspace\}/\{map\}/layers/\{name\}]
+
+**HTTP 200**
 
 ````
 { name: <name>
@@ -245,7 +248,7 @@ HTTP 200:
 }
 ````
 
-HTTP 400:
+**HTTP 404**
 
 - not found: layer reference does not match a published layer
 - bad request: adding two references for the same published layer
