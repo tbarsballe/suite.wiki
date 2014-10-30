@@ -18,17 +18,17 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
  
 * [/api/maps/\{workspace\}/\{map\}/layers](http://localhost:8080/geoserver/api/maps/medford/medford/layers)
 
-  * [GET](#layers) - list of layers used by map, in order displayed
+  * [GET](#layers) - list of layer references, in order displayed by map
 
-  * [PATCH](#layersPut) - upload a replacement list of layers
+  * [PATCH](#layersPut) - replace lost of layer references
 
-  * [POST](#layersPost) - append one (or more) layers to the list
+  * [POST](#layersPost) - append one (or more) layer references
 
 * [/api/maps/\{workspace\}/\{map\}/layers/\{name\}](http://localhost:8080/geoserver/api/maps/medford/medford/layers/schools)
 
-  * [GET](#layerGet) - access an individual layer in the map list
+  * [GET](#layerGet) - access an individual layer by name or index
 
-  * [DELETE](#layerDelete) - remove an individual layer from the map list
+  * [DELETE](#layerDelete) - remove an individual layer by name or index
 
 # Get Maps <a name="list"/>
 
@@ -243,6 +243,8 @@ Representation of modified map.
   }
 ```
 
+# Map Layer List
+
 ## List Layers <a name="layers"/>
 
 List of layers used by map, in order displayed.
@@ -250,7 +252,15 @@ List of layers used by map, in order displayed.
 * [/app/api/maps/\{workspace\}/\{map\}/layers]
 * [http:http://horizon.boundlessgeo.com/geoserver/app/api/stores/medford/layers]
 * [http://localhost:8080/geoserver/app/api/stores/medford/layers]
- 
+
+GET:
+
+* [/app/api/maps/\{workspace\}/\{map\}/layers]
+
+HTTP 200:
+
+* List of layer references in order displayed
+
 ## Modify Layers <a name="layersPut"/>
 
 Replace the references in the list of layers (can be used to bulk move references, add references or remove references).
@@ -268,11 +278,11 @@ PUT:
 
 Where:
 
-* reference: provides a workspace and name used to locate a layer
+* reference: provides a workspace and name used to locate a published layer
 
 Notes:
 
-Removing references listed in a Map does not delete the layer from the workspace (your layer and style remain unmodified and available for use in other Maps).
+Removing references listed in a Map does not delete the published layer (your layer and style remain unmodified and available for use in other Maps).
 
 HTTP 200:
 
@@ -280,12 +290,28 @@ List of layers after modification.
 
 HTTP 400:
 
-- not found: item referencing a workspace layer that cannot be found
-- bad request: adding two items referencing the same workspace layer
+- not found: layer reference does not match a published layer
+- bad request: adding two references for the same published layer
+- bad request: removing the last layer
 
-## Modify Layers <a name="layersPut"/>
+## Layer Reference List Post <a name="layersPost"/>
 
-Append additional items to the list of layers.
+Append one (or more) layer references.
+
+POST:
+
+* [/app/api/maps/\{workspace\}/\{map\}/layers]
+
+````
+{  { workspace=<workspace>,
+     name=<layer>},
+   <reference>
+}
+````
+
+Where:
+
+* reference: provides a workspace and name used to locate a published layer
 
 HTTP 200:
 
@@ -293,5 +319,21 @@ List of layers after modification (see [GET](#layers)).
 
 HTTP 400:
 
-- not found: item referencing a workspace layer that cannot be found
-- bad request: adding two items referencing the same workspace layer
+- not found: layer reference does not match a published layer
+- bad request: adding two references for the same published layer
+
+# Map Layer Reference
+
+## Get Map Layer Reference <a name="layerGet"/>
+
+Access an individual layer by name or index.
+
+* [/app/api/maps/\{workspace\}/\{map\}/layers/\{name\}]
+* [http:http://horizon.boundlessgeo.com/geoserver/app/api/stores/medford/layers/schools]
+* [http:http://horizon.boundlessgeo.com/geoserver/app/api/stores/medford/layers/2]
+* [http://localhost:8080/geoserver/app/api/stores/medford/layers/schools]
+* [http://localhost:8080/geoserver/app/api/stores/medford/layers/2]
+
+## Delete Map Layer Reference <a name="layerDelete">
+
+Remove an individual layer by name or index.
