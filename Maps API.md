@@ -76,7 +76,7 @@ Where each map summary provides details sufficient for listing available maps:
 
 <a name="get"></a>
 
-## Get Map
+## Map GET
 
 Map definition including list of layers.
 
@@ -92,15 +92,15 @@ Map definition suitable for editing.
 * contained layers indicate which resource
 * additional metadata can be added, such as background
 
-# POST Map <a name="post"/>
+**HTTP 400**
+
+* notfound
+
+# Map POST <a name="post"/>
 
 Creates a new map.
 
-```
-POST api/maps/<workspace>/<map>
-```
-
-## Request:
+* POST api/maps/<workspace>/<map>
 
 ```
   {"name": "foo",
@@ -109,49 +109,21 @@ POST api/maps/<workspace>/<map>
   }
 ```
 
-## Response:
-
-Representation of created map.
-
 **HTTP 200 OK**
-```
-  {"title": "foo",
-   "projection": "epsg:4326",
-   "abstract": "Spatial data courtesy of the City of Medford \<http://medford.org\>",
-   "workspace": "medford",
-   "bbox": {
-      "center": [
-        -122.849,
-        42.3445
-      ],
-      "south": 42.291,
-      "north": 42.398,
-      "east": -122.787,
-      "west": -122.911
-    }
-  }
-```
+
+Resulting map definition.
+
+**HTTP 400**
+
+* notfound:
 
 # DELETE Map <a name="delete"/>
 
 Deletes an existing map.
 
-```
-DELETE api/maps/<workspace>/<map>
-```
+* DELETE api/maps/<workspace>/<map>
 
-## Request:
-
-```
-  {"name": "foo"
-  }
-```
-
-## Response: 
-
-Name of deleted map.
-
-**HTTP 200 OK**
+**HTTP 200**
 
 ```
   {"title": "foo"}
@@ -161,45 +133,28 @@ Name of deleted map.
 
 Edits an existing map.
 
-```
-   PUT api/maps/workspace/map
-```
-
-## Request:
-
-A partial map representation. For example:
+* PUT api/maps/workspace/map
 
 ```
   {"crs": "epsg:3587"}
 ```
 
-## Response: 
+A partial map definition (as shown above).
 
-Representation of modified map.
 
 **HTTP 200 OK**
 
-```
-  {"title": "foo",
-   "projection": "epsg:3587",
-   "abstract": "Spatial data courtesy of the City of Medford \<http://medford.org\>",
-   "workspace": "medford",
-   "bbox": {
-      "center": [
-        -122.849,
-        42.3445
-      ],
-      "south": 42.291,
-      "north": 42.398,
-      "east": -122.787,
-      "west": -122.911
-    }
-  }
-```
+Representation of modified map.
+
+**HTTP 400**
+
+* notfound
 
 # Map Layer List
 
-## List Layer References  <a name="layers"/>
+<a name="layers"/>
+
+## List Layer References
 
 List of layers used by map, in order displayed.
 
