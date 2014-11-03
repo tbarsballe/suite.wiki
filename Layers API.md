@@ -119,7 +119,7 @@ Request:
 
 ````
 { name="name",
-  layer"from={
+  from={
     layer="layer"
     workspace="ws"
     store="store"
