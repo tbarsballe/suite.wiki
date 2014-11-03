@@ -1,34 +1,58 @@
 Endpoint for managing GeoServer Layers.
 
-# GET Layers
+Workspace:
+
+* /api/layers/\<workspace\>
+  
+  [GET](#list) - all layers in a workspace
+
+* /api/layers/\<workspace\>/\<name\>
+  
+  [GET](#layer) - details on a single layer
+  
+  [POST](#post) - create new layer (from layer or resource)
+
+  [PATCH](#patch) - edit layer details
+
+  [DELETE](#delete) - delete layer
+
+# Workspace
+
+<a name="list/>
+
+## List Layers
 
 Gets all layers in a workspace.
 
-    GET /api/layers/<workspace>
+* GET /api/layers/\<workspace\>
 
-## Response
+**200 OK**
 
-    200 OK
+````
     [{
-      "streets",
+      "name":"streets",
       "title": "Medford, OR - Streets",
       ...
      }, {
-      "police",
+      "name":"police",
       "title": "Medford, OR - Police", 
       ...
      }]
-    
+````
 
-# GET Layer
+# Layer
+
+<a name="layer">
+
+## Layer Details
 
 Gets all layers in a workspace.
 
-    GET /api/layers/<workspace>/<name>
+* GET /api/layers/\<workspace\>/\<name\>
 
-## Response
+**200 OK**
 
-    200 OK
+```
     {
       "name": "streets",
       "title": "Medford, OR - Streets", 
@@ -63,45 +87,79 @@ Gets all layers in a workspace.
           "west": -123.039
         }
       }
+      ..etc..
     }
+```
 
-## Errors
+**HTTP 404**
 
-* A 404 is returned when the requested layer does not exist.
+* NotFound: is returned when the requested layer does not exist.
 
-# PUT Layer
+<a name="patch"/>
+
+## POST Layer
+
+Create layer from resource (or from another layer)
+
+* POST /api/layers/\<workspace\>/\<name\>
+
+Request:
+
+````
+{ name="layer"from={
+    resource="data"
+    workspace="ws"
+    store="store"
+  }
+}
+````
+
+Request:
+
+````
+{ name="layer"from={
+    layer="layer"
+    workspace="ws"
+    store="store"
+  }
+}
+````
+
+<a name="patch"/>
+## PUT Layer
 
 Edits a property of a layer.
 
-    PUT|PATCH /api/layers/<workspace>/<name>
-
-## Request
+* PATCH /api/layers/\<workspace\>/\<name\>
+* PUT /api/layers/\<workspace\>/\<name\> - (should completely replace layer contents)
 
 A partial layer representation. For example:
 
+````
     {
       "title": "A new layer title"
     }
+```
 
-## Response
+**200 OK**
 
-200 OK
+**HTTP 40x**
 
-## Errors
+* 404 Not Found: if layer does not exist
+* 400 BadRequest: if server does not understand property sent by client
 
-* 404 if layer does not exist
-* 400 if server does not understand property sent by client
+<a name="delete"/>
 
 # DELETE Layer
 
 Deletes a layer.
 
-    DELETE /api/layers/<workspace>/<name>
+* DELETE /api/layers/<\workspace\>/\<name\>
 
-## Response
+**200 OK**
 
-200 OK
+name of removed layer?
 
 ## Errors
 
-* 404 if layer does not exist
+* 404 NotFound: if layer does not exist
