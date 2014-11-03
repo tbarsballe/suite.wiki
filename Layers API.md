@@ -106,12 +106,8 @@ Create layer from resource (or from another layer)
 Request:
 
 ````
-{ name="name",
-  from={
-    resource="data"
-    workspace="ws"
-    store="store"
-  }
+{ name=<name>,
+  from=<layer>
 }
 ````
 
@@ -119,10 +115,10 @@ Request:
 
 ````
 { name="name",
-  from={
-    layer="layer"
-    workspace="ws"
-    store="store"
+  resource={
+    workspace=<workspace>,
+    store=<store>,
+    name=<native name>
   }
 }
 ````
