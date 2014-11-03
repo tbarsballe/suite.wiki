@@ -108,6 +108,8 @@ Request:
 ````
 { name=<name>,
   from=<layer>
+  title=<title>
+  ...
 }
 ````
 
@@ -120,6 +122,8 @@ Request:
     store=<store>,
     name=<native name>
   }
+  title=<title>
+  ...
 }
 ````
 
