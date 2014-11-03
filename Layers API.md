@@ -95,7 +95,7 @@ Gets all layers in a workspace.
 
 * NotFound: is returned when the requested layer does not exist.
 
-<a name="patch"/>
+<a name="post"/>
 
 ## POST Layer
 
@@ -106,7 +106,8 @@ Create layer from resource (or from another layer)
 Request:
 
 ````
-{ name="layer"from={
+{ name="name",
+  from={
     resource="data"
     workspace="ws"
     store="store"
@@ -117,7 +118,8 @@ Request:
 Request:
 
 ````
-{ name="layer"from={
+{ name="name",
+  layer"from={
     layer="layer"
     workspace="ws"
     store="store"
