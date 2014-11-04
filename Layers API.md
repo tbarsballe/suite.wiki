@@ -120,12 +120,15 @@ Request:
 
 ````
 { name="name",
-  resource={
+  resource: {
     workspace=<workspace>,
     store=<store>,
     name=<native name>
   }
-  title=<title>
+  title: <title>
+  proj: {  // optional, only required if we don't know the projection of the data
+   srs: <srs>
+  }
   ...
 }
 ````
