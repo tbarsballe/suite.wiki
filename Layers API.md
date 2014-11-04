@@ -101,13 +101,16 @@ Gets all layers in a workspace.
 
 Create layer from resource (or from another layer)
 
-* POST /api/layers/\<workspace\>/\<name\>
+* POST /api/layers/\<workspace\>/
 
 Request:
 
 ````
 { name=<name>,
-  from=<layer>
+  layer={
+    name=<existing_layer_name>,
+    workspace=<workspace>
+  },
   title=<title>
   ...
 }
