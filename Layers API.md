@@ -2,9 +2,16 @@ Endpoint for managing GeoServer Layers.
 
 Workspace:
 
-* /api/layers/\<workspace\>
+* /api/layers/\<workspace\>[?page=<int>&count=<int>&sort=<string>&filter=<string>]
   
   [GET](#list) - all layers in a workspace
+
+Parameters:
+
+  * page - Page number to return (based on value of count)
+  * count - Number of layers to return
+  * sort - String of the format "<property>[asc|desc]". For example to sort ascending by name would be: "sort=name". Sorting descending by description would be "sort=description:desc". 
+  * filter - Search string to matched against any text attribute of the layer including name, title, abstract, etc...  
 
 * /api/layers/\<workspace\>/\<name\>
   
