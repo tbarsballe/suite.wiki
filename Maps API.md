@@ -32,10 +32,10 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 
 Related "Reflector" GeoServer API:
 
-[/geoserver/wms/reflect?layers=\<workspace\>:\<map\>](http://localhost:8080/geoserver/wms/reflect?layers=medford:medford)
+[/geoserver/wms/reflect?layers=\<workspace\>:\<map\>&format=application/openlayers](http://localhost:8080/geoserver/wms/reflect?layers=medford:medford&format=application/openlayers)
 * GET - URL used to for sharing map via email
-* http://horizon.boundlessgeo.com/geoserver/wms/reflect?layers=medford:medford
-* http://horizon.boundlessgeo.com/geoserver/wms/reflect?layers=usa:states 
+* http://horizon.boundlessgeo.com/geoserver/wms/reflect?layers=medford:medford&format=application/openlayers
+* http://horizon.boundlessgeo.com/geoserver/wms/reflect?layers=usa:states&format=application/openlayers
 
 # Map List
 
