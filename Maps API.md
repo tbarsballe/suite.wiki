@@ -16,7 +16,7 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 
 * [DELETE](#delete) - remove indicated map
 
-[/api/maps/\{workspace\}/\{map\}/layers](http://localhost:8080/geoserver/api/maps/medford/medford/layers)
+[/api/maps/\<workspace\>/\<map\>/layers](http://localhost:8080/geoserver/api/maps/medford/medford/layers)
 
 * [GET](#layers) - list of layer references, in order displayed by map
 
@@ -24,7 +24,7 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 
 * [POST](#layersPost) - append one (or more) layer references
 
-[/api/maps/\{workspace\}/\{map\}/layers/\{name\}](http://localhost:8080/geoserver/api/maps/medford/medford/layers/schools)
+[/api/maps/\<workspace\>/\<map\>/layers/\<name\>](http://localhost:8080/geoserver/api/maps/medford/medford/layers/schools)
 
 * [GET](#layerGet) - access an individual layer by name or index
 
@@ -32,7 +32,7 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 
 Related "Reflector" GeoServer API:
 
-[/geoserver/wms/reflect?layers={workspace\}:\{map\}](http://localhost:8080/geoserver/wms/reflect?layers=medford:medford)
+[/geoserver/wms/reflect?layers=\<workspace\>:\<map\>](http://localhost:8080/geoserver/wms/reflect?layers=medford:medford)
 * http://horizon.boundlessgeo.com/geoserver/wms/reflect?layers=medford:medford
 * http://horizon.boundlessgeo.com/geoserver/wms/reflect?layers=usa:states 
 
