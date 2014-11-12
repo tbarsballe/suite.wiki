@@ -30,6 +30,12 @@ API for managing maps (represented in GeoServer admin as a LayerGroup).
 
 * [DELETE](#layerDelete) - remove an individual layer by name or index
 
+Related "Reflector" GeoServer API:
+
+[/geoserver/wms/reflect?layers={workspace\}:\{map\}](http://localhost:8080/geoserver/wms/reflect?layers=medford:medford)
+* http://horizon.boundlessgeo.com/geoserver/wms/reflect?layers=medford:medford
+* http://horizon.boundlessgeo.com/geoserver/wms/reflect?layers=usa:states 
+
 # Map List
 
 <a name="list"/>
