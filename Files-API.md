@@ -1,6 +1,6 @@
 Endpoint for browsing the filesystem.
 
-* /api/files[?file=&depth=&filter=]
+* /api/files?file=[&depth=&filter=]
 
   [GET](#files) - files in a directory
 
