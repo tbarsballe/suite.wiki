@@ -12,7 +12,7 @@ Endpoint for browsing the filesystem.
 # GET Files
   
 Files in a direcory:
-* /api/files[?file=&depth=&filter=]
+* /api/files?file=[&depth=&filter=]
 
   * **file**: Path of the root directory to list
   
