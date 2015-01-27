@@ -20,59 +20,48 @@ Files in a direcory:
 
 **HTTP 200 OK**
 
+    {"name":"workspaces",
+        "size":249769230336,
+        "modified":"7 hours ago",
+        "added":"7 hours ago",
+        "type":"folder",
+        "children":[
             {
-                "added":"moments ago",
-                "name":"workspaces",
-                "parent":"data_dir",
-                "children":[
-                    {
-                        "added":"moments ago",
-                        "name":"ws1",
-                        "parent":"workspaces",
-                        "children":[
-                            {
-                                "added":"moments ago",
-                                "name":"workspace.xml",
-                                "parent":"ws2",
-                                "type":"file",
-                                "modified":"moments ago",
-                                "size":249769230336
-                            }
-                        ],
-                        "type":"folder",
-                        "modified":"moments ago",
-                        "size":249769230336
-                    },
-                    {
-                        "added":"moments ago",
-                        "name":"default.xml",
-                        "parent":"workspaces",
-                        "type":"file",
-                        "modified":"moments ago",
-                        "size":249769230336
-                    }
-                ],
+                "name":"default.xml",
+                "size":249769230336,
+                "modified":"6 days ago",
+                "added":"6 days ago",
+                "type":"file",
+                "parent":"workspaces"
+            },
+            {
+                "name":"test",
+                "size":249769230336,
+                "modified":"6 days ago",
+                "added":"6 days ago",
                 "type":"folder",
-                "modified":"moments ago",
-                "size":249769230336
-            }
+                "parent":"workspaces"
+            },
+        ],
+        "parent":"data"
+    }
 
 <a name="roots"/>
 # GET Roots
 
 **HTTP 200 OK**
 
-        [
-            {
-                "name":"",
-                "path":"\/"
-            },
-            {
-                "name":"Data Directory",
-                "path":"\/Users\/tbarsballe\/repos\/Suite\/suite\/geoserver\/webapp\/data"
-            },
-            {
-                "name":"Home Directory",
-                "path":"\/Users\/tbarsballe"
-            }
-        ]
+    [
+        {
+            "name":"",
+            "path":"\/"
+        },
+        {
+            "name":"Data Directory",
+            "path":"\/Users\/tbarsballe\/repos\/Suite\/suite\/geoserver\/webapp\/data"
+        },
+        {
+            "name":"Home Directory",
+            "path":"\/Users\/tbarsballe"
+        }
+    ]
