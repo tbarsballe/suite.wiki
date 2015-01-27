@@ -52,6 +52,10 @@ Files in a direcory:
 <a name="roots"/>
 # GET Roots
 
+List the filesystem roots.
+
+* /api/files/roots
+
 **HTTP 200 OK**
 
     [
