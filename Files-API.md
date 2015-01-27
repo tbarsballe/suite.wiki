@@ -15,7 +15,7 @@ Files in a direcory:
 * /api/files[?file=&depth=&filter=]
 
   file - Path of the root directory to list
-  depth - Depth of subdirectory traversal. Defaults to 3. O means do not traverse subdirectories. Depth < 0 means no limit.
+  depth - Depth of subdirectory traversal. Defaults to 3. 0 means do not traverse subdirectories. Depth < 0 means no limit.
   filter - CSV list of file extensions to filter on. Ommit to get all files.
 
 **HTTP 200 OK**
