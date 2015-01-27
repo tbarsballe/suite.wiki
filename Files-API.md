@@ -20,7 +20,8 @@ Files in a direcory:
 
 **HTTP 200 OK**
 
-    {"name":"workspaces",
+    {
+        "name":"workspaces",
         "size":249769230336,
         "modified":"7 hours ago",
         "added":"7 hours ago",
